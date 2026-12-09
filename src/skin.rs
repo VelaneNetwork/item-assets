@@ -111,6 +111,103 @@ pub fn body(skin: &RgbaImage, slim: bool, height: u32) -> Option<RgbaImage> {
     Some(scale(&out, (height / 2).max(1), height))
 }
 
+/// One visible side of the head cube on screen: where texel (0,0) lands, the screen step per texel along u and v,
+/// the texture rectangle in skin units and a light factor.
+struct Face {
+    origin: (f32, f32),
+    u: (f32, f32),
+    v: (f32, f32),
+    tex: (u32, u32),
+    light: f32,
+    overlay: bool,
+}
+
+const COS30: f32 = 0.866_025_4;
+
+/// Screen position of a cube point: `a` along the front, `b` down, `c` into the depth.
+fn project(a: f32, b: f32, c: f32) -> (f32, f32) {
+    ((a + c) * COS30, (a - c) * 0.5 + b)
+}
+
+/// Front, the player's left side and the top, for the head and then for the hat half a unit larger.
+fn faces(hat: bool) -> Vec<Face> {
+    let mut out = Vec::new();
+    let layers: &[(f32, f32, u32, bool)] =
+        if hat { &[(0.0, 8.0, 0, false), (-0.5, 8.5, 32, true)] } else { &[(0.0, 8.0, 0, false)] };
+    for &(lo, hi, dx, overlay) in layers {
+        let step = (hi - lo) / 8.0;
+        let along_front = (COS30 * step, 0.5 * step);
+        let down = (0.0, step);
+        let into_depth = (COS30 * step, -0.5 * step);
+        let towards_front = (-into_depth.0, -into_depth.1);
+        out.push(Face { origin: project(lo, lo, lo), u: along_front, v: down, tex: (8 + dx, 8), light: 0.82, overlay });
+        out.push(Face { origin: project(hi, lo, lo), u: into_depth, v: down, tex: (16 + dx, 8), light: 0.66, overlay });
+        out.push(Face {
+            origin: project(lo, lo, hi),
+            u: along_front,
+            v: towards_front,
+            tex: (8 + dx, 0),
+            light: 1.0,
+            overlay,
+        });
+    }
+    out
+}
+
+/// An isometric 3D head with the hat layer, `size` x `size` pixels, four samples per pixel. `None` when the image is
+/// no skin.
+pub fn head_iso(skin: &RgbaImage, size: u32) -> Option<RgbaImage> {
+    let s = Skin::new(skin)?;
+    let faces = faces(s.has_hat());
+    let r = s.r as f32;
+    // Screen extent of the hat cube.
+    let (min_x, max_x, min_y, max_y) = (-COS30, 17.0 * COS30, -5.0f32, 13.0f32);
+    let scale = size as f32 / (max_x - min_x).max(max_y - min_y);
+    let off_x = (size as f32 - (max_x - min_x) * scale) / 2.0;
+    let off_y = (size as f32 - (max_y - min_y) * scale) / 2.0;
+    let sample = |sx: f32, sy: f32| {
+        let (px, py) = ((sx - off_x) / scale + min_x, (sy - off_y) / scale + min_y);
+        let mut color = Rgba([0, 0, 0, 0]);
+        for face in &faces {
+            let det = face.u.0 * face.v.1 - face.u.1 * face.v.0;
+            let (dx, dy) = (px - face.origin.0, py - face.origin.1);
+            let a = (dx * face.v.1 - dy * face.v.0) / det;
+            let b = (face.u.0 * dy - face.u.1 * dx) / det;
+            if !(0.0..8.0).contains(&a) || !(0.0..8.0).contains(&b) {
+                continue;
+            }
+            let x = face.tex.0 * s.r + (a * r) as u32;
+            let y = face.tex.1 * s.r + (b * r) as u32;
+            let mut p = *s.image.get_pixel(x, y);
+            if !face.overlay {
+                p[3] = 255;
+            } else if p[3] == 0 {
+                continue;
+            }
+            for c in p.0.iter_mut().take(3) {
+                *c = (*c as f32 * face.light).round() as u8;
+            }
+            blend(&mut color, p);
+        }
+        color
+    };
+    Some(RgbaImage::from_fn(size, size, |x, y| {
+        let (x, y) = (x as f32, y as f32);
+        let samples = [
+            sample(x + 0.25, y + 0.25),
+            sample(x + 0.75, y + 0.25),
+            sample(x + 0.25, y + 0.75),
+            sample(x + 0.75, y + 0.75),
+        ];
+        let alpha: u32 = samples.iter().map(|p| p[3] as u32).sum();
+        if alpha == 0 {
+            return Rgba([0, 0, 0, 0]);
+        }
+        let channel = |i: usize| (samples.iter().map(|p| p[i] as u32 * p[3] as u32).sum::<u32>() / alpha) as u8;
+        Rgba([channel(0), channel(1), channel(2), (alpha / 4) as u8])
+    }))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -140,5 +237,27 @@ mod tests {
         // Slim arms leave the outer column empty.
         assert_eq!(body.get_pixel(0, 20)[3], 0);
         assert!(head(&skin(50, 50), 8).is_none());
+    }
+
+    #[test]
+    fn iso_head_shows_front_side_and_top() {
+        // Red face, green top, yellow left side, transparent hat.
+        let mut texture = RgbaImage::new(64, 64);
+        for v in 0..8 {
+            for u in 0..8 {
+                texture.put_pixel(8 + u, 8 + v, Rgba([255, 0, 0, 255]));
+                texture.put_pixel(8 + u, v, Rgba([0, 255, 0, 255]));
+                texture.put_pixel(16 + u, 8 + v, Rgba([255, 255, 0, 255]));
+            }
+        }
+        let head = head_iso(&texture, 128).unwrap();
+        assert_eq!(head.dimensions(), (128, 128));
+        assert_eq!(head.get_pixel(0, 0)[3], 0);
+        let opaque: Vec<_> = head.pixels().filter(|p| p[3] == 255).collect();
+        assert!(opaque.iter().any(|p| p[0] > 150 && p[1] < 50), "front");
+        assert!(opaque.iter().any(|p| p[1] > 200 && p[0] < 50), "top");
+        assert!(opaque.iter().any(|p| p[0] > 120 && p[1] > 120 && p[2] < 50), "side");
+        assert_eq!(head_iso(&skin(128, 128), 32).unwrap().dimensions(), (32, 32));
+        assert!(head_iso(&skin(50, 50), 8).is_none());
     }
 }

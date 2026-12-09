@@ -8,7 +8,8 @@ const USAGE: &str = "usage:
   item-assets index <client.jar> <version> <index.json>   list every item and how its icon is drawn
   item-assets render <client.jar> <out-dir> [size]        write one PNG per item (default 64 px)
   item-assets head <skin.png> <out.png> [size]            face with hat layer
-  item-assets body <skin.png> <out.png> [height] [slim]   front view";
+  item-assets body <skin.png> <out.png> [height] [slim]   front view
+  item-assets head3d <skin.png> <out.png> [size]          isometric head with hat layer";
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -16,6 +17,9 @@ fn main() -> ExitCode {
         Some("index") if args.len() == 4 => index(&args[1], &args[2], &args[3]),
         Some("render") if args.len() >= 3 => render(&args[1], &args[2], number(args.get(3), 64)),
         Some("head") if args.len() >= 3 => player(&args[1], &args[2], |s| skin::head(s, number(args.get(3), 64))),
+        Some("head3d") if args.len() >= 3 => {
+            player(&args[1], &args[2], |s| skin::head_iso(s, number(args.get(3), 128)))
+        }
         Some("body") if args.len() >= 3 => {
             let slim = args.get(4).is_some_and(|a| a == "slim");
             player(&args[1], &args[2], |s| skin::body(s, slim, number(args.get(3), 128)))

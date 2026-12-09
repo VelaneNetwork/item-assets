@@ -19,7 +19,7 @@ renders every icon as a check and commits the new `index.json`. The rendered ima
 - Item definitions from 1.21.4 on (`assets/<namespace>/items/*.json`): the default model of selects, conditions and
   range dispatches, the first model of composites.
 - Resource packs layered over the jar, so custom items with their own namespace work the same way.
-- Heads (face with hat layer) and front views (Steve and Alex arms) of 64x64, legacy 64x32 and HD skins.
+- Heads (face with hat layer, flat or isometric 3D) and front views (Steve and Alex arms) of 64x64, legacy 64x32 and HD skins.
 
 ## Library
 
@@ -35,6 +35,7 @@ let with_pack = vanilla.with_pack(&resource_pack_zip)?;
 let custom = item_assets::render_item(&with_pack, "velane:ruby", 64);
 
 let head = item_assets::skin::head(&skin, 64);
+let head_3d = item_assets::skin::head_iso(&skin, 128);
 let body = item_assets::skin::body(&skin, slim, 128);
 ```
 
@@ -44,6 +45,7 @@ let body = item_assets::skin::body(&skin, slim, 128);
 cargo run --release -- index <client.jar> <version> index.json
 cargo run --release -- render <client.jar> icons/ 64
 cargo run --release -- head skin.png head.png 64
+cargo run --release -- head3d skin.png head3d.png 128
 cargo run --release -- body skin.png body.png 128 slim
 ```
 
