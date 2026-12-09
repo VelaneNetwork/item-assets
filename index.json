@@ -1,0 +1,6745 @@
+{
+  "items": [
+    {
+      "icon": "flat",
+      "id": "abandoned_camp_map"
+    },
+    {
+      "icon": "flat",
+      "id": "acacia_boat"
+    },
+    {
+      "icon": "model",
+      "id": "acacia_button"
+    },
+    {
+      "icon": "flat",
+      "id": "acacia_chest_boat"
+    },
+    {
+      "icon": "flat",
+      "id": "acacia_door"
+    },
+    {
+      "icon": "model",
+      "id": "acacia_fence"
+    },
+    {
+      "icon": "model",
+      "id": "acacia_fence_gate"
+    },
+    {
+      "icon": "flat",
+      "id": "acacia_hanging_sign"
+    },
+    {
+      "icon": "model",
+      "id": "acacia_leaves"
+    },
+    {
+      "icon": "model",
+      "id": "acacia_log"
+    },
+    {
+      "icon": "model",
+      "id": "acacia_planks"
+    },
+    {
+      "icon": "model",
+      "id": "acacia_pressure_plate"
+    },
+    {
+      "icon": "flat",
+      "id": "acacia_sapling"
+    },
+    {
+      "icon": "model",
+      "id": "acacia_shelf"
+    },
+    {
+      "icon": "flat",
+      "id": "acacia_sign"
+    },
+    {
+      "icon": "model",
+      "id": "acacia_slab"
+    },
+    {
+      "icon": "model",
+      "id": "acacia_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "acacia_trapdoor"
+    },
+    {
+      "icon": "model",
+      "id": "acacia_wood"
+    },
+    {
+      "icon": "flat",
+      "id": "activator_rail"
+    },
+    {
+      "icon": "flat",
+      "id": "allay_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "allium"
+    },
+    {
+      "icon": "model",
+      "id": "amethyst_block"
+    },
+    {
+      "icon": "flat",
+      "id": "amethyst_cluster"
+    },
+    {
+      "icon": "flat",
+      "id": "amethyst_shard"
+    },
+    {
+      "icon": "model",
+      "id": "ancient_debris"
+    },
+    {
+      "icon": "model",
+      "id": "andesite"
+    },
+    {
+      "icon": "model",
+      "id": "andesite_slab"
+    },
+    {
+      "icon": "model",
+      "id": "andesite_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "andesite_wall"
+    },
+    {
+      "icon": "flat",
+      "id": "angler_pottery_sherd"
+    },
+    {
+      "icon": "model",
+      "id": "anvil"
+    },
+    {
+      "icon": "flat",
+      "id": "apple"
+    },
+    {
+      "icon": "flat",
+      "id": "archer_pottery_sherd"
+    },
+    {
+      "icon": "flat",
+      "id": "armadillo_scute"
+    },
+    {
+      "icon": "flat",
+      "id": "armadillo_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "armor_stand"
+    },
+    {
+      "icon": "flat",
+      "id": "arms_up_pottery_sherd"
+    },
+    {
+      "icon": "flat",
+      "id": "arrow"
+    },
+    {
+      "icon": "flat",
+      "id": "axolotl_bucket"
+    },
+    {
+      "icon": "flat",
+      "id": "axolotl_spawn_egg"
+    },
+    {
+      "icon": "model",
+      "id": "azalea"
+    },
+    {
+      "icon": "model",
+      "id": "azalea_leaves"
+    },
+    {
+      "icon": "flat",
+      "id": "azure_bluet"
+    },
+    {
+      "icon": "flat",
+      "id": "baked_potato"
+    },
+    {
+      "icon": "flat",
+      "id": "bamboo"
+    },
+    {
+      "icon": "model",
+      "id": "bamboo_block"
+    },
+    {
+      "icon": "model",
+      "id": "bamboo_button"
+    },
+    {
+      "icon": "flat",
+      "id": "bamboo_chest_raft"
+    },
+    {
+      "icon": "flat",
+      "id": "bamboo_door"
+    },
+    {
+      "icon": "model",
+      "id": "bamboo_fence"
+    },
+    {
+      "icon": "model",
+      "id": "bamboo_fence_gate"
+    },
+    {
+      "icon": "flat",
+      "id": "bamboo_hanging_sign"
+    },
+    {
+      "icon": "model",
+      "id": "bamboo_mosaic"
+    },
+    {
+      "icon": "model",
+      "id": "bamboo_mosaic_slab"
+    },
+    {
+      "icon": "model",
+      "id": "bamboo_mosaic_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "bamboo_planks"
+    },
+    {
+      "icon": "model",
+      "id": "bamboo_pressure_plate"
+    },
+    {
+      "icon": "flat",
+      "id": "bamboo_raft"
+    },
+    {
+      "icon": "model",
+      "id": "bamboo_shelf"
+    },
+    {
+      "icon": "flat",
+      "id": "bamboo_sign"
+    },
+    {
+      "icon": "model",
+      "id": "bamboo_slab"
+    },
+    {
+      "icon": "model",
+      "id": "bamboo_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "bamboo_trapdoor"
+    },
+    {
+      "icon": "model",
+      "id": "barrel"
+    },
+    {
+      "icon": "flat",
+      "id": "barrier"
+    },
+    {
+      "icon": "model",
+      "id": "basalt"
+    },
+    {
+      "icon": "flat",
+      "id": "bat_spawn_egg"
+    },
+    {
+      "icon": "model",
+      "id": "beacon"
+    },
+    {
+      "icon": "model",
+      "id": "bedrock"
+    },
+    {
+      "icon": "model",
+      "id": "bee_nest"
+    },
+    {
+      "icon": "flat",
+      "id": "bee_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "beef"
+    },
+    {
+      "icon": "model",
+      "id": "beehive"
+    },
+    {
+      "icon": "flat",
+      "id": "beetroot"
+    },
+    {
+      "icon": "flat",
+      "id": "beetroot_seeds"
+    },
+    {
+      "icon": "flat",
+      "id": "beetroot_soup"
+    },
+    {
+      "icon": "flat",
+      "id": "bell"
+    },
+    {
+      "icon": "model",
+      "id": "big_dripleaf"
+    },
+    {
+      "icon": "flat",
+      "id": "birch_boat"
+    },
+    {
+      "icon": "model",
+      "id": "birch_button"
+    },
+    {
+      "icon": "flat",
+      "id": "birch_chest_boat"
+    },
+    {
+      "icon": "flat",
+      "id": "birch_door"
+    },
+    {
+      "icon": "model",
+      "id": "birch_fence"
+    },
+    {
+      "icon": "model",
+      "id": "birch_fence_gate"
+    },
+    {
+      "icon": "flat",
+      "id": "birch_hanging_sign"
+    },
+    {
+      "icon": "model",
+      "id": "birch_leaves"
+    },
+    {
+      "icon": "model",
+      "id": "birch_log"
+    },
+    {
+      "icon": "model",
+      "id": "birch_planks"
+    },
+    {
+      "icon": "model",
+      "id": "birch_pressure_plate"
+    },
+    {
+      "icon": "flat",
+      "id": "birch_sapling"
+    },
+    {
+      "icon": "model",
+      "id": "birch_shelf"
+    },
+    {
+      "icon": "flat",
+      "id": "birch_sign"
+    },
+    {
+      "icon": "model",
+      "id": "birch_slab"
+    },
+    {
+      "icon": "model",
+      "id": "birch_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "birch_trapdoor"
+    },
+    {
+      "icon": "model",
+      "id": "birch_wood"
+    },
+    {
+      "icon": "none",
+      "id": "black_banner"
+    },
+    {
+      "icon": "model",
+      "id": "black_bed"
+    },
+    {
+      "icon": "flat",
+      "id": "black_bundle"
+    },
+    {
+      "icon": "flat",
+      "id": "black_candle"
+    },
+    {
+      "icon": "model",
+      "id": "black_carpet"
+    },
+    {
+      "icon": "model",
+      "id": "black_concrete"
+    },
+    {
+      "icon": "model",
+      "id": "black_concrete_powder"
+    },
+    {
+      "icon": "model",
+      "id": "black_concrete_slab"
+    },
+    {
+      "icon": "model",
+      "id": "black_concrete_stairs"
+    },
+    {
+      "icon": "flat",
+      "id": "black_cushion"
+    },
+    {
+      "icon": "flat",
+      "id": "black_dye"
+    },
+    {
+      "icon": "model",
+      "id": "black_glazed_terracotta"
+    },
+    {
+      "icon": "flat",
+      "id": "black_harness"
+    },
+    {
+      "icon": "model",
+      "id": "black_shulker_box"
+    },
+    {
+      "icon": "model",
+      "id": "black_stained_glass"
+    },
+    {
+      "icon": "flat",
+      "id": "black_stained_glass_pane"
+    },
+    {
+      "icon": "model",
+      "id": "black_terracotta"
+    },
+    {
+      "icon": "model",
+      "id": "black_wool"
+    },
+    {
+      "icon": "model",
+      "id": "black_wool_slab"
+    },
+    {
+      "icon": "model",
+      "id": "black_wool_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "blackstone"
+    },
+    {
+      "icon": "model",
+      "id": "blackstone_slab"
+    },
+    {
+      "icon": "model",
+      "id": "blackstone_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "blackstone_wall"
+    },
+    {
+      "icon": "flat",
+      "id": "blade_pottery_sherd"
+    },
+    {
+      "icon": "model",
+      "id": "blast_furnace"
+    },
+    {
+      "icon": "flat",
+      "id": "blaze_powder"
+    },
+    {
+      "icon": "flat",
+      "id": "blaze_rod"
+    },
+    {
+      "icon": "flat",
+      "id": "blaze_spawn_egg"
+    },
+    {
+      "icon": "none",
+      "id": "blue_banner"
+    },
+    {
+      "icon": "model",
+      "id": "blue_bed"
+    },
+    {
+      "icon": "flat",
+      "id": "blue_bundle"
+    },
+    {
+      "icon": "flat",
+      "id": "blue_candle"
+    },
+    {
+      "icon": "model",
+      "id": "blue_carpet"
+    },
+    {
+      "icon": "model",
+      "id": "blue_concrete"
+    },
+    {
+      "icon": "model",
+      "id": "blue_concrete_powder"
+    },
+    {
+      "icon": "model",
+      "id": "blue_concrete_slab"
+    },
+    {
+      "icon": "model",
+      "id": "blue_concrete_stairs"
+    },
+    {
+      "icon": "flat",
+      "id": "blue_cushion"
+    },
+    {
+      "icon": "flat",
+      "id": "blue_dye"
+    },
+    {
+      "icon": "flat",
+      "id": "blue_egg"
+    },
+    {
+      "icon": "model",
+      "id": "blue_glazed_terracotta"
+    },
+    {
+      "icon": "flat",
+      "id": "blue_harness"
+    },
+    {
+      "icon": "model",
+      "id": "blue_ice"
+    },
+    {
+      "icon": "flat",
+      "id": "blue_orchid"
+    },
+    {
+      "icon": "model",
+      "id": "blue_shulker_box"
+    },
+    {
+      "icon": "model",
+      "id": "blue_stained_glass"
+    },
+    {
+      "icon": "flat",
+      "id": "blue_stained_glass_pane"
+    },
+    {
+      "icon": "model",
+      "id": "blue_terracotta"
+    },
+    {
+      "icon": "model",
+      "id": "blue_wool"
+    },
+    {
+      "icon": "model",
+      "id": "blue_wool_slab"
+    },
+    {
+      "icon": "model",
+      "id": "blue_wool_stairs"
+    },
+    {
+      "icon": "flat",
+      "id": "bogged_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "bolt_armor_trim_smithing_template"
+    },
+    {
+      "icon": "flat",
+      "id": "bone"
+    },
+    {
+      "icon": "model",
+      "id": "bone_block"
+    },
+    {
+      "icon": "flat",
+      "id": "bone_meal"
+    },
+    {
+      "icon": "flat",
+      "id": "book"
+    },
+    {
+      "icon": "model",
+      "id": "bookshelf"
+    },
+    {
+      "icon": "flat",
+      "id": "bordure_indented_banner_pattern"
+    },
+    {
+      "icon": "flat",
+      "id": "bow"
+    },
+    {
+      "icon": "flat",
+      "id": "bowl"
+    },
+    {
+      "icon": "flat",
+      "id": "brain_coral"
+    },
+    {
+      "icon": "model",
+      "id": "brain_coral_block"
+    },
+    {
+      "icon": "flat",
+      "id": "brain_coral_fan"
+    },
+    {
+      "icon": "flat",
+      "id": "bread"
+    },
+    {
+      "icon": "flat",
+      "id": "breeze_rod"
+    },
+    {
+      "icon": "flat",
+      "id": "breeze_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "brewer_pottery_sherd"
+    },
+    {
+      "icon": "flat",
+      "id": "brewing_stand"
+    },
+    {
+      "icon": "flat",
+      "id": "brick"
+    },
+    {
+      "icon": "model",
+      "id": "brick_slab"
+    },
+    {
+      "icon": "model",
+      "id": "brick_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "brick_wall"
+    },
+    {
+      "icon": "model",
+      "id": "bricks"
+    },
+    {
+      "icon": "model",
+      "id": "brittle_ice"
+    },
+    {
+      "icon": "none",
+      "id": "brown_banner"
+    },
+    {
+      "icon": "model",
+      "id": "brown_bed"
+    },
+    {
+      "icon": "flat",
+      "id": "brown_bundle"
+    },
+    {
+      "icon": "flat",
+      "id": "brown_candle"
+    },
+    {
+      "icon": "model",
+      "id": "brown_carpet"
+    },
+    {
+      "icon": "model",
+      "id": "brown_concrete"
+    },
+    {
+      "icon": "model",
+      "id": "brown_concrete_powder"
+    },
+    {
+      "icon": "model",
+      "id": "brown_concrete_slab"
+    },
+    {
+      "icon": "model",
+      "id": "brown_concrete_stairs"
+    },
+    {
+      "icon": "flat",
+      "id": "brown_cushion"
+    },
+    {
+      "icon": "flat",
+      "id": "brown_dye"
+    },
+    {
+      "icon": "flat",
+      "id": "brown_egg"
+    },
+    {
+      "icon": "model",
+      "id": "brown_glazed_terracotta"
+    },
+    {
+      "icon": "flat",
+      "id": "brown_harness"
+    },
+    {
+      "icon": "flat",
+      "id": "brown_mushroom"
+    },
+    {
+      "icon": "model",
+      "id": "brown_mushroom_block"
+    },
+    {
+      "icon": "model",
+      "id": "brown_shulker_box"
+    },
+    {
+      "icon": "model",
+      "id": "brown_stained_glass"
+    },
+    {
+      "icon": "flat",
+      "id": "brown_stained_glass_pane"
+    },
+    {
+      "icon": "model",
+      "id": "brown_terracotta"
+    },
+    {
+      "icon": "model",
+      "id": "brown_wool"
+    },
+    {
+      "icon": "model",
+      "id": "brown_wool_slab"
+    },
+    {
+      "icon": "model",
+      "id": "brown_wool_stairs"
+    },
+    {
+      "icon": "flat",
+      "id": "brush"
+    },
+    {
+      "icon": "flat",
+      "id": "bubble_coral"
+    },
+    {
+      "icon": "model",
+      "id": "bubble_coral_block"
+    },
+    {
+      "icon": "flat",
+      "id": "bubble_coral_fan"
+    },
+    {
+      "icon": "flat",
+      "id": "bucket"
+    },
+    {
+      "icon": "model",
+      "id": "budding_amethyst"
+    },
+    {
+      "icon": "flat",
+      "id": "bundle"
+    },
+    {
+      "icon": "flat",
+      "id": "buried_ancient_city_map"
+    },
+    {
+      "icon": "flat",
+      "id": "buried_mineshaft_map"
+    },
+    {
+      "icon": "flat",
+      "id": "buried_treasure_map"
+    },
+    {
+      "icon": "flat",
+      "id": "buried_trial_chambers_map"
+    },
+    {
+      "icon": "flat",
+      "id": "burn_pottery_sherd"
+    },
+    {
+      "icon": "flat",
+      "id": "bush"
+    },
+    {
+      "icon": "model",
+      "id": "cactus"
+    },
+    {
+      "icon": "flat",
+      "id": "cactus_flower"
+    },
+    {
+      "icon": "flat",
+      "id": "cake"
+    },
+    {
+      "icon": "model",
+      "id": "calcite"
+    },
+    {
+      "icon": "model",
+      "id": "calcite_pillar"
+    },
+    {
+      "icon": "model",
+      "id": "calcite_slab"
+    },
+    {
+      "icon": "model",
+      "id": "calcite_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "calcite_wall"
+    },
+    {
+      "icon": "model",
+      "id": "calibrated_sculk_sensor"
+    },
+    {
+      "icon": "flat",
+      "id": "camel_husk_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "camel_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "campfire"
+    },
+    {
+      "icon": "flat",
+      "id": "candle"
+    },
+    {
+      "icon": "flat",
+      "id": "carrot"
+    },
+    {
+      "icon": "flat",
+      "id": "carrot_on_a_stick"
+    },
+    {
+      "icon": "model",
+      "id": "cartography_table"
+    },
+    {
+      "icon": "model",
+      "id": "carved_pumpkin"
+    },
+    {
+      "icon": "flat",
+      "id": "cat_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "cauldron"
+    },
+    {
+      "icon": "flat",
+      "id": "cave_spider_spawn_egg"
+    },
+    {
+      "icon": "model",
+      "id": "chain_command_block"
+    },
+    {
+      "icon": "flat",
+      "id": "chainmail_boots"
+    },
+    {
+      "icon": "flat",
+      "id": "chainmail_chestplate"
+    },
+    {
+      "icon": "flat",
+      "id": "chainmail_helmet"
+    },
+    {
+      "icon": "flat",
+      "id": "chainmail_leggings"
+    },
+    {
+      "icon": "flat",
+      "id": "charcoal"
+    },
+    {
+      "icon": "flat",
+      "id": "cherry_boat"
+    },
+    {
+      "icon": "model",
+      "id": "cherry_button"
+    },
+    {
+      "icon": "flat",
+      "id": "cherry_chest_boat"
+    },
+    {
+      "icon": "flat",
+      "id": "cherry_door"
+    },
+    {
+      "icon": "model",
+      "id": "cherry_fence"
+    },
+    {
+      "icon": "model",
+      "id": "cherry_fence_gate"
+    },
+    {
+      "icon": "flat",
+      "id": "cherry_hanging_sign"
+    },
+    {
+      "icon": "model",
+      "id": "cherry_leaves"
+    },
+    {
+      "icon": "model",
+      "id": "cherry_log"
+    },
+    {
+      "icon": "model",
+      "id": "cherry_planks"
+    },
+    {
+      "icon": "model",
+      "id": "cherry_pressure_plate"
+    },
+    {
+      "icon": "flat",
+      "id": "cherry_sapling"
+    },
+    {
+      "icon": "model",
+      "id": "cherry_shelf"
+    },
+    {
+      "icon": "flat",
+      "id": "cherry_sign"
+    },
+    {
+      "icon": "model",
+      "id": "cherry_slab"
+    },
+    {
+      "icon": "model",
+      "id": "cherry_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "cherry_trapdoor"
+    },
+    {
+      "icon": "model",
+      "id": "cherry_wood"
+    },
+    {
+      "icon": "model",
+      "id": "chest"
+    },
+    {
+      "icon": "flat",
+      "id": "chest_minecart"
+    },
+    {
+      "icon": "flat",
+      "id": "chicken"
+    },
+    {
+      "icon": "flat",
+      "id": "chicken_spawn_egg"
+    },
+    {
+      "icon": "model",
+      "id": "chipped_anvil"
+    },
+    {
+      "icon": "model",
+      "id": "chiseled_bookshelf"
+    },
+    {
+      "icon": "model",
+      "id": "chiseled_cinnabar"
+    },
+    {
+      "icon": "model",
+      "id": "chiseled_copper"
+    },
+    {
+      "icon": "model",
+      "id": "chiseled_deepslate"
+    },
+    {
+      "icon": "model",
+      "id": "chiseled_nether_bricks"
+    },
+    {
+      "icon": "model",
+      "id": "chiseled_packed_ice"
+    },
+    {
+      "icon": "model",
+      "id": "chiseled_polished_blackstone"
+    },
+    {
+      "icon": "model",
+      "id": "chiseled_quartz_block"
+    },
+    {
+      "icon": "model",
+      "id": "chiseled_red_sandstone"
+    },
+    {
+      "icon": "model",
+      "id": "chiseled_resin_bricks"
+    },
+    {
+      "icon": "model",
+      "id": "chiseled_sandstone"
+    },
+    {
+      "icon": "model",
+      "id": "chiseled_soulshale"
+    },
+    {
+      "icon": "model",
+      "id": "chiseled_stone_bricks"
+    },
+    {
+      "icon": "model",
+      "id": "chiseled_sulfur"
+    },
+    {
+      "icon": "model",
+      "id": "chiseled_tuff"
+    },
+    {
+      "icon": "model",
+      "id": "chiseled_tuff_bricks"
+    },
+    {
+      "icon": "model",
+      "id": "chorus_flower"
+    },
+    {
+      "icon": "flat",
+      "id": "chorus_fruit"
+    },
+    {
+      "icon": "model",
+      "id": "chorus_plant"
+    },
+    {
+      "icon": "model",
+      "id": "cinnabar"
+    },
+    {
+      "icon": "model",
+      "id": "cinnabar_brick_slab"
+    },
+    {
+      "icon": "model",
+      "id": "cinnabar_brick_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "cinnabar_brick_wall"
+    },
+    {
+      "icon": "model",
+      "id": "cinnabar_bricks"
+    },
+    {
+      "icon": "model",
+      "id": "cinnabar_slab"
+    },
+    {
+      "icon": "model",
+      "id": "cinnabar_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "cinnabar_wall"
+    },
+    {
+      "icon": "model",
+      "id": "clay"
+    },
+    {
+      "icon": "flat",
+      "id": "clay_ball"
+    },
+    {
+      "icon": "flat",
+      "id": "clock"
+    },
+    {
+      "icon": "flat",
+      "id": "closed_eyeblossom"
+    },
+    {
+      "icon": "flat",
+      "id": "coal"
+    },
+    {
+      "icon": "model",
+      "id": "coal_block"
+    },
+    {
+      "icon": "model",
+      "id": "coal_ore"
+    },
+    {
+      "icon": "model",
+      "id": "coarse_dirt"
+    },
+    {
+      "icon": "flat",
+      "id": "coast_armor_trim_smithing_template"
+    },
+    {
+      "icon": "model",
+      "id": "cobbled_deepslate"
+    },
+    {
+      "icon": "model",
+      "id": "cobbled_deepslate_slab"
+    },
+    {
+      "icon": "model",
+      "id": "cobbled_deepslate_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "cobbled_deepslate_wall"
+    },
+    {
+      "icon": "model",
+      "id": "cobblestone"
+    },
+    {
+      "icon": "model",
+      "id": "cobblestone_slab"
+    },
+    {
+      "icon": "model",
+      "id": "cobblestone_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "cobblestone_wall"
+    },
+    {
+      "icon": "flat",
+      "id": "cobweb"
+    },
+    {
+      "icon": "flat",
+      "id": "cocoa_beans"
+    },
+    {
+      "icon": "flat",
+      "id": "cod"
+    },
+    {
+      "icon": "flat",
+      "id": "cod_bucket"
+    },
+    {
+      "icon": "flat",
+      "id": "cod_spawn_egg"
+    },
+    {
+      "icon": "model",
+      "id": "command_block"
+    },
+    {
+      "icon": "flat",
+      "id": "command_block_minecart"
+    },
+    {
+      "icon": "flat",
+      "id": "comparator"
+    },
+    {
+      "icon": "flat",
+      "id": "compass"
+    },
+    {
+      "icon": "model",
+      "id": "composter"
+    },
+    {
+      "icon": "none",
+      "id": "conduit"
+    },
+    {
+      "icon": "flat",
+      "id": "cooked_beef"
+    },
+    {
+      "icon": "flat",
+      "id": "cooked_chicken"
+    },
+    {
+      "icon": "flat",
+      "id": "cooked_cod"
+    },
+    {
+      "icon": "flat",
+      "id": "cooked_mutton"
+    },
+    {
+      "icon": "flat",
+      "id": "cooked_porkchop"
+    },
+    {
+      "icon": "flat",
+      "id": "cooked_rabbit"
+    },
+    {
+      "icon": "flat",
+      "id": "cooked_salmon"
+    },
+    {
+      "icon": "flat",
+      "id": "cookie"
+    },
+    {
+      "icon": "flat",
+      "id": "copper_axe"
+    },
+    {
+      "icon": "flat",
+      "id": "copper_bars"
+    },
+    {
+      "icon": "model",
+      "id": "copper_block"
+    },
+    {
+      "icon": "flat",
+      "id": "copper_boots"
+    },
+    {
+      "icon": "model",
+      "id": "copper_bulb"
+    },
+    {
+      "icon": "flat",
+      "id": "copper_chain"
+    },
+    {
+      "icon": "model",
+      "id": "copper_chest"
+    },
+    {
+      "icon": "flat",
+      "id": "copper_chestplate"
+    },
+    {
+      "icon": "flat",
+      "id": "copper_door"
+    },
+    {
+      "icon": "flat",
+      "id": "copper_golem_spawn_egg"
+    },
+    {
+      "icon": "none",
+      "id": "copper_golem_statue"
+    },
+    {
+      "icon": "model",
+      "id": "copper_grate"
+    },
+    {
+      "icon": "flat",
+      "id": "copper_helmet"
+    },
+    {
+      "icon": "flat",
+      "id": "copper_hoe"
+    },
+    {
+      "icon": "flat",
+      "id": "copper_horse_armor"
+    },
+    {
+      "icon": "flat",
+      "id": "copper_ingot"
+    },
+    {
+      "icon": "flat",
+      "id": "copper_lantern"
+    },
+    {
+      "icon": "flat",
+      "id": "copper_leggings"
+    },
+    {
+      "icon": "flat",
+      "id": "copper_nautilus_armor"
+    },
+    {
+      "icon": "flat",
+      "id": "copper_nugget"
+    },
+    {
+      "icon": "model",
+      "id": "copper_ore"
+    },
+    {
+      "icon": "flat",
+      "id": "copper_pickaxe"
+    },
+    {
+      "icon": "flat",
+      "id": "copper_shovel"
+    },
+    {
+      "icon": "flat",
+      "id": "copper_spear"
+    },
+    {
+      "icon": "flat",
+      "id": "copper_sword"
+    },
+    {
+      "icon": "flat",
+      "id": "copper_torch"
+    },
+    {
+      "icon": "model",
+      "id": "copper_trapdoor"
+    },
+    {
+      "icon": "flat",
+      "id": "cornflower"
+    },
+    {
+      "icon": "flat",
+      "id": "cow_spawn_egg"
+    },
+    {
+      "icon": "model",
+      "id": "cracked_deepslate_bricks"
+    },
+    {
+      "icon": "model",
+      "id": "cracked_deepslate_tiles"
+    },
+    {
+      "icon": "model",
+      "id": "cracked_nether_bricks"
+    },
+    {
+      "icon": "model",
+      "id": "cracked_polished_blackstone_bricks"
+    },
+    {
+      "icon": "model",
+      "id": "cracked_stone_bricks"
+    },
+    {
+      "icon": "model",
+      "id": "crafter"
+    },
+    {
+      "icon": "model",
+      "id": "crafting_table"
+    },
+    {
+      "icon": "model",
+      "id": "creaking_heart"
+    },
+    {
+      "icon": "flat",
+      "id": "creaking_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "creeper_banner_pattern"
+    },
+    {
+      "icon": "none",
+      "id": "creeper_head"
+    },
+    {
+      "icon": "flat",
+      "id": "creeper_spawn_egg"
+    },
+    {
+      "icon": "model",
+      "id": "crimson_button"
+    },
+    {
+      "icon": "flat",
+      "id": "crimson_door"
+    },
+    {
+      "icon": "model",
+      "id": "crimson_fence"
+    },
+    {
+      "icon": "model",
+      "id": "crimson_fence_gate"
+    },
+    {
+      "icon": "flat",
+      "id": "crimson_fungus"
+    },
+    {
+      "icon": "flat",
+      "id": "crimson_hanging_sign"
+    },
+    {
+      "icon": "model",
+      "id": "crimson_hyphae"
+    },
+    {
+      "icon": "model",
+      "id": "crimson_nylium"
+    },
+    {
+      "icon": "model",
+      "id": "crimson_planks"
+    },
+    {
+      "icon": "model",
+      "id": "crimson_pressure_plate"
+    },
+    {
+      "icon": "flat",
+      "id": "crimson_roots"
+    },
+    {
+      "icon": "model",
+      "id": "crimson_shelf"
+    },
+    {
+      "icon": "flat",
+      "id": "crimson_sign"
+    },
+    {
+      "icon": "model",
+      "id": "crimson_slab"
+    },
+    {
+      "icon": "model",
+      "id": "crimson_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "crimson_stem"
+    },
+    {
+      "icon": "model",
+      "id": "crimson_trapdoor"
+    },
+    {
+      "icon": "flat",
+      "id": "crossbow"
+    },
+    {
+      "icon": "model",
+      "id": "crying_obsidian"
+    },
+    {
+      "icon": "model",
+      "id": "cut_copper"
+    },
+    {
+      "icon": "model",
+      "id": "cut_copper_slab"
+    },
+    {
+      "icon": "model",
+      "id": "cut_copper_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "cut_red_sandstone"
+    },
+    {
+      "icon": "model",
+      "id": "cut_red_sandstone_slab"
+    },
+    {
+      "icon": "model",
+      "id": "cut_sandstone"
+    },
+    {
+      "icon": "model",
+      "id": "cut_sandstone_slab"
+    },
+    {
+      "icon": "none",
+      "id": "cyan_banner"
+    },
+    {
+      "icon": "model",
+      "id": "cyan_bed"
+    },
+    {
+      "icon": "flat",
+      "id": "cyan_bundle"
+    },
+    {
+      "icon": "flat",
+      "id": "cyan_candle"
+    },
+    {
+      "icon": "model",
+      "id": "cyan_carpet"
+    },
+    {
+      "icon": "model",
+      "id": "cyan_concrete"
+    },
+    {
+      "icon": "model",
+      "id": "cyan_concrete_powder"
+    },
+    {
+      "icon": "model",
+      "id": "cyan_concrete_slab"
+    },
+    {
+      "icon": "model",
+      "id": "cyan_concrete_stairs"
+    },
+    {
+      "icon": "flat",
+      "id": "cyan_cushion"
+    },
+    {
+      "icon": "flat",
+      "id": "cyan_dye"
+    },
+    {
+      "icon": "model",
+      "id": "cyan_glazed_terracotta"
+    },
+    {
+      "icon": "flat",
+      "id": "cyan_harness"
+    },
+    {
+      "icon": "model",
+      "id": "cyan_shulker_box"
+    },
+    {
+      "icon": "model",
+      "id": "cyan_stained_glass"
+    },
+    {
+      "icon": "flat",
+      "id": "cyan_stained_glass_pane"
+    },
+    {
+      "icon": "model",
+      "id": "cyan_terracotta"
+    },
+    {
+      "icon": "model",
+      "id": "cyan_wool"
+    },
+    {
+      "icon": "model",
+      "id": "cyan_wool_slab"
+    },
+    {
+      "icon": "model",
+      "id": "cyan_wool_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "damaged_anvil"
+    },
+    {
+      "icon": "flat",
+      "id": "dandelion"
+    },
+    {
+      "icon": "flat",
+      "id": "danger_pottery_sherd"
+    },
+    {
+      "icon": "flat",
+      "id": "dark_oak_boat"
+    },
+    {
+      "icon": "model",
+      "id": "dark_oak_button"
+    },
+    {
+      "icon": "flat",
+      "id": "dark_oak_chest_boat"
+    },
+    {
+      "icon": "flat",
+      "id": "dark_oak_door"
+    },
+    {
+      "icon": "model",
+      "id": "dark_oak_fence"
+    },
+    {
+      "icon": "model",
+      "id": "dark_oak_fence_gate"
+    },
+    {
+      "icon": "flat",
+      "id": "dark_oak_hanging_sign"
+    },
+    {
+      "icon": "model",
+      "id": "dark_oak_leaves"
+    },
+    {
+      "icon": "model",
+      "id": "dark_oak_log"
+    },
+    {
+      "icon": "model",
+      "id": "dark_oak_planks"
+    },
+    {
+      "icon": "model",
+      "id": "dark_oak_pressure_plate"
+    },
+    {
+      "icon": "flat",
+      "id": "dark_oak_sapling"
+    },
+    {
+      "icon": "model",
+      "id": "dark_oak_shelf"
+    },
+    {
+      "icon": "flat",
+      "id": "dark_oak_sign"
+    },
+    {
+      "icon": "model",
+      "id": "dark_oak_slab"
+    },
+    {
+      "icon": "model",
+      "id": "dark_oak_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "dark_oak_trapdoor"
+    },
+    {
+      "icon": "model",
+      "id": "dark_oak_wood"
+    },
+    {
+      "icon": "model",
+      "id": "dark_prismarine"
+    },
+    {
+      "icon": "model",
+      "id": "dark_prismarine_slab"
+    },
+    {
+      "icon": "model",
+      "id": "dark_prismarine_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "daylight_detector"
+    },
+    {
+      "icon": "flat",
+      "id": "dead_brain_coral"
+    },
+    {
+      "icon": "model",
+      "id": "dead_brain_coral_block"
+    },
+    {
+      "icon": "flat",
+      "id": "dead_brain_coral_fan"
+    },
+    {
+      "icon": "flat",
+      "id": "dead_bubble_coral"
+    },
+    {
+      "icon": "model",
+      "id": "dead_bubble_coral_block"
+    },
+    {
+      "icon": "flat",
+      "id": "dead_bubble_coral_fan"
+    },
+    {
+      "icon": "flat",
+      "id": "dead_bush"
+    },
+    {
+      "icon": "flat",
+      "id": "dead_fire_coral"
+    },
+    {
+      "icon": "model",
+      "id": "dead_fire_coral_block"
+    },
+    {
+      "icon": "flat",
+      "id": "dead_fire_coral_fan"
+    },
+    {
+      "icon": "flat",
+      "id": "dead_horn_coral"
+    },
+    {
+      "icon": "model",
+      "id": "dead_horn_coral_block"
+    },
+    {
+      "icon": "flat",
+      "id": "dead_horn_coral_fan"
+    },
+    {
+      "icon": "flat",
+      "id": "dead_tube_coral"
+    },
+    {
+      "icon": "model",
+      "id": "dead_tube_coral_block"
+    },
+    {
+      "icon": "flat",
+      "id": "dead_tube_coral_fan"
+    },
+    {
+      "icon": "flat",
+      "id": "debug_stick"
+    },
+    {
+      "icon": "none",
+      "id": "decorated_pot"
+    },
+    {
+      "icon": "model",
+      "id": "deepslate"
+    },
+    {
+      "icon": "model",
+      "id": "deepslate_brick_slab"
+    },
+    {
+      "icon": "model",
+      "id": "deepslate_brick_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "deepslate_brick_wall"
+    },
+    {
+      "icon": "model",
+      "id": "deepslate_bricks"
+    },
+    {
+      "icon": "model",
+      "id": "deepslate_coal_ore"
+    },
+    {
+      "icon": "model",
+      "id": "deepslate_copper_ore"
+    },
+    {
+      "icon": "model",
+      "id": "deepslate_diamond_ore"
+    },
+    {
+      "icon": "model",
+      "id": "deepslate_emerald_ore"
+    },
+    {
+      "icon": "model",
+      "id": "deepslate_gold_ore"
+    },
+    {
+      "icon": "model",
+      "id": "deepslate_iron_ore"
+    },
+    {
+      "icon": "model",
+      "id": "deepslate_lapis_ore"
+    },
+    {
+      "icon": "model",
+      "id": "deepslate_redstone_ore"
+    },
+    {
+      "icon": "model",
+      "id": "deepslate_tile_slab"
+    },
+    {
+      "icon": "model",
+      "id": "deepslate_tile_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "deepslate_tile_wall"
+    },
+    {
+      "icon": "model",
+      "id": "deepslate_tiles"
+    },
+    {
+      "icon": "flat",
+      "id": "desert_pyramid_map"
+    },
+    {
+      "icon": "flat",
+      "id": "desert_village_map"
+    },
+    {
+      "icon": "flat",
+      "id": "detector_rail"
+    },
+    {
+      "icon": "flat",
+      "id": "diamond"
+    },
+    {
+      "icon": "flat",
+      "id": "diamond_axe"
+    },
+    {
+      "icon": "model",
+      "id": "diamond_block"
+    },
+    {
+      "icon": "flat",
+      "id": "diamond_boots"
+    },
+    {
+      "icon": "flat",
+      "id": "diamond_chestplate"
+    },
+    {
+      "icon": "flat",
+      "id": "diamond_helmet"
+    },
+    {
+      "icon": "flat",
+      "id": "diamond_hoe"
+    },
+    {
+      "icon": "flat",
+      "id": "diamond_horse_armor"
+    },
+    {
+      "icon": "flat",
+      "id": "diamond_leggings"
+    },
+    {
+      "icon": "flat",
+      "id": "diamond_nautilus_armor"
+    },
+    {
+      "icon": "model",
+      "id": "diamond_ore"
+    },
+    {
+      "icon": "flat",
+      "id": "diamond_pickaxe"
+    },
+    {
+      "icon": "flat",
+      "id": "diamond_shovel"
+    },
+    {
+      "icon": "flat",
+      "id": "diamond_spear"
+    },
+    {
+      "icon": "flat",
+      "id": "diamond_sword"
+    },
+    {
+      "icon": "model",
+      "id": "diorite"
+    },
+    {
+      "icon": "model",
+      "id": "diorite_slab"
+    },
+    {
+      "icon": "model",
+      "id": "diorite_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "diorite_wall"
+    },
+    {
+      "icon": "model",
+      "id": "dirt"
+    },
+    {
+      "icon": "model",
+      "id": "dirt_path"
+    },
+    {
+      "icon": "flat",
+      "id": "disc_fragment_5"
+    },
+    {
+      "icon": "model",
+      "id": "dispenser"
+    },
+    {
+      "icon": "flat",
+      "id": "dolphin_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "donkey_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "dragon_breath"
+    },
+    {
+      "icon": "model",
+      "id": "dragon_egg"
+    },
+    {
+      "icon": "none",
+      "id": "dragon_head"
+    },
+    {
+      "icon": "model",
+      "id": "dried_ghast"
+    },
+    {
+      "icon": "flat",
+      "id": "dried_kelp"
+    },
+    {
+      "icon": "model",
+      "id": "dried_kelp_block"
+    },
+    {
+      "icon": "model",
+      "id": "dripstone_block"
+    },
+    {
+      "icon": "model",
+      "id": "dropper"
+    },
+    {
+      "icon": "flat",
+      "id": "drowned_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "dune_armor_trim_smithing_template"
+    },
+    {
+      "icon": "flat",
+      "id": "echo_shard"
+    },
+    {
+      "icon": "flat",
+      "id": "egg"
+    },
+    {
+      "icon": "flat",
+      "id": "elder_guardian_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "elytra"
+    },
+    {
+      "icon": "flat",
+      "id": "emerald"
+    },
+    {
+      "icon": "model",
+      "id": "emerald_block"
+    },
+    {
+      "icon": "model",
+      "id": "emerald_ore"
+    },
+    {
+      "icon": "flat",
+      "id": "enchanted_book"
+    },
+    {
+      "icon": "flat",
+      "id": "enchanted_golden_apple"
+    },
+    {
+      "icon": "model",
+      "id": "enchanting_table"
+    },
+    {
+      "icon": "flat",
+      "id": "end_crystal"
+    },
+    {
+      "icon": "model",
+      "id": "end_portal_frame"
+    },
+    {
+      "icon": "model",
+      "id": "end_rod"
+    },
+    {
+      "icon": "model",
+      "id": "end_stone"
+    },
+    {
+      "icon": "model",
+      "id": "end_stone_brick_slab"
+    },
+    {
+      "icon": "model",
+      "id": "end_stone_brick_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "end_stone_brick_wall"
+    },
+    {
+      "icon": "model",
+      "id": "end_stone_bricks"
+    },
+    {
+      "icon": "model",
+      "id": "ender_chest"
+    },
+    {
+      "icon": "flat",
+      "id": "ender_dragon_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "ender_eye"
+    },
+    {
+      "icon": "flat",
+      "id": "ender_pearl"
+    },
+    {
+      "icon": "flat",
+      "id": "enderman_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "endermite_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "evoker_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "experience_bottle"
+    },
+    {
+      "icon": "flat",
+      "id": "explorer_pottery_sherd"
+    },
+    {
+      "icon": "model",
+      "id": "exposed_chiseled_copper"
+    },
+    {
+      "icon": "model",
+      "id": "exposed_copper"
+    },
+    {
+      "icon": "flat",
+      "id": "exposed_copper_bars"
+    },
+    {
+      "icon": "model",
+      "id": "exposed_copper_bulb"
+    },
+    {
+      "icon": "flat",
+      "id": "exposed_copper_chain"
+    },
+    {
+      "icon": "model",
+      "id": "exposed_copper_chest"
+    },
+    {
+      "icon": "flat",
+      "id": "exposed_copper_door"
+    },
+    {
+      "icon": "none",
+      "id": "exposed_copper_golem_statue"
+    },
+    {
+      "icon": "model",
+      "id": "exposed_copper_grate"
+    },
+    {
+      "icon": "flat",
+      "id": "exposed_copper_lantern"
+    },
+    {
+      "icon": "model",
+      "id": "exposed_copper_trapdoor"
+    },
+    {
+      "icon": "model",
+      "id": "exposed_cut_copper"
+    },
+    {
+      "icon": "model",
+      "id": "exposed_cut_copper_slab"
+    },
+    {
+      "icon": "model",
+      "id": "exposed_cut_copper_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "exposed_lightning_rod"
+    },
+    {
+      "icon": "flat",
+      "id": "eye_armor_trim_smithing_template"
+    },
+    {
+      "icon": "model",
+      "id": "farmland"
+    },
+    {
+      "icon": "flat",
+      "id": "feather"
+    },
+    {
+      "icon": "flat",
+      "id": "fermented_spider_eye"
+    },
+    {
+      "icon": "flat",
+      "id": "fern"
+    },
+    {
+      "icon": "flat",
+      "id": "field_masoned_banner_pattern"
+    },
+    {
+      "icon": "flat",
+      "id": "filled_map"
+    },
+    {
+      "icon": "flat",
+      "id": "fire_charge"
+    },
+    {
+      "icon": "flat",
+      "id": "fire_coral"
+    },
+    {
+      "icon": "model",
+      "id": "fire_coral_block"
+    },
+    {
+      "icon": "flat",
+      "id": "fire_coral_fan"
+    },
+    {
+      "icon": "flat",
+      "id": "firefly_bush"
+    },
+    {
+      "icon": "flat",
+      "id": "firework_rocket"
+    },
+    {
+      "icon": "flat",
+      "id": "firework_star"
+    },
+    {
+      "icon": "flat",
+      "id": "fishing_rod"
+    },
+    {
+      "icon": "model",
+      "id": "fletching_table"
+    },
+    {
+      "icon": "flat",
+      "id": "flint"
+    },
+    {
+      "icon": "flat",
+      "id": "flint_and_steel"
+    },
+    {
+      "icon": "flat",
+      "id": "flow_armor_trim_smithing_template"
+    },
+    {
+      "icon": "flat",
+      "id": "flow_banner_pattern"
+    },
+    {
+      "icon": "flat",
+      "id": "flow_pottery_sherd"
+    },
+    {
+      "icon": "flat",
+      "id": "flower_banner_pattern"
+    },
+    {
+      "icon": "flat",
+      "id": "flower_pot"
+    },
+    {
+      "icon": "model",
+      "id": "flowering_azalea"
+    },
+    {
+      "icon": "model",
+      "id": "flowering_azalea_leaves"
+    },
+    {
+      "icon": "flat",
+      "id": "fox_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "friend_pottery_sherd"
+    },
+    {
+      "icon": "flat",
+      "id": "frog_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "frogspawn"
+    },
+    {
+      "icon": "flat",
+      "id": "frostbite_spawn_egg"
+    },
+    {
+      "icon": "model",
+      "id": "furnace"
+    },
+    {
+      "icon": "flat",
+      "id": "furnace_minecart"
+    },
+    {
+      "icon": "flat",
+      "id": "ghast_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "ghast_tear"
+    },
+    {
+      "icon": "model",
+      "id": "gilded_blackstone"
+    },
+    {
+      "icon": "model",
+      "id": "glass"
+    },
+    {
+      "icon": "flat",
+      "id": "glass_bottle"
+    },
+    {
+      "icon": "flat",
+      "id": "glass_pane"
+    },
+    {
+      "icon": "flat",
+      "id": "glistering_melon_slice"
+    },
+    {
+      "icon": "flat",
+      "id": "globe_banner_pattern"
+    },
+    {
+      "icon": "flat",
+      "id": "glow_berries"
+    },
+    {
+      "icon": "flat",
+      "id": "glow_ink_sac"
+    },
+    {
+      "icon": "flat",
+      "id": "glow_item_frame"
+    },
+    {
+      "icon": "flat",
+      "id": "glow_lichen"
+    },
+    {
+      "icon": "flat",
+      "id": "glow_squid_spawn_egg"
+    },
+    {
+      "icon": "model",
+      "id": "glowstone"
+    },
+    {
+      "icon": "flat",
+      "id": "glowstone_dust"
+    },
+    {
+      "icon": "flat",
+      "id": "goat_horn"
+    },
+    {
+      "icon": "flat",
+      "id": "goat_spawn_egg"
+    },
+    {
+      "icon": "model",
+      "id": "gold_block"
+    },
+    {
+      "icon": "flat",
+      "id": "gold_ingot"
+    },
+    {
+      "icon": "flat",
+      "id": "gold_nugget"
+    },
+    {
+      "icon": "model",
+      "id": "gold_ore"
+    },
+    {
+      "icon": "flat",
+      "id": "golden_apple"
+    },
+    {
+      "icon": "flat",
+      "id": "golden_axe"
+    },
+    {
+      "icon": "flat",
+      "id": "golden_boots"
+    },
+    {
+      "icon": "flat",
+      "id": "golden_carrot"
+    },
+    {
+      "icon": "flat",
+      "id": "golden_chestplate"
+    },
+    {
+      "icon": "flat",
+      "id": "golden_dandelion"
+    },
+    {
+      "icon": "flat",
+      "id": "golden_helmet"
+    },
+    {
+      "icon": "flat",
+      "id": "golden_hoe"
+    },
+    {
+      "icon": "flat",
+      "id": "golden_horse_armor"
+    },
+    {
+      "icon": "flat",
+      "id": "golden_leggings"
+    },
+    {
+      "icon": "flat",
+      "id": "golden_nautilus_armor"
+    },
+    {
+      "icon": "flat",
+      "id": "golden_pickaxe"
+    },
+    {
+      "icon": "flat",
+      "id": "golden_shovel"
+    },
+    {
+      "icon": "flat",
+      "id": "golden_spear"
+    },
+    {
+      "icon": "flat",
+      "id": "golden_sword"
+    },
+    {
+      "icon": "model",
+      "id": "granite"
+    },
+    {
+      "icon": "model",
+      "id": "granite_slab"
+    },
+    {
+      "icon": "model",
+      "id": "granite_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "granite_wall"
+    },
+    {
+      "icon": "model",
+      "id": "grass_block"
+    },
+    {
+      "icon": "model",
+      "id": "gravel"
+    },
+    {
+      "icon": "none",
+      "id": "gray_banner"
+    },
+    {
+      "icon": "model",
+      "id": "gray_bed"
+    },
+    {
+      "icon": "flat",
+      "id": "gray_bundle"
+    },
+    {
+      "icon": "flat",
+      "id": "gray_candle"
+    },
+    {
+      "icon": "model",
+      "id": "gray_carpet"
+    },
+    {
+      "icon": "model",
+      "id": "gray_concrete"
+    },
+    {
+      "icon": "model",
+      "id": "gray_concrete_powder"
+    },
+    {
+      "icon": "model",
+      "id": "gray_concrete_slab"
+    },
+    {
+      "icon": "model",
+      "id": "gray_concrete_stairs"
+    },
+    {
+      "icon": "flat",
+      "id": "gray_cushion"
+    },
+    {
+      "icon": "flat",
+      "id": "gray_dye"
+    },
+    {
+      "icon": "model",
+      "id": "gray_glazed_terracotta"
+    },
+    {
+      "icon": "flat",
+      "id": "gray_harness"
+    },
+    {
+      "icon": "model",
+      "id": "gray_shulker_box"
+    },
+    {
+      "icon": "model",
+      "id": "gray_stained_glass"
+    },
+    {
+      "icon": "flat",
+      "id": "gray_stained_glass_pane"
+    },
+    {
+      "icon": "model",
+      "id": "gray_terracotta"
+    },
+    {
+      "icon": "model",
+      "id": "gray_wool"
+    },
+    {
+      "icon": "model",
+      "id": "gray_wool_slab"
+    },
+    {
+      "icon": "model",
+      "id": "gray_wool_stairs"
+    },
+    {
+      "icon": "none",
+      "id": "green_banner"
+    },
+    {
+      "icon": "model",
+      "id": "green_bed"
+    },
+    {
+      "icon": "flat",
+      "id": "green_bundle"
+    },
+    {
+      "icon": "flat",
+      "id": "green_candle"
+    },
+    {
+      "icon": "model",
+      "id": "green_carpet"
+    },
+    {
+      "icon": "model",
+      "id": "green_concrete"
+    },
+    {
+      "icon": "model",
+      "id": "green_concrete_powder"
+    },
+    {
+      "icon": "model",
+      "id": "green_concrete_slab"
+    },
+    {
+      "icon": "model",
+      "id": "green_concrete_stairs"
+    },
+    {
+      "icon": "flat",
+      "id": "green_cushion"
+    },
+    {
+      "icon": "flat",
+      "id": "green_dye"
+    },
+    {
+      "icon": "model",
+      "id": "green_glazed_terracotta"
+    },
+    {
+      "icon": "flat",
+      "id": "green_harness"
+    },
+    {
+      "icon": "model",
+      "id": "green_shulker_box"
+    },
+    {
+      "icon": "model",
+      "id": "green_stained_glass"
+    },
+    {
+      "icon": "flat",
+      "id": "green_stained_glass_pane"
+    },
+    {
+      "icon": "model",
+      "id": "green_terracotta"
+    },
+    {
+      "icon": "model",
+      "id": "green_wool"
+    },
+    {
+      "icon": "model",
+      "id": "green_wool_slab"
+    },
+    {
+      "icon": "model",
+      "id": "green_wool_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "grindstone"
+    },
+    {
+      "icon": "flat",
+      "id": "guardian_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "gunpowder"
+    },
+    {
+      "icon": "flat",
+      "id": "guster_banner_pattern"
+    },
+    {
+      "icon": "flat",
+      "id": "guster_pottery_sherd"
+    },
+    {
+      "icon": "flat",
+      "id": "hanging_roots"
+    },
+    {
+      "icon": "flat",
+      "id": "happy_ghast_spawn_egg"
+    },
+    {
+      "icon": "model",
+      "id": "hay_block"
+    },
+    {
+      "icon": "flat",
+      "id": "heart_of_the_sea"
+    },
+    {
+      "icon": "flat",
+      "id": "heart_pottery_sherd"
+    },
+    {
+      "icon": "flat",
+      "id": "heartbreak_pottery_sherd"
+    },
+    {
+      "icon": "none",
+      "id": "heavy_core"
+    },
+    {
+      "icon": "model",
+      "id": "heavy_weighted_pressure_plate"
+    },
+    {
+      "icon": "flat",
+      "id": "hoglin_spawn_egg"
+    },
+    {
+      "icon": "model",
+      "id": "honey_block"
+    },
+    {
+      "icon": "flat",
+      "id": "honey_bottle"
+    },
+    {
+      "icon": "flat",
+      "id": "honeycomb"
+    },
+    {
+      "icon": "model",
+      "id": "honeycomb_block"
+    },
+    {
+      "icon": "flat",
+      "id": "hopper"
+    },
+    {
+      "icon": "flat",
+      "id": "hopper_minecart"
+    },
+    {
+      "icon": "flat",
+      "id": "horn_coral"
+    },
+    {
+      "icon": "model",
+      "id": "horn_coral_block"
+    },
+    {
+      "icon": "flat",
+      "id": "horn_coral_fan"
+    },
+    {
+      "icon": "flat",
+      "id": "horse_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "host_armor_trim_smithing_template"
+    },
+    {
+      "icon": "flat",
+      "id": "howl_pottery_sherd"
+    },
+    {
+      "icon": "flat",
+      "id": "husk_spawn_egg"
+    },
+    {
+      "icon": "model",
+      "id": "ice"
+    },
+    {
+      "icon": "flat",
+      "id": "ice_ball"
+    },
+    {
+      "icon": "flat",
+      "id": "ice_crystal"
+    },
+    {
+      "icon": "flat",
+      "id": "icicle"
+    },
+    {
+      "icon": "model",
+      "id": "infested_chiseled_stone_bricks"
+    },
+    {
+      "icon": "model",
+      "id": "infested_cobblestone"
+    },
+    {
+      "icon": "model",
+      "id": "infested_cracked_stone_bricks"
+    },
+    {
+      "icon": "model",
+      "id": "infested_deepslate"
+    },
+    {
+      "icon": "model",
+      "id": "infested_mossy_stone_bricks"
+    },
+    {
+      "icon": "model",
+      "id": "infested_stone"
+    },
+    {
+      "icon": "model",
+      "id": "infested_stone_bricks"
+    },
+    {
+      "icon": "flat",
+      "id": "ink_sac"
+    },
+    {
+      "icon": "flat",
+      "id": "iron_axe"
+    },
+    {
+      "icon": "flat",
+      "id": "iron_bars"
+    },
+    {
+      "icon": "model",
+      "id": "iron_block"
+    },
+    {
+      "icon": "flat",
+      "id": "iron_boots"
+    },
+    {
+      "icon": "flat",
+      "id": "iron_chain"
+    },
+    {
+      "icon": "flat",
+      "id": "iron_chestplate"
+    },
+    {
+      "icon": "flat",
+      "id": "iron_door"
+    },
+    {
+      "icon": "flat",
+      "id": "iron_golem_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "iron_helmet"
+    },
+    {
+      "icon": "flat",
+      "id": "iron_hoe"
+    },
+    {
+      "icon": "flat",
+      "id": "iron_horse_armor"
+    },
+    {
+      "icon": "flat",
+      "id": "iron_ingot"
+    },
+    {
+      "icon": "flat",
+      "id": "iron_leggings"
+    },
+    {
+      "icon": "flat",
+      "id": "iron_nautilus_armor"
+    },
+    {
+      "icon": "flat",
+      "id": "iron_nugget"
+    },
+    {
+      "icon": "model",
+      "id": "iron_ore"
+    },
+    {
+      "icon": "flat",
+      "id": "iron_pickaxe"
+    },
+    {
+      "icon": "flat",
+      "id": "iron_shovel"
+    },
+    {
+      "icon": "flat",
+      "id": "iron_spear"
+    },
+    {
+      "icon": "flat",
+      "id": "iron_sword"
+    },
+    {
+      "icon": "model",
+      "id": "iron_trapdoor"
+    },
+    {
+      "icon": "flat",
+      "id": "item_frame"
+    },
+    {
+      "icon": "model",
+      "id": "jack_o_lantern"
+    },
+    {
+      "icon": "model",
+      "id": "jigsaw"
+    },
+    {
+      "icon": "model",
+      "id": "jukebox"
+    },
+    {
+      "icon": "flat",
+      "id": "jungle_boat"
+    },
+    {
+      "icon": "model",
+      "id": "jungle_button"
+    },
+    {
+      "icon": "flat",
+      "id": "jungle_chest_boat"
+    },
+    {
+      "icon": "flat",
+      "id": "jungle_door"
+    },
+    {
+      "icon": "model",
+      "id": "jungle_fence"
+    },
+    {
+      "icon": "model",
+      "id": "jungle_fence_gate"
+    },
+    {
+      "icon": "flat",
+      "id": "jungle_hanging_sign"
+    },
+    {
+      "icon": "model",
+      "id": "jungle_leaves"
+    },
+    {
+      "icon": "model",
+      "id": "jungle_log"
+    },
+    {
+      "icon": "model",
+      "id": "jungle_planks"
+    },
+    {
+      "icon": "model",
+      "id": "jungle_pressure_plate"
+    },
+    {
+      "icon": "flat",
+      "id": "jungle_pyramid_map"
+    },
+    {
+      "icon": "flat",
+      "id": "jungle_sapling"
+    },
+    {
+      "icon": "model",
+      "id": "jungle_shelf"
+    },
+    {
+      "icon": "flat",
+      "id": "jungle_sign"
+    },
+    {
+      "icon": "model",
+      "id": "jungle_slab"
+    },
+    {
+      "icon": "model",
+      "id": "jungle_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "jungle_trapdoor"
+    },
+    {
+      "icon": "model",
+      "id": "jungle_wood"
+    },
+    {
+      "icon": "flat",
+      "id": "kelp"
+    },
+    {
+      "icon": "flat",
+      "id": "knowledge_book"
+    },
+    {
+      "icon": "flat",
+      "id": "ladder"
+    },
+    {
+      "icon": "flat",
+      "id": "lantern"
+    },
+    {
+      "icon": "model",
+      "id": "lapis_block"
+    },
+    {
+      "icon": "flat",
+      "id": "lapis_lazuli"
+    },
+    {
+      "icon": "model",
+      "id": "lapis_ore"
+    },
+    {
+      "icon": "flat",
+      "id": "large_amethyst_bud"
+    },
+    {
+      "icon": "flat",
+      "id": "large_fern"
+    },
+    {
+      "icon": "flat",
+      "id": "lava_bucket"
+    },
+    {
+      "icon": "flat",
+      "id": "lead"
+    },
+    {
+      "icon": "flat",
+      "id": "leaf_litter"
+    },
+    {
+      "icon": "flat",
+      "id": "leather"
+    },
+    {
+      "icon": "flat",
+      "id": "leather_boots"
+    },
+    {
+      "icon": "flat",
+      "id": "leather_chestplate"
+    },
+    {
+      "icon": "flat",
+      "id": "leather_helmet"
+    },
+    {
+      "icon": "flat",
+      "id": "leather_horse_armor"
+    },
+    {
+      "icon": "flat",
+      "id": "leather_leggings"
+    },
+    {
+      "icon": "model",
+      "id": "lectern"
+    },
+    {
+      "icon": "flat",
+      "id": "lever"
+    },
+    {
+      "icon": "flat",
+      "id": "light"
+    },
+    {
+      "icon": "none",
+      "id": "light_blue_banner"
+    },
+    {
+      "icon": "model",
+      "id": "light_blue_bed"
+    },
+    {
+      "icon": "flat",
+      "id": "light_blue_bundle"
+    },
+    {
+      "icon": "flat",
+      "id": "light_blue_candle"
+    },
+    {
+      "icon": "model",
+      "id": "light_blue_carpet"
+    },
+    {
+      "icon": "model",
+      "id": "light_blue_concrete"
+    },
+    {
+      "icon": "model",
+      "id": "light_blue_concrete_powder"
+    },
+    {
+      "icon": "model",
+      "id": "light_blue_concrete_slab"
+    },
+    {
+      "icon": "model",
+      "id": "light_blue_concrete_stairs"
+    },
+    {
+      "icon": "flat",
+      "id": "light_blue_cushion"
+    },
+    {
+      "icon": "flat",
+      "id": "light_blue_dye"
+    },
+    {
+      "icon": "model",
+      "id": "light_blue_glazed_terracotta"
+    },
+    {
+      "icon": "flat",
+      "id": "light_blue_harness"
+    },
+    {
+      "icon": "model",
+      "id": "light_blue_shulker_box"
+    },
+    {
+      "icon": "model",
+      "id": "light_blue_stained_glass"
+    },
+    {
+      "icon": "flat",
+      "id": "light_blue_stained_glass_pane"
+    },
+    {
+      "icon": "model",
+      "id": "light_blue_terracotta"
+    },
+    {
+      "icon": "model",
+      "id": "light_blue_wool"
+    },
+    {
+      "icon": "model",
+      "id": "light_blue_wool_slab"
+    },
+    {
+      "icon": "model",
+      "id": "light_blue_wool_stairs"
+    },
+    {
+      "icon": "none",
+      "id": "light_gray_banner"
+    },
+    {
+      "icon": "model",
+      "id": "light_gray_bed"
+    },
+    {
+      "icon": "flat",
+      "id": "light_gray_bundle"
+    },
+    {
+      "icon": "flat",
+      "id": "light_gray_candle"
+    },
+    {
+      "icon": "model",
+      "id": "light_gray_carpet"
+    },
+    {
+      "icon": "model",
+      "id": "light_gray_concrete"
+    },
+    {
+      "icon": "model",
+      "id": "light_gray_concrete_powder"
+    },
+    {
+      "icon": "model",
+      "id": "light_gray_concrete_slab"
+    },
+    {
+      "icon": "model",
+      "id": "light_gray_concrete_stairs"
+    },
+    {
+      "icon": "flat",
+      "id": "light_gray_cushion"
+    },
+    {
+      "icon": "flat",
+      "id": "light_gray_dye"
+    },
+    {
+      "icon": "model",
+      "id": "light_gray_glazed_terracotta"
+    },
+    {
+      "icon": "flat",
+      "id": "light_gray_harness"
+    },
+    {
+      "icon": "model",
+      "id": "light_gray_shulker_box"
+    },
+    {
+      "icon": "model",
+      "id": "light_gray_stained_glass"
+    },
+    {
+      "icon": "flat",
+      "id": "light_gray_stained_glass_pane"
+    },
+    {
+      "icon": "model",
+      "id": "light_gray_terracotta"
+    },
+    {
+      "icon": "model",
+      "id": "light_gray_wool"
+    },
+    {
+      "icon": "model",
+      "id": "light_gray_wool_slab"
+    },
+    {
+      "icon": "model",
+      "id": "light_gray_wool_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "light_weighted_pressure_plate"
+    },
+    {
+      "icon": "model",
+      "id": "lightning_rod"
+    },
+    {
+      "icon": "flat",
+      "id": "lilac"
+    },
+    {
+      "icon": "flat",
+      "id": "lily_of_the_valley"
+    },
+    {
+      "icon": "flat",
+      "id": "lily_pad"
+    },
+    {
+      "icon": "none",
+      "id": "lime_banner"
+    },
+    {
+      "icon": "model",
+      "id": "lime_bed"
+    },
+    {
+      "icon": "flat",
+      "id": "lime_bundle"
+    },
+    {
+      "icon": "flat",
+      "id": "lime_candle"
+    },
+    {
+      "icon": "model",
+      "id": "lime_carpet"
+    },
+    {
+      "icon": "model",
+      "id": "lime_concrete"
+    },
+    {
+      "icon": "model",
+      "id": "lime_concrete_powder"
+    },
+    {
+      "icon": "model",
+      "id": "lime_concrete_slab"
+    },
+    {
+      "icon": "model",
+      "id": "lime_concrete_stairs"
+    },
+    {
+      "icon": "flat",
+      "id": "lime_cushion"
+    },
+    {
+      "icon": "flat",
+      "id": "lime_dye"
+    },
+    {
+      "icon": "model",
+      "id": "lime_glazed_terracotta"
+    },
+    {
+      "icon": "flat",
+      "id": "lime_harness"
+    },
+    {
+      "icon": "model",
+      "id": "lime_shulker_box"
+    },
+    {
+      "icon": "model",
+      "id": "lime_stained_glass"
+    },
+    {
+      "icon": "flat",
+      "id": "lime_stained_glass_pane"
+    },
+    {
+      "icon": "model",
+      "id": "lime_terracotta"
+    },
+    {
+      "icon": "model",
+      "id": "lime_wool"
+    },
+    {
+      "icon": "model",
+      "id": "lime_wool_slab"
+    },
+    {
+      "icon": "model",
+      "id": "lime_wool_stairs"
+    },
+    {
+      "icon": "flat",
+      "id": "lingering_potion"
+    },
+    {
+      "icon": "flat",
+      "id": "llama_spawn_egg"
+    },
+    {
+      "icon": "model",
+      "id": "lodestone"
+    },
+    {
+      "icon": "model",
+      "id": "loom"
+    },
+    {
+      "icon": "flat",
+      "id": "mace"
+    },
+    {
+      "icon": "none",
+      "id": "magenta_banner"
+    },
+    {
+      "icon": "model",
+      "id": "magenta_bed"
+    },
+    {
+      "icon": "flat",
+      "id": "magenta_bundle"
+    },
+    {
+      "icon": "flat",
+      "id": "magenta_candle"
+    },
+    {
+      "icon": "model",
+      "id": "magenta_carpet"
+    },
+    {
+      "icon": "model",
+      "id": "magenta_concrete"
+    },
+    {
+      "icon": "model",
+      "id": "magenta_concrete_powder"
+    },
+    {
+      "icon": "model",
+      "id": "magenta_concrete_slab"
+    },
+    {
+      "icon": "model",
+      "id": "magenta_concrete_stairs"
+    },
+    {
+      "icon": "flat",
+      "id": "magenta_cushion"
+    },
+    {
+      "icon": "flat",
+      "id": "magenta_dye"
+    },
+    {
+      "icon": "model",
+      "id": "magenta_glazed_terracotta"
+    },
+    {
+      "icon": "flat",
+      "id": "magenta_harness"
+    },
+    {
+      "icon": "model",
+      "id": "magenta_shulker_box"
+    },
+    {
+      "icon": "model",
+      "id": "magenta_stained_glass"
+    },
+    {
+      "icon": "flat",
+      "id": "magenta_stained_glass_pane"
+    },
+    {
+      "icon": "model",
+      "id": "magenta_terracotta"
+    },
+    {
+      "icon": "model",
+      "id": "magenta_wool"
+    },
+    {
+      "icon": "model",
+      "id": "magenta_wool_slab"
+    },
+    {
+      "icon": "model",
+      "id": "magenta_wool_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "magma_block"
+    },
+    {
+      "icon": "flat",
+      "id": "magma_cream"
+    },
+    {
+      "icon": "flat",
+      "id": "magma_cube_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "mangrove_boat"
+    },
+    {
+      "icon": "model",
+      "id": "mangrove_button"
+    },
+    {
+      "icon": "flat",
+      "id": "mangrove_chest_boat"
+    },
+    {
+      "icon": "flat",
+      "id": "mangrove_door"
+    },
+    {
+      "icon": "model",
+      "id": "mangrove_fence"
+    },
+    {
+      "icon": "model",
+      "id": "mangrove_fence_gate"
+    },
+    {
+      "icon": "flat",
+      "id": "mangrove_hanging_sign"
+    },
+    {
+      "icon": "model",
+      "id": "mangrove_leaves"
+    },
+    {
+      "icon": "model",
+      "id": "mangrove_log"
+    },
+    {
+      "icon": "model",
+      "id": "mangrove_planks"
+    },
+    {
+      "icon": "model",
+      "id": "mangrove_pressure_plate"
+    },
+    {
+      "icon": "flat",
+      "id": "mangrove_propagule"
+    },
+    {
+      "icon": "model",
+      "id": "mangrove_roots"
+    },
+    {
+      "icon": "model",
+      "id": "mangrove_shelf"
+    },
+    {
+      "icon": "flat",
+      "id": "mangrove_sign"
+    },
+    {
+      "icon": "model",
+      "id": "mangrove_slab"
+    },
+    {
+      "icon": "model",
+      "id": "mangrove_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "mangrove_trapdoor"
+    },
+    {
+      "icon": "model",
+      "id": "mangrove_wood"
+    },
+    {
+      "icon": "flat",
+      "id": "map"
+    },
+    {
+      "icon": "flat",
+      "id": "medium_amethyst_bud"
+    },
+    {
+      "icon": "model",
+      "id": "melon"
+    },
+    {
+      "icon": "flat",
+      "id": "melon_seeds"
+    },
+    {
+      "icon": "flat",
+      "id": "melon_slice"
+    },
+    {
+      "icon": "flat",
+      "id": "milk_bucket"
+    },
+    {
+      "icon": "flat",
+      "id": "minecart"
+    },
+    {
+      "icon": "flat",
+      "id": "miner_pottery_sherd"
+    },
+    {
+      "icon": "flat",
+      "id": "mojang_banner_pattern"
+    },
+    {
+      "icon": "flat",
+      "id": "mooshroom_spawn_egg"
+    },
+    {
+      "icon": "model",
+      "id": "moss_block"
+    },
+    {
+      "icon": "model",
+      "id": "moss_carpet"
+    },
+    {
+      "icon": "model",
+      "id": "mossy_cobblestone"
+    },
+    {
+      "icon": "model",
+      "id": "mossy_cobblestone_slab"
+    },
+    {
+      "icon": "model",
+      "id": "mossy_cobblestone_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "mossy_cobblestone_wall"
+    },
+    {
+      "icon": "model",
+      "id": "mossy_stone_brick_slab"
+    },
+    {
+      "icon": "model",
+      "id": "mossy_stone_brick_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "mossy_stone_brick_wall"
+    },
+    {
+      "icon": "model",
+      "id": "mossy_stone_bricks"
+    },
+    {
+      "icon": "flat",
+      "id": "mourner_pottery_sherd"
+    },
+    {
+      "icon": "model",
+      "id": "mud"
+    },
+    {
+      "icon": "model",
+      "id": "mud_brick_slab"
+    },
+    {
+      "icon": "model",
+      "id": "mud_brick_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "mud_brick_wall"
+    },
+    {
+      "icon": "model",
+      "id": "mud_bricks"
+    },
+    {
+      "icon": "model",
+      "id": "muddy_mangrove_roots"
+    },
+    {
+      "icon": "flat",
+      "id": "mule_spawn_egg"
+    },
+    {
+      "icon": "model",
+      "id": "mushroom_stem"
+    },
+    {
+      "icon": "flat",
+      "id": "mushroom_stew"
+    },
+    {
+      "icon": "flat",
+      "id": "music_disc_11"
+    },
+    {
+      "icon": "flat",
+      "id": "music_disc_13"
+    },
+    {
+      "icon": "flat",
+      "id": "music_disc_5"
+    },
+    {
+      "icon": "flat",
+      "id": "music_disc_blocks"
+    },
+    {
+      "icon": "flat",
+      "id": "music_disc_bounce"
+    },
+    {
+      "icon": "flat",
+      "id": "music_disc_cat"
+    },
+    {
+      "icon": "flat",
+      "id": "music_disc_chirp"
+    },
+    {
+      "icon": "flat",
+      "id": "music_disc_creator"
+    },
+    {
+      "icon": "flat",
+      "id": "music_disc_creator_music_box"
+    },
+    {
+      "icon": "flat",
+      "id": "music_disc_far"
+    },
+    {
+      "icon": "flat",
+      "id": "music_disc_flurry"
+    },
+    {
+      "icon": "flat",
+      "id": "music_disc_lava_chicken"
+    },
+    {
+      "icon": "flat",
+      "id": "music_disc_mall"
+    },
+    {
+      "icon": "flat",
+      "id": "music_disc_mellohi"
+    },
+    {
+      "icon": "flat",
+      "id": "music_disc_otherside"
+    },
+    {
+      "icon": "flat",
+      "id": "music_disc_pigstep"
+    },
+    {
+      "icon": "flat",
+      "id": "music_disc_precipice"
+    },
+    {
+      "icon": "flat",
+      "id": "music_disc_relic"
+    },
+    {
+      "icon": "flat",
+      "id": "music_disc_stal"
+    },
+    {
+      "icon": "flat",
+      "id": "music_disc_strad"
+    },
+    {
+      "icon": "flat",
+      "id": "music_disc_tears"
+    },
+    {
+      "icon": "flat",
+      "id": "music_disc_wait"
+    },
+    {
+      "icon": "flat",
+      "id": "music_disc_ward"
+    },
+    {
+      "icon": "flat",
+      "id": "mutton"
+    },
+    {
+      "icon": "model",
+      "id": "mycelium"
+    },
+    {
+      "icon": "flat",
+      "id": "name_tag"
+    },
+    {
+      "icon": "flat",
+      "id": "nautilus_shell"
+    },
+    {
+      "icon": "flat",
+      "id": "nautilus_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "nether_brick"
+    },
+    {
+      "icon": "model",
+      "id": "nether_brick_fence"
+    },
+    {
+      "icon": "model",
+      "id": "nether_brick_slab"
+    },
+    {
+      "icon": "model",
+      "id": "nether_brick_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "nether_brick_wall"
+    },
+    {
+      "icon": "model",
+      "id": "nether_bricks"
+    },
+    {
+      "icon": "model",
+      "id": "nether_gold_ore"
+    },
+    {
+      "icon": "model",
+      "id": "nether_quartz_ore"
+    },
+    {
+      "icon": "flat",
+      "id": "nether_sprouts"
+    },
+    {
+      "icon": "flat",
+      "id": "nether_star"
+    },
+    {
+      "icon": "flat",
+      "id": "nether_wart"
+    },
+    {
+      "icon": "model",
+      "id": "nether_wart_block"
+    },
+    {
+      "icon": "flat",
+      "id": "netherite_axe"
+    },
+    {
+      "icon": "model",
+      "id": "netherite_block"
+    },
+    {
+      "icon": "flat",
+      "id": "netherite_boots"
+    },
+    {
+      "icon": "flat",
+      "id": "netherite_chestplate"
+    },
+    {
+      "icon": "flat",
+      "id": "netherite_helmet"
+    },
+    {
+      "icon": "flat",
+      "id": "netherite_hoe"
+    },
+    {
+      "icon": "flat",
+      "id": "netherite_horse_armor"
+    },
+    {
+      "icon": "flat",
+      "id": "netherite_ingot"
+    },
+    {
+      "icon": "flat",
+      "id": "netherite_leggings"
+    },
+    {
+      "icon": "flat",
+      "id": "netherite_nautilus_armor"
+    },
+    {
+      "icon": "flat",
+      "id": "netherite_pickaxe"
+    },
+    {
+      "icon": "flat",
+      "id": "netherite_scrap"
+    },
+    {
+      "icon": "flat",
+      "id": "netherite_shovel"
+    },
+    {
+      "icon": "flat",
+      "id": "netherite_spear"
+    },
+    {
+      "icon": "flat",
+      "id": "netherite_sword"
+    },
+    {
+      "icon": "flat",
+      "id": "netherite_upgrade_smithing_template"
+    },
+    {
+      "icon": "model",
+      "id": "netherrack"
+    },
+    {
+      "icon": "model",
+      "id": "note_block"
+    },
+    {
+      "icon": "flat",
+      "id": "oak_boat"
+    },
+    {
+      "icon": "model",
+      "id": "oak_button"
+    },
+    {
+      "icon": "flat",
+      "id": "oak_chest_boat"
+    },
+    {
+      "icon": "flat",
+      "id": "oak_door"
+    },
+    {
+      "icon": "model",
+      "id": "oak_fence"
+    },
+    {
+      "icon": "model",
+      "id": "oak_fence_gate"
+    },
+    {
+      "icon": "flat",
+      "id": "oak_hanging_sign"
+    },
+    {
+      "icon": "model",
+      "id": "oak_leaves"
+    },
+    {
+      "icon": "model",
+      "id": "oak_log"
+    },
+    {
+      "icon": "model",
+      "id": "oak_planks"
+    },
+    {
+      "icon": "model",
+      "id": "oak_pressure_plate"
+    },
+    {
+      "icon": "flat",
+      "id": "oak_sapling"
+    },
+    {
+      "icon": "model",
+      "id": "oak_shelf"
+    },
+    {
+      "icon": "flat",
+      "id": "oak_sign"
+    },
+    {
+      "icon": "model",
+      "id": "oak_slab"
+    },
+    {
+      "icon": "model",
+      "id": "oak_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "oak_trapdoor"
+    },
+    {
+      "icon": "model",
+      "id": "oak_wood"
+    },
+    {
+      "icon": "model",
+      "id": "observer"
+    },
+    {
+      "icon": "model",
+      "id": "obsidian"
+    },
+    {
+      "icon": "flat",
+      "id": "ocean_monument_map"
+    },
+    {
+      "icon": "flat",
+      "id": "ocelot_spawn_egg"
+    },
+    {
+      "icon": "model",
+      "id": "ochre_froglight"
+    },
+    {
+      "icon": "flat",
+      "id": "ominous_bottle"
+    },
+    {
+      "icon": "flat",
+      "id": "ominous_trial_key"
+    },
+    {
+      "icon": "flat",
+      "id": "open_eyeblossom"
+    },
+    {
+      "icon": "none",
+      "id": "orange_banner"
+    },
+    {
+      "icon": "model",
+      "id": "orange_bed"
+    },
+    {
+      "icon": "flat",
+      "id": "orange_bundle"
+    },
+    {
+      "icon": "flat",
+      "id": "orange_candle"
+    },
+    {
+      "icon": "model",
+      "id": "orange_carpet"
+    },
+    {
+      "icon": "model",
+      "id": "orange_concrete"
+    },
+    {
+      "icon": "model",
+      "id": "orange_concrete_powder"
+    },
+    {
+      "icon": "model",
+      "id": "orange_concrete_slab"
+    },
+    {
+      "icon": "model",
+      "id": "orange_concrete_stairs"
+    },
+    {
+      "icon": "flat",
+      "id": "orange_cushion"
+    },
+    {
+      "icon": "flat",
+      "id": "orange_dye"
+    },
+    {
+      "icon": "model",
+      "id": "orange_glazed_terracotta"
+    },
+    {
+      "icon": "flat",
+      "id": "orange_harness"
+    },
+    {
+      "icon": "model",
+      "id": "orange_poplar_leaves"
+    },
+    {
+      "icon": "model",
+      "id": "orange_shulker_box"
+    },
+    {
+      "icon": "model",
+      "id": "orange_stained_glass"
+    },
+    {
+      "icon": "flat",
+      "id": "orange_stained_glass_pane"
+    },
+    {
+      "icon": "model",
+      "id": "orange_terracotta"
+    },
+    {
+      "icon": "flat",
+      "id": "orange_tulip"
+    },
+    {
+      "icon": "model",
+      "id": "orange_wool"
+    },
+    {
+      "icon": "model",
+      "id": "orange_wool_slab"
+    },
+    {
+      "icon": "model",
+      "id": "orange_wool_stairs"
+    },
+    {
+      "icon": "flat",
+      "id": "oxeye_daisy"
+    },
+    {
+      "icon": "model",
+      "id": "oxidized_chiseled_copper"
+    },
+    {
+      "icon": "model",
+      "id": "oxidized_copper"
+    },
+    {
+      "icon": "flat",
+      "id": "oxidized_copper_bars"
+    },
+    {
+      "icon": "model",
+      "id": "oxidized_copper_bulb"
+    },
+    {
+      "icon": "flat",
+      "id": "oxidized_copper_chain"
+    },
+    {
+      "icon": "model",
+      "id": "oxidized_copper_chest"
+    },
+    {
+      "icon": "flat",
+      "id": "oxidized_copper_door"
+    },
+    {
+      "icon": "none",
+      "id": "oxidized_copper_golem_statue"
+    },
+    {
+      "icon": "model",
+      "id": "oxidized_copper_grate"
+    },
+    {
+      "icon": "flat",
+      "id": "oxidized_copper_lantern"
+    },
+    {
+      "icon": "model",
+      "id": "oxidized_copper_trapdoor"
+    },
+    {
+      "icon": "model",
+      "id": "oxidized_cut_copper"
+    },
+    {
+      "icon": "model",
+      "id": "oxidized_cut_copper_slab"
+    },
+    {
+      "icon": "model",
+      "id": "oxidized_cut_copper_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "oxidized_lightning_rod"
+    },
+    {
+      "icon": "model",
+      "id": "packed_ice"
+    },
+    {
+      "icon": "model",
+      "id": "packed_ice_brick_slab"
+    },
+    {
+      "icon": "model",
+      "id": "packed_ice_brick_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "packed_ice_brick_wall"
+    },
+    {
+      "icon": "model",
+      "id": "packed_ice_bricks"
+    },
+    {
+      "icon": "model",
+      "id": "packed_mud"
+    },
+    {
+      "icon": "flat",
+      "id": "painting"
+    },
+    {
+      "icon": "flat",
+      "id": "pale_hanging_moss"
+    },
+    {
+      "icon": "model",
+      "id": "pale_moss_block"
+    },
+    {
+      "icon": "model",
+      "id": "pale_moss_carpet"
+    },
+    {
+      "icon": "flat",
+      "id": "pale_oak_boat"
+    },
+    {
+      "icon": "model",
+      "id": "pale_oak_button"
+    },
+    {
+      "icon": "flat",
+      "id": "pale_oak_chest_boat"
+    },
+    {
+      "icon": "flat",
+      "id": "pale_oak_door"
+    },
+    {
+      "icon": "model",
+      "id": "pale_oak_fence"
+    },
+    {
+      "icon": "model",
+      "id": "pale_oak_fence_gate"
+    },
+    {
+      "icon": "flat",
+      "id": "pale_oak_hanging_sign"
+    },
+    {
+      "icon": "model",
+      "id": "pale_oak_leaves"
+    },
+    {
+      "icon": "model",
+      "id": "pale_oak_log"
+    },
+    {
+      "icon": "model",
+      "id": "pale_oak_planks"
+    },
+    {
+      "icon": "model",
+      "id": "pale_oak_pressure_plate"
+    },
+    {
+      "icon": "flat",
+      "id": "pale_oak_sapling"
+    },
+    {
+      "icon": "model",
+      "id": "pale_oak_shelf"
+    },
+    {
+      "icon": "flat",
+      "id": "pale_oak_sign"
+    },
+    {
+      "icon": "model",
+      "id": "pale_oak_slab"
+    },
+    {
+      "icon": "model",
+      "id": "pale_oak_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "pale_oak_trapdoor"
+    },
+    {
+      "icon": "model",
+      "id": "pale_oak_wood"
+    },
+    {
+      "icon": "flat",
+      "id": "panda_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "paper"
+    },
+    {
+      "icon": "flat",
+      "id": "parched_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "parrot_spawn_egg"
+    },
+    {
+      "icon": "model",
+      "id": "pearlescent_froglight"
+    },
+    {
+      "icon": "flat",
+      "id": "peony"
+    },
+    {
+      "icon": "model",
+      "id": "petrified_oak_slab"
+    },
+    {
+      "icon": "flat",
+      "id": "phantom_membrane"
+    },
+    {
+      "icon": "flat",
+      "id": "phantom_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "pig_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "piglin_banner_pattern"
+    },
+    {
+      "icon": "flat",
+      "id": "piglin_brute_spawn_egg"
+    },
+    {
+      "icon": "none",
+      "id": "piglin_head"
+    },
+    {
+      "icon": "flat",
+      "id": "piglin_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "pillager_spawn_egg"
+    },
+    {
+      "icon": "none",
+      "id": "pink_banner"
+    },
+    {
+      "icon": "model",
+      "id": "pink_bed"
+    },
+    {
+      "icon": "flat",
+      "id": "pink_bundle"
+    },
+    {
+      "icon": "flat",
+      "id": "pink_candle"
+    },
+    {
+      "icon": "model",
+      "id": "pink_carpet"
+    },
+    {
+      "icon": "model",
+      "id": "pink_concrete"
+    },
+    {
+      "icon": "model",
+      "id": "pink_concrete_powder"
+    },
+    {
+      "icon": "model",
+      "id": "pink_concrete_slab"
+    },
+    {
+      "icon": "model",
+      "id": "pink_concrete_stairs"
+    },
+    {
+      "icon": "flat",
+      "id": "pink_cushion"
+    },
+    {
+      "icon": "flat",
+      "id": "pink_dye"
+    },
+    {
+      "icon": "model",
+      "id": "pink_glazed_terracotta"
+    },
+    {
+      "icon": "flat",
+      "id": "pink_harness"
+    },
+    {
+      "icon": "flat",
+      "id": "pink_petals"
+    },
+    {
+      "icon": "model",
+      "id": "pink_shulker_box"
+    },
+    {
+      "icon": "model",
+      "id": "pink_stained_glass"
+    },
+    {
+      "icon": "flat",
+      "id": "pink_stained_glass_pane"
+    },
+    {
+      "icon": "model",
+      "id": "pink_terracotta"
+    },
+    {
+      "icon": "flat",
+      "id": "pink_tulip"
+    },
+    {
+      "icon": "model",
+      "id": "pink_wool"
+    },
+    {
+      "icon": "model",
+      "id": "pink_wool_slab"
+    },
+    {
+      "icon": "model",
+      "id": "pink_wool_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "piston"
+    },
+    {
+      "icon": "flat",
+      "id": "pitcher_plant"
+    },
+    {
+      "icon": "flat",
+      "id": "pitcher_pod"
+    },
+    {
+      "icon": "flat",
+      "id": "plains_village_map"
+    },
+    {
+      "icon": "none",
+      "id": "player_head"
+    },
+    {
+      "icon": "flat",
+      "id": "plenty_pottery_sherd"
+    },
+    {
+      "icon": "model",
+      "id": "podzol"
+    },
+    {
+      "icon": "flat",
+      "id": "pointed_dripstone"
+    },
+    {
+      "icon": "flat",
+      "id": "poisonous_potato"
+    },
+    {
+      "icon": "flat",
+      "id": "polar_bear_spawn_egg"
+    },
+    {
+      "icon": "model",
+      "id": "polished_andesite"
+    },
+    {
+      "icon": "model",
+      "id": "polished_andesite_slab"
+    },
+    {
+      "icon": "model",
+      "id": "polished_andesite_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "polished_basalt"
+    },
+    {
+      "icon": "model",
+      "id": "polished_blackstone"
+    },
+    {
+      "icon": "model",
+      "id": "polished_blackstone_brick_slab"
+    },
+    {
+      "icon": "model",
+      "id": "polished_blackstone_brick_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "polished_blackstone_brick_wall"
+    },
+    {
+      "icon": "model",
+      "id": "polished_blackstone_bricks"
+    },
+    {
+      "icon": "model",
+      "id": "polished_blackstone_button"
+    },
+    {
+      "icon": "model",
+      "id": "polished_blackstone_pressure_plate"
+    },
+    {
+      "icon": "model",
+      "id": "polished_blackstone_slab"
+    },
+    {
+      "icon": "model",
+      "id": "polished_blackstone_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "polished_blackstone_wall"
+    },
+    {
+      "icon": "model",
+      "id": "polished_calcite"
+    },
+    {
+      "icon": "model",
+      "id": "polished_calcite_brick_slab"
+    },
+    {
+      "icon": "model",
+      "id": "polished_calcite_brick_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "polished_calcite_brick_wall"
+    },
+    {
+      "icon": "model",
+      "id": "polished_calcite_bricks"
+    },
+    {
+      "icon": "model",
+      "id": "polished_calcite_slab"
+    },
+    {
+      "icon": "model",
+      "id": "polished_calcite_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "polished_calcite_wall"
+    },
+    {
+      "icon": "model",
+      "id": "polished_cinnabar"
+    },
+    {
+      "icon": "model",
+      "id": "polished_cinnabar_slab"
+    },
+    {
+      "icon": "model",
+      "id": "polished_cinnabar_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "polished_cinnabar_wall"
+    },
+    {
+      "icon": "model",
+      "id": "polished_deepslate"
+    },
+    {
+      "icon": "model",
+      "id": "polished_deepslate_slab"
+    },
+    {
+      "icon": "model",
+      "id": "polished_deepslate_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "polished_deepslate_wall"
+    },
+    {
+      "icon": "model",
+      "id": "polished_diorite"
+    },
+    {
+      "icon": "model",
+      "id": "polished_diorite_slab"
+    },
+    {
+      "icon": "model",
+      "id": "polished_diorite_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "polished_granite"
+    },
+    {
+      "icon": "model",
+      "id": "polished_granite_slab"
+    },
+    {
+      "icon": "model",
+      "id": "polished_granite_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "polished_sulfur"
+    },
+    {
+      "icon": "model",
+      "id": "polished_sulfur_slab"
+    },
+    {
+      "icon": "model",
+      "id": "polished_sulfur_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "polished_sulfur_wall"
+    },
+    {
+      "icon": "model",
+      "id": "polished_tuff"
+    },
+    {
+      "icon": "model",
+      "id": "polished_tuff_slab"
+    },
+    {
+      "icon": "model",
+      "id": "polished_tuff_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "polished_tuff_wall"
+    },
+    {
+      "icon": "flat",
+      "id": "poplar_boat"
+    },
+    {
+      "icon": "model",
+      "id": "poplar_button"
+    },
+    {
+      "icon": "flat",
+      "id": "poplar_chest_boat"
+    },
+    {
+      "icon": "flat",
+      "id": "poplar_door"
+    },
+    {
+      "icon": "model",
+      "id": "poplar_fence"
+    },
+    {
+      "icon": "model",
+      "id": "poplar_fence_gate"
+    },
+    {
+      "icon": "flat",
+      "id": "poplar_hanging_sign"
+    },
+    {
+      "icon": "model",
+      "id": "poplar_log"
+    },
+    {
+      "icon": "model",
+      "id": "poplar_planks"
+    },
+    {
+      "icon": "model",
+      "id": "poplar_pressure_plate"
+    },
+    {
+      "icon": "flat",
+      "id": "poplar_sapling"
+    },
+    {
+      "icon": "model",
+      "id": "poplar_shelf"
+    },
+    {
+      "icon": "flat",
+      "id": "poplar_sign"
+    },
+    {
+      "icon": "model",
+      "id": "poplar_slab"
+    },
+    {
+      "icon": "model",
+      "id": "poplar_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "poplar_trapdoor"
+    },
+    {
+      "icon": "model",
+      "id": "poplar_wood"
+    },
+    {
+      "icon": "flat",
+      "id": "popped_chorus_fruit"
+    },
+    {
+      "icon": "flat",
+      "id": "poppy"
+    },
+    {
+      "icon": "flat",
+      "id": "porkchop"
+    },
+    {
+      "icon": "flat",
+      "id": "potato"
+    },
+    {
+      "icon": "model",
+      "id": "potent_sulfur"
+    },
+    {
+      "icon": "flat",
+      "id": "potion"
+    },
+    {
+      "icon": "flat",
+      "id": "powder_snow_bucket"
+    },
+    {
+      "icon": "flat",
+      "id": "powered_rail"
+    },
+    {
+      "icon": "model",
+      "id": "prismarine"
+    },
+    {
+      "icon": "model",
+      "id": "prismarine_brick_slab"
+    },
+    {
+      "icon": "model",
+      "id": "prismarine_brick_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "prismarine_bricks"
+    },
+    {
+      "icon": "flat",
+      "id": "prismarine_crystals"
+    },
+    {
+      "icon": "flat",
+      "id": "prismarine_shard"
+    },
+    {
+      "icon": "model",
+      "id": "prismarine_slab"
+    },
+    {
+      "icon": "model",
+      "id": "prismarine_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "prismarine_wall"
+    },
+    {
+      "icon": "flat",
+      "id": "prize_pottery_sherd"
+    },
+    {
+      "icon": "flat",
+      "id": "pufferfish"
+    },
+    {
+      "icon": "flat",
+      "id": "pufferfish_bucket"
+    },
+    {
+      "icon": "flat",
+      "id": "pufferfish_spawn_egg"
+    },
+    {
+      "icon": "model",
+      "id": "pumpkin"
+    },
+    {
+      "icon": "flat",
+      "id": "pumpkin_pie"
+    },
+    {
+      "icon": "flat",
+      "id": "pumpkin_seeds"
+    },
+    {
+      "icon": "none",
+      "id": "purple_banner"
+    },
+    {
+      "icon": "model",
+      "id": "purple_bed"
+    },
+    {
+      "icon": "flat",
+      "id": "purple_bundle"
+    },
+    {
+      "icon": "flat",
+      "id": "purple_candle"
+    },
+    {
+      "icon": "model",
+      "id": "purple_carpet"
+    },
+    {
+      "icon": "model",
+      "id": "purple_concrete"
+    },
+    {
+      "icon": "model",
+      "id": "purple_concrete_powder"
+    },
+    {
+      "icon": "model",
+      "id": "purple_concrete_slab"
+    },
+    {
+      "icon": "model",
+      "id": "purple_concrete_stairs"
+    },
+    {
+      "icon": "flat",
+      "id": "purple_cushion"
+    },
+    {
+      "icon": "flat",
+      "id": "purple_dye"
+    },
+    {
+      "icon": "model",
+      "id": "purple_glazed_terracotta"
+    },
+    {
+      "icon": "flat",
+      "id": "purple_harness"
+    },
+    {
+      "icon": "model",
+      "id": "purple_shulker_box"
+    },
+    {
+      "icon": "model",
+      "id": "purple_stained_glass"
+    },
+    {
+      "icon": "flat",
+      "id": "purple_stained_glass_pane"
+    },
+    {
+      "icon": "model",
+      "id": "purple_terracotta"
+    },
+    {
+      "icon": "model",
+      "id": "purple_wool"
+    },
+    {
+      "icon": "model",
+      "id": "purple_wool_slab"
+    },
+    {
+      "icon": "model",
+      "id": "purple_wool_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "purpur_block"
+    },
+    {
+      "icon": "model",
+      "id": "purpur_pillar"
+    },
+    {
+      "icon": "model",
+      "id": "purpur_slab"
+    },
+    {
+      "icon": "model",
+      "id": "purpur_stairs"
+    },
+    {
+      "icon": "flat",
+      "id": "quartz"
+    },
+    {
+      "icon": "model",
+      "id": "quartz_block"
+    },
+    {
+      "icon": "model",
+      "id": "quartz_bricks"
+    },
+    {
+      "icon": "model",
+      "id": "quartz_pillar"
+    },
+    {
+      "icon": "model",
+      "id": "quartz_slab"
+    },
+    {
+      "icon": "model",
+      "id": "quartz_stairs"
+    },
+    {
+      "icon": "flat",
+      "id": "rabbit"
+    },
+    {
+      "icon": "flat",
+      "id": "rabbit_foot"
+    },
+    {
+      "icon": "flat",
+      "id": "rabbit_hide"
+    },
+    {
+      "icon": "flat",
+      "id": "rabbit_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "rabbit_stew"
+    },
+    {
+      "icon": "flat",
+      "id": "rail"
+    },
+    {
+      "icon": "flat",
+      "id": "raiser_armor_trim_smithing_template"
+    },
+    {
+      "icon": "flat",
+      "id": "ravager_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "raw_copper"
+    },
+    {
+      "icon": "model",
+      "id": "raw_copper_block"
+    },
+    {
+      "icon": "flat",
+      "id": "raw_gold"
+    },
+    {
+      "icon": "model",
+      "id": "raw_gold_block"
+    },
+    {
+      "icon": "flat",
+      "id": "raw_iron"
+    },
+    {
+      "icon": "model",
+      "id": "raw_iron_block"
+    },
+    {
+      "icon": "flat",
+      "id": "recovery_compass"
+    },
+    {
+      "icon": "none",
+      "id": "red_banner"
+    },
+    {
+      "icon": "model",
+      "id": "red_bed"
+    },
+    {
+      "icon": "flat",
+      "id": "red_bundle"
+    },
+    {
+      "icon": "flat",
+      "id": "red_candle"
+    },
+    {
+      "icon": "model",
+      "id": "red_carpet"
+    },
+    {
+      "icon": "model",
+      "id": "red_concrete"
+    },
+    {
+      "icon": "model",
+      "id": "red_concrete_powder"
+    },
+    {
+      "icon": "model",
+      "id": "red_concrete_slab"
+    },
+    {
+      "icon": "model",
+      "id": "red_concrete_stairs"
+    },
+    {
+      "icon": "flat",
+      "id": "red_cushion"
+    },
+    {
+      "icon": "flat",
+      "id": "red_dye"
+    },
+    {
+      "icon": "model",
+      "id": "red_glazed_terracotta"
+    },
+    {
+      "icon": "flat",
+      "id": "red_harness"
+    },
+    {
+      "icon": "flat",
+      "id": "red_mushroom"
+    },
+    {
+      "icon": "model",
+      "id": "red_mushroom_block"
+    },
+    {
+      "icon": "model",
+      "id": "red_nether_brick_slab"
+    },
+    {
+      "icon": "model",
+      "id": "red_nether_brick_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "red_nether_brick_wall"
+    },
+    {
+      "icon": "model",
+      "id": "red_nether_bricks"
+    },
+    {
+      "icon": "model",
+      "id": "red_poplar_leaves"
+    },
+    {
+      "icon": "model",
+      "id": "red_sand"
+    },
+    {
+      "icon": "model",
+      "id": "red_sandstone"
+    },
+    {
+      "icon": "model",
+      "id": "red_sandstone_slab"
+    },
+    {
+      "icon": "model",
+      "id": "red_sandstone_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "red_sandstone_wall"
+    },
+    {
+      "icon": "flat",
+      "id": "red_shrub"
+    },
+    {
+      "icon": "model",
+      "id": "red_shulker_box"
+    },
+    {
+      "icon": "model",
+      "id": "red_stained_glass"
+    },
+    {
+      "icon": "flat",
+      "id": "red_stained_glass_pane"
+    },
+    {
+      "icon": "model",
+      "id": "red_terracotta"
+    },
+    {
+      "icon": "flat",
+      "id": "red_tulip"
+    },
+    {
+      "icon": "model",
+      "id": "red_wool"
+    },
+    {
+      "icon": "model",
+      "id": "red_wool_slab"
+    },
+    {
+      "icon": "model",
+      "id": "red_wool_stairs"
+    },
+    {
+      "icon": "flat",
+      "id": "redstone"
+    },
+    {
+      "icon": "model",
+      "id": "redstone_block"
+    },
+    {
+      "icon": "model",
+      "id": "redstone_lamp"
+    },
+    {
+      "icon": "model",
+      "id": "redstone_ore"
+    },
+    {
+      "icon": "flat",
+      "id": "redstone_torch"
+    },
+    {
+      "icon": "model",
+      "id": "reinforced_deepslate"
+    },
+    {
+      "icon": "flat",
+      "id": "repeater"
+    },
+    {
+      "icon": "model",
+      "id": "repeating_command_block"
+    },
+    {
+      "icon": "model",
+      "id": "resin_block"
+    },
+    {
+      "icon": "flat",
+      "id": "resin_brick"
+    },
+    {
+      "icon": "model",
+      "id": "resin_brick_slab"
+    },
+    {
+      "icon": "model",
+      "id": "resin_brick_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "resin_brick_wall"
+    },
+    {
+      "icon": "model",
+      "id": "resin_bricks"
+    },
+    {
+      "icon": "flat",
+      "id": "resin_clump"
+    },
+    {
+      "icon": "model",
+      "id": "respawn_anchor"
+    },
+    {
+      "icon": "flat",
+      "id": "rib_armor_trim_smithing_template"
+    },
+    {
+      "icon": "model",
+      "id": "rooted_dirt"
+    },
+    {
+      "icon": "flat",
+      "id": "rose_bush"
+    },
+    {
+      "icon": "flat",
+      "id": "rotten_flesh"
+    },
+    {
+      "icon": "flat",
+      "id": "saddle"
+    },
+    {
+      "icon": "flat",
+      "id": "salmon"
+    },
+    {
+      "icon": "flat",
+      "id": "salmon_bucket"
+    },
+    {
+      "icon": "flat",
+      "id": "salmon_spawn_egg"
+    },
+    {
+      "icon": "model",
+      "id": "sand"
+    },
+    {
+      "icon": "model",
+      "id": "sandstone"
+    },
+    {
+      "icon": "model",
+      "id": "sandstone_slab"
+    },
+    {
+      "icon": "model",
+      "id": "sandstone_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "sandstone_wall"
+    },
+    {
+      "icon": "flat",
+      "id": "savanna_village_map"
+    },
+    {
+      "icon": "model",
+      "id": "scaffolding"
+    },
+    {
+      "icon": "flat",
+      "id": "scrape_pottery_sherd"
+    },
+    {
+      "icon": "model",
+      "id": "sculk"
+    },
+    {
+      "icon": "model",
+      "id": "sculk_catalyst"
+    },
+    {
+      "icon": "model",
+      "id": "sculk_sensor"
+    },
+    {
+      "icon": "model",
+      "id": "sculk_shrieker"
+    },
+    {
+      "icon": "flat",
+      "id": "sculk_vein"
+    },
+    {
+      "icon": "model",
+      "id": "sea_lantern"
+    },
+    {
+      "icon": "flat",
+      "id": "sea_pickle"
+    },
+    {
+      "icon": "flat",
+      "id": "seagrass"
+    },
+    {
+      "icon": "flat",
+      "id": "sentry_armor_trim_smithing_template"
+    },
+    {
+      "icon": "flat",
+      "id": "shaper_armor_trim_smithing_template"
+    },
+    {
+      "icon": "flat",
+      "id": "sheaf_pottery_sherd"
+    },
+    {
+      "icon": "flat",
+      "id": "shears"
+    },
+    {
+      "icon": "flat",
+      "id": "sheep_spawn_egg"
+    },
+    {
+      "icon": "model",
+      "id": "shelf_mushroom"
+    },
+    {
+      "icon": "flat",
+      "id": "shelter_pottery_sherd"
+    },
+    {
+      "icon": "none",
+      "id": "shield"
+    },
+    {
+      "icon": "flat",
+      "id": "short_dry_grass"
+    },
+    {
+      "icon": "flat",
+      "id": "short_grass"
+    },
+    {
+      "icon": "model",
+      "id": "shroomlight"
+    },
+    {
+      "icon": "model",
+      "id": "shulker_box"
+    },
+    {
+      "icon": "flat",
+      "id": "shulker_shell"
+    },
+    {
+      "icon": "flat",
+      "id": "shulker_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "silence_armor_trim_smithing_template"
+    },
+    {
+      "icon": "flat",
+      "id": "silverfish_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "skeleton_horse_spawn_egg"
+    },
+    {
+      "icon": "none",
+      "id": "skeleton_skull"
+    },
+    {
+      "icon": "flat",
+      "id": "skeleton_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "skull_banner_pattern"
+    },
+    {
+      "icon": "flat",
+      "id": "skull_pottery_sherd"
+    },
+    {
+      "icon": "flat",
+      "id": "slime_ball"
+    },
+    {
+      "icon": "model",
+      "id": "slime_block"
+    },
+    {
+      "icon": "flat",
+      "id": "slime_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "small_amethyst_bud"
+    },
+    {
+      "icon": "model",
+      "id": "small_dripleaf"
+    },
+    {
+      "icon": "model",
+      "id": "smithing_table"
+    },
+    {
+      "icon": "model",
+      "id": "smoker"
+    },
+    {
+      "icon": "model",
+      "id": "smooth_basalt"
+    },
+    {
+      "icon": "model",
+      "id": "smooth_quartz"
+    },
+    {
+      "icon": "model",
+      "id": "smooth_quartz_slab"
+    },
+    {
+      "icon": "model",
+      "id": "smooth_quartz_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "smooth_red_sandstone"
+    },
+    {
+      "icon": "model",
+      "id": "smooth_red_sandstone_slab"
+    },
+    {
+      "icon": "model",
+      "id": "smooth_red_sandstone_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "smooth_sandstone"
+    },
+    {
+      "icon": "model",
+      "id": "smooth_sandstone_slab"
+    },
+    {
+      "icon": "model",
+      "id": "smooth_sandstone_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "smooth_stone"
+    },
+    {
+      "icon": "model",
+      "id": "smooth_stone_slab"
+    },
+    {
+      "icon": "flat",
+      "id": "sniffer_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "sniffer_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "snort_pottery_sherd"
+    },
+    {
+      "icon": "flat",
+      "id": "snout_armor_trim_smithing_template"
+    },
+    {
+      "icon": "model",
+      "id": "snow"
+    },
+    {
+      "icon": "model",
+      "id": "snow_block"
+    },
+    {
+      "icon": "model",
+      "id": "snow_brick_slab"
+    },
+    {
+      "icon": "model",
+      "id": "snow_brick_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "snow_brick_wall"
+    },
+    {
+      "icon": "model",
+      "id": "snow_bricks"
+    },
+    {
+      "icon": "flat",
+      "id": "snow_golem_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "snowball"
+    },
+    {
+      "icon": "flat",
+      "id": "snowy_village_map"
+    },
+    {
+      "icon": "flat",
+      "id": "soul_campfire"
+    },
+    {
+      "icon": "flat",
+      "id": "soul_lantern"
+    },
+    {
+      "icon": "model",
+      "id": "soul_sand"
+    },
+    {
+      "icon": "model",
+      "id": "soul_soil"
+    },
+    {
+      "icon": "flat",
+      "id": "soul_torch"
+    },
+    {
+      "icon": "model",
+      "id": "spawner"
+    },
+    {
+      "icon": "flat",
+      "id": "spectral_arrow"
+    },
+    {
+      "icon": "flat",
+      "id": "spider_eye"
+    },
+    {
+      "icon": "flat",
+      "id": "spider_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "spire_armor_trim_smithing_template"
+    },
+    {
+      "icon": "flat",
+      "id": "splash_potion"
+    },
+    {
+      "icon": "model",
+      "id": "sponge"
+    },
+    {
+      "icon": "model",
+      "id": "spore_blossom"
+    },
+    {
+      "icon": "flat",
+      "id": "spruce_boat"
+    },
+    {
+      "icon": "model",
+      "id": "spruce_button"
+    },
+    {
+      "icon": "flat",
+      "id": "spruce_chest_boat"
+    },
+    {
+      "icon": "flat",
+      "id": "spruce_door"
+    },
+    {
+      "icon": "model",
+      "id": "spruce_fence"
+    },
+    {
+      "icon": "model",
+      "id": "spruce_fence_gate"
+    },
+    {
+      "icon": "flat",
+      "id": "spruce_hanging_sign"
+    },
+    {
+      "icon": "model",
+      "id": "spruce_leaves"
+    },
+    {
+      "icon": "model",
+      "id": "spruce_log"
+    },
+    {
+      "icon": "model",
+      "id": "spruce_planks"
+    },
+    {
+      "icon": "model",
+      "id": "spruce_pressure_plate"
+    },
+    {
+      "icon": "flat",
+      "id": "spruce_sapling"
+    },
+    {
+      "icon": "model",
+      "id": "spruce_shelf"
+    },
+    {
+      "icon": "flat",
+      "id": "spruce_sign"
+    },
+    {
+      "icon": "model",
+      "id": "spruce_slab"
+    },
+    {
+      "icon": "model",
+      "id": "spruce_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "spruce_trapdoor"
+    },
+    {
+      "icon": "model",
+      "id": "spruce_wood"
+    },
+    {
+      "icon": "model",
+      "id": "spyglass"
+    },
+    {
+      "icon": "flat",
+      "id": "squid_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "stick"
+    },
+    {
+      "icon": "model",
+      "id": "sticky_piston"
+    },
+    {
+      "icon": "model",
+      "id": "stone"
+    },
+    {
+      "icon": "flat",
+      "id": "stone_axe"
+    },
+    {
+      "icon": "model",
+      "id": "stone_brick_slab"
+    },
+    {
+      "icon": "model",
+      "id": "stone_brick_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "stone_brick_wall"
+    },
+    {
+      "icon": "model",
+      "id": "stone_bricks"
+    },
+    {
+      "icon": "model",
+      "id": "stone_button"
+    },
+    {
+      "icon": "flat",
+      "id": "stone_hoe"
+    },
+    {
+      "icon": "flat",
+      "id": "stone_pickaxe"
+    },
+    {
+      "icon": "model",
+      "id": "stone_pressure_plate"
+    },
+    {
+      "icon": "flat",
+      "id": "stone_shovel"
+    },
+    {
+      "icon": "model",
+      "id": "stone_slab"
+    },
+    {
+      "icon": "flat",
+      "id": "stone_spear"
+    },
+    {
+      "icon": "model",
+      "id": "stone_stairs"
+    },
+    {
+      "icon": "flat",
+      "id": "stone_sword"
+    },
+    {
+      "icon": "model",
+      "id": "stonecutter"
+    },
+    {
+      "icon": "model",
+      "id": "straw_bed"
+    },
+    {
+      "icon": "flat",
+      "id": "stray_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "strider_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "string"
+    },
+    {
+      "icon": "model",
+      "id": "stripped_acacia_log"
+    },
+    {
+      "icon": "model",
+      "id": "stripped_acacia_wood"
+    },
+    {
+      "icon": "model",
+      "id": "stripped_bamboo_block"
+    },
+    {
+      "icon": "model",
+      "id": "stripped_birch_log"
+    },
+    {
+      "icon": "model",
+      "id": "stripped_birch_wood"
+    },
+    {
+      "icon": "model",
+      "id": "stripped_cherry_log"
+    },
+    {
+      "icon": "model",
+      "id": "stripped_cherry_wood"
+    },
+    {
+      "icon": "model",
+      "id": "stripped_crimson_hyphae"
+    },
+    {
+      "icon": "model",
+      "id": "stripped_crimson_stem"
+    },
+    {
+      "icon": "model",
+      "id": "stripped_dark_oak_log"
+    },
+    {
+      "icon": "model",
+      "id": "stripped_dark_oak_wood"
+    },
+    {
+      "icon": "model",
+      "id": "stripped_jungle_log"
+    },
+    {
+      "icon": "model",
+      "id": "stripped_jungle_wood"
+    },
+    {
+      "icon": "model",
+      "id": "stripped_mangrove_log"
+    },
+    {
+      "icon": "model",
+      "id": "stripped_mangrove_wood"
+    },
+    {
+      "icon": "model",
+      "id": "stripped_oak_log"
+    },
+    {
+      "icon": "model",
+      "id": "stripped_oak_wood"
+    },
+    {
+      "icon": "model",
+      "id": "stripped_pale_oak_log"
+    },
+    {
+      "icon": "model",
+      "id": "stripped_pale_oak_wood"
+    },
+    {
+      "icon": "model",
+      "id": "stripped_poplar_log"
+    },
+    {
+      "icon": "model",
+      "id": "stripped_poplar_wood"
+    },
+    {
+      "icon": "model",
+      "id": "stripped_spruce_log"
+    },
+    {
+      "icon": "model",
+      "id": "stripped_spruce_wood"
+    },
+    {
+      "icon": "model",
+      "id": "stripped_warped_hyphae"
+    },
+    {
+      "icon": "model",
+      "id": "stripped_warped_stem"
+    },
+    {
+      "icon": "model",
+      "id": "structure_block"
+    },
+    {
+      "icon": "flat",
+      "id": "structure_void"
+    },
+    {
+      "icon": "flat",
+      "id": "sugar"
+    },
+    {
+      "icon": "flat",
+      "id": "sugar_cane"
+    },
+    {
+      "icon": "model",
+      "id": "sulfur"
+    },
+    {
+      "icon": "model",
+      "id": "sulfur_brick_slab"
+    },
+    {
+      "icon": "model",
+      "id": "sulfur_brick_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "sulfur_brick_wall"
+    },
+    {
+      "icon": "model",
+      "id": "sulfur_bricks"
+    },
+    {
+      "icon": "flat",
+      "id": "sulfur_cube_bucket"
+    },
+    {
+      "icon": "flat",
+      "id": "sulfur_cube_spawn_egg"
+    },
+    {
+      "icon": "model",
+      "id": "sulfur_slab"
+    },
+    {
+      "icon": "flat",
+      "id": "sulfur_spike"
+    },
+    {
+      "icon": "model",
+      "id": "sulfur_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "sulfur_wall"
+    },
+    {
+      "icon": "flat",
+      "id": "sunflower"
+    },
+    {
+      "icon": "model",
+      "id": "suspicious_gravel"
+    },
+    {
+      "icon": "model",
+      "id": "suspicious_sand"
+    },
+    {
+      "icon": "flat",
+      "id": "suspicious_stew"
+    },
+    {
+      "icon": "flat",
+      "id": "swamp_hut_map"
+    },
+    {
+      "icon": "flat",
+      "id": "sweet_berries"
+    },
+    {
+      "icon": "flat",
+      "id": "tadpole_bucket"
+    },
+    {
+      "icon": "flat",
+      "id": "tadpole_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "taiga_village_map"
+    },
+    {
+      "icon": "flat",
+      "id": "tall_dry_grass"
+    },
+    {
+      "icon": "flat",
+      "id": "tall_grass"
+    },
+    {
+      "icon": "model",
+      "id": "target"
+    },
+    {
+      "icon": "model",
+      "id": "terracotta"
+    },
+    {
+      "icon": "model",
+      "id": "test_block"
+    },
+    {
+      "icon": "model",
+      "id": "test_instance_block"
+    },
+    {
+      "icon": "flat",
+      "id": "tide_armor_trim_smithing_template"
+    },
+    {
+      "icon": "model",
+      "id": "tinted_glass"
+    },
+    {
+      "icon": "flat",
+      "id": "tipped_arrow"
+    },
+    {
+      "icon": "model",
+      "id": "tnt"
+    },
+    {
+      "icon": "flat",
+      "id": "tnt_minecart"
+    },
+    {
+      "icon": "flat",
+      "id": "torch"
+    },
+    {
+      "icon": "flat",
+      "id": "torchflower"
+    },
+    {
+      "icon": "flat",
+      "id": "torchflower_seeds"
+    },
+    {
+      "icon": "flat",
+      "id": "totem_of_undying"
+    },
+    {
+      "icon": "flat",
+      "id": "trader_llama_spawn_egg"
+    },
+    {
+      "icon": "model",
+      "id": "trapped_chest"
+    },
+    {
+      "icon": "flat",
+      "id": "trial_key"
+    },
+    {
+      "icon": "model",
+      "id": "trial_spawner"
+    },
+    {
+      "icon": "none",
+      "id": "trident"
+    },
+    {
+      "icon": "flat",
+      "id": "tripwire_hook"
+    },
+    {
+      "icon": "flat",
+      "id": "tropical_fish"
+    },
+    {
+      "icon": "flat",
+      "id": "tropical_fish_bucket"
+    },
+    {
+      "icon": "flat",
+      "id": "tropical_fish_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "tube_coral"
+    },
+    {
+      "icon": "model",
+      "id": "tube_coral_block"
+    },
+    {
+      "icon": "flat",
+      "id": "tube_coral_fan"
+    },
+    {
+      "icon": "model",
+      "id": "tuff"
+    },
+    {
+      "icon": "model",
+      "id": "tuff_brick_slab"
+    },
+    {
+      "icon": "model",
+      "id": "tuff_brick_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "tuff_brick_wall"
+    },
+    {
+      "icon": "model",
+      "id": "tuff_bricks"
+    },
+    {
+      "icon": "model",
+      "id": "tuff_slab"
+    },
+    {
+      "icon": "model",
+      "id": "tuff_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "tuff_wall"
+    },
+    {
+      "icon": "flat",
+      "id": "turtle_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "turtle_helmet"
+    },
+    {
+      "icon": "flat",
+      "id": "turtle_scute"
+    },
+    {
+      "icon": "flat",
+      "id": "turtle_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "twisting_vines"
+    },
+    {
+      "icon": "model",
+      "id": "vault"
+    },
+    {
+      "icon": "model",
+      "id": "verdant_froglight"
+    },
+    {
+      "icon": "flat",
+      "id": "vex_armor_trim_smithing_template"
+    },
+    {
+      "icon": "flat",
+      "id": "vex_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "villager_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "vindicator_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "vine"
+    },
+    {
+      "icon": "flat",
+      "id": "wandering_trader_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "ward_armor_trim_smithing_template"
+    },
+    {
+      "icon": "flat",
+      "id": "warden_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "warm_ocean_ruins_map"
+    },
+    {
+      "icon": "model",
+      "id": "warped_button"
+    },
+    {
+      "icon": "flat",
+      "id": "warped_door"
+    },
+    {
+      "icon": "model",
+      "id": "warped_fence"
+    },
+    {
+      "icon": "model",
+      "id": "warped_fence_gate"
+    },
+    {
+      "icon": "flat",
+      "id": "warped_fungus"
+    },
+    {
+      "icon": "flat",
+      "id": "warped_fungus_on_a_stick"
+    },
+    {
+      "icon": "flat",
+      "id": "warped_hanging_sign"
+    },
+    {
+      "icon": "model",
+      "id": "warped_hyphae"
+    },
+    {
+      "icon": "model",
+      "id": "warped_nylium"
+    },
+    {
+      "icon": "model",
+      "id": "warped_planks"
+    },
+    {
+      "icon": "model",
+      "id": "warped_pressure_plate"
+    },
+    {
+      "icon": "flat",
+      "id": "warped_roots"
+    },
+    {
+      "icon": "model",
+      "id": "warped_shelf"
+    },
+    {
+      "icon": "flat",
+      "id": "warped_sign"
+    },
+    {
+      "icon": "model",
+      "id": "warped_slab"
+    },
+    {
+      "icon": "model",
+      "id": "warped_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "warped_stem"
+    },
+    {
+      "icon": "model",
+      "id": "warped_trapdoor"
+    },
+    {
+      "icon": "model",
+      "id": "warped_wart_block"
+    },
+    {
+      "icon": "flat",
+      "id": "water_bucket"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_chiseled_copper"
+    },
+    {
+      "icon": "flat",
+      "id": "waxed_copper_bars"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_copper_block"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_copper_bulb"
+    },
+    {
+      "icon": "flat",
+      "id": "waxed_copper_chain"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_copper_chest"
+    },
+    {
+      "icon": "flat",
+      "id": "waxed_copper_door"
+    },
+    {
+      "icon": "none",
+      "id": "waxed_copper_golem_statue"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_copper_grate"
+    },
+    {
+      "icon": "flat",
+      "id": "waxed_copper_lantern"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_copper_trapdoor"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_cut_copper"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_cut_copper_slab"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_cut_copper_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_exposed_chiseled_copper"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_exposed_copper"
+    },
+    {
+      "icon": "flat",
+      "id": "waxed_exposed_copper_bars"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_exposed_copper_bulb"
+    },
+    {
+      "icon": "flat",
+      "id": "waxed_exposed_copper_chain"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_exposed_copper_chest"
+    },
+    {
+      "icon": "flat",
+      "id": "waxed_exposed_copper_door"
+    },
+    {
+      "icon": "none",
+      "id": "waxed_exposed_copper_golem_statue"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_exposed_copper_grate"
+    },
+    {
+      "icon": "flat",
+      "id": "waxed_exposed_copper_lantern"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_exposed_copper_trapdoor"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_exposed_cut_copper"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_exposed_cut_copper_slab"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_exposed_cut_copper_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_exposed_lightning_rod"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_lightning_rod"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_oxidized_chiseled_copper"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_oxidized_copper"
+    },
+    {
+      "icon": "flat",
+      "id": "waxed_oxidized_copper_bars"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_oxidized_copper_bulb"
+    },
+    {
+      "icon": "flat",
+      "id": "waxed_oxidized_copper_chain"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_oxidized_copper_chest"
+    },
+    {
+      "icon": "flat",
+      "id": "waxed_oxidized_copper_door"
+    },
+    {
+      "icon": "none",
+      "id": "waxed_oxidized_copper_golem_statue"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_oxidized_copper_grate"
+    },
+    {
+      "icon": "flat",
+      "id": "waxed_oxidized_copper_lantern"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_oxidized_copper_trapdoor"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_oxidized_cut_copper"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_oxidized_cut_copper_slab"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_oxidized_cut_copper_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_oxidized_lightning_rod"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_weathered_chiseled_copper"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_weathered_copper"
+    },
+    {
+      "icon": "flat",
+      "id": "waxed_weathered_copper_bars"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_weathered_copper_bulb"
+    },
+    {
+      "icon": "flat",
+      "id": "waxed_weathered_copper_chain"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_weathered_copper_chest"
+    },
+    {
+      "icon": "flat",
+      "id": "waxed_weathered_copper_door"
+    },
+    {
+      "icon": "none",
+      "id": "waxed_weathered_copper_golem_statue"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_weathered_copper_grate"
+    },
+    {
+      "icon": "flat",
+      "id": "waxed_weathered_copper_lantern"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_weathered_copper_trapdoor"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_weathered_cut_copper"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_weathered_cut_copper_slab"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_weathered_cut_copper_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "waxed_weathered_lightning_rod"
+    },
+    {
+      "icon": "flat",
+      "id": "wayfinder_armor_trim_smithing_template"
+    },
+    {
+      "icon": "model",
+      "id": "weathered_chiseled_copper"
+    },
+    {
+      "icon": "model",
+      "id": "weathered_copper"
+    },
+    {
+      "icon": "flat",
+      "id": "weathered_copper_bars"
+    },
+    {
+      "icon": "model",
+      "id": "weathered_copper_bulb"
+    },
+    {
+      "icon": "flat",
+      "id": "weathered_copper_chain"
+    },
+    {
+      "icon": "model",
+      "id": "weathered_copper_chest"
+    },
+    {
+      "icon": "flat",
+      "id": "weathered_copper_door"
+    },
+    {
+      "icon": "none",
+      "id": "weathered_copper_golem_statue"
+    },
+    {
+      "icon": "model",
+      "id": "weathered_copper_grate"
+    },
+    {
+      "icon": "flat",
+      "id": "weathered_copper_lantern"
+    },
+    {
+      "icon": "model",
+      "id": "weathered_copper_trapdoor"
+    },
+    {
+      "icon": "model",
+      "id": "weathered_cut_copper"
+    },
+    {
+      "icon": "model",
+      "id": "weathered_cut_copper_slab"
+    },
+    {
+      "icon": "model",
+      "id": "weathered_cut_copper_stairs"
+    },
+    {
+      "icon": "model",
+      "id": "weathered_lightning_rod"
+    },
+    {
+      "icon": "flat",
+      "id": "weeping_vines"
+    },
+    {
+      "icon": "model",
+      "id": "wet_sponge"
+    },
+    {
+      "icon": "flat",
+      "id": "wheat"
+    },
+    {
+      "icon": "flat",
+      "id": "wheat_seeds"
+    },
+    {
+      "icon": "none",
+      "id": "white_banner"
+    },
+    {
+      "icon": "model",
+      "id": "white_bed"
+    },
+    {
+      "icon": "flat",
+      "id": "white_bundle"
+    },
+    {
+      "icon": "flat",
+      "id": "white_candle"
+    },
+    {
+      "icon": "model",
+      "id": "white_carpet"
+    },
+    {
+      "icon": "model",
+      "id": "white_concrete"
+    },
+    {
+      "icon": "model",
+      "id": "white_concrete_powder"
+    },
+    {
+      "icon": "model",
+      "id": "white_concrete_slab"
+    },
+    {
+      "icon": "model",
+      "id": "white_concrete_stairs"
+    },
+    {
+      "icon": "flat",
+      "id": "white_cushion"
+    },
+    {
+      "icon": "flat",
+      "id": "white_dye"
+    },
+    {
+      "icon": "model",
+      "id": "white_glazed_terracotta"
+    },
+    {
+      "icon": "flat",
+      "id": "white_harness"
+    },
+    {
+      "icon": "model",
+      "id": "white_shulker_box"
+    },
+    {
+      "icon": "model",
+      "id": "white_stained_glass"
+    },
+    {
+      "icon": "flat",
+      "id": "white_stained_glass_pane"
+    },
+    {
+      "icon": "model",
+      "id": "white_terracotta"
+    },
+    {
+      "icon": "flat",
+      "id": "white_tulip"
+    },
+    {
+      "icon": "model",
+      "id": "white_wool"
+    },
+    {
+      "icon": "model",
+      "id": "white_wool_slab"
+    },
+    {
+      "icon": "model",
+      "id": "white_wool_stairs"
+    },
+    {
+      "icon": "flat",
+      "id": "wild_armor_trim_smithing_template"
+    },
+    {
+      "icon": "flat",
+      "id": "wildflowers"
+    },
+    {
+      "icon": "flat",
+      "id": "wind_charge"
+    },
+    {
+      "icon": "flat",
+      "id": "witch_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "wither_rose"
+    },
+    {
+      "icon": "none",
+      "id": "wither_skeleton_skull"
+    },
+    {
+      "icon": "flat",
+      "id": "wither_skeleton_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "wither_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "wolf_armor"
+    },
+    {
+      "icon": "flat",
+      "id": "wolf_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "wooden_axe"
+    },
+    {
+      "icon": "flat",
+      "id": "wooden_hoe"
+    },
+    {
+      "icon": "flat",
+      "id": "wooden_pickaxe"
+    },
+    {
+      "icon": "flat",
+      "id": "wooden_shovel"
+    },
+    {
+      "icon": "flat",
+      "id": "wooden_spear"
+    },
+    {
+      "icon": "flat",
+      "id": "wooden_sword"
+    },
+    {
+      "icon": "flat",
+      "id": "woodland_mansion_map"
+    },
+    {
+      "icon": "flat",
+      "id": "writable_book"
+    },
+    {
+      "icon": "flat",
+      "id": "written_book"
+    },
+    {
+      "icon": "none",
+      "id": "yellow_banner"
+    },
+    {
+      "icon": "model",
+      "id": "yellow_bed"
+    },
+    {
+      "icon": "flat",
+      "id": "yellow_bundle"
+    },
+    {
+      "icon": "flat",
+      "id": "yellow_candle"
+    },
+    {
+      "icon": "model",
+      "id": "yellow_carpet"
+    },
+    {
+      "icon": "model",
+      "id": "yellow_concrete"
+    },
+    {
+      "icon": "model",
+      "id": "yellow_concrete_powder"
+    },
+    {
+      "icon": "model",
+      "id": "yellow_concrete_slab"
+    },
+    {
+      "icon": "model",
+      "id": "yellow_concrete_stairs"
+    },
+    {
+      "icon": "flat",
+      "id": "yellow_cushion"
+    },
+    {
+      "icon": "flat",
+      "id": "yellow_dye"
+    },
+    {
+      "icon": "model",
+      "id": "yellow_glazed_terracotta"
+    },
+    {
+      "icon": "flat",
+      "id": "yellow_harness"
+    },
+    {
+      "icon": "model",
+      "id": "yellow_poplar_leaves"
+    },
+    {
+      "icon": "model",
+      "id": "yellow_shulker_box"
+    },
+    {
+      "icon": "model",
+      "id": "yellow_stained_glass"
+    },
+    {
+      "icon": "flat",
+      "id": "yellow_stained_glass_pane"
+    },
+    {
+      "icon": "model",
+      "id": "yellow_terracotta"
+    },
+    {
+      "icon": "model",
+      "id": "yellow_wool"
+    },
+    {
+      "icon": "model",
+      "id": "yellow_wool_slab"
+    },
+    {
+      "icon": "model",
+      "id": "yellow_wool_stairs"
+    },
+    {
+      "icon": "flat",
+      "id": "zoglin_spawn_egg"
+    },
+    {
+      "icon": "none",
+      "id": "zombie_head"
+    },
+    {
+      "icon": "flat",
+      "id": "zombie_horse_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "zombie_nautilus_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "zombie_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "zombie_villager_spawn_egg"
+    },
+    {
+      "icon": "flat",
+      "id": "zombified_piglin_spawn_egg"
+    }
+  ],
+  "version": "26.4"
+}

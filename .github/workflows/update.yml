@@ -1,0 +1,65 @@
+name: Minecraft release
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Newest release
+        id: release
+        run: |
+          curl -fsSL https://piston-meta.mojang.com/mc/game/version_manifest_v2.json -o "$RUNNER_TEMP/manifest.json"
+          latest=$(jq -r '.latest.release' "$RUNNER_TEMP/manifest.json")
+          current=$(jq -r '.version' index.json)
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+          if [ "$latest" = "$current" ]; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+          echo "index has $current, Mojang has $latest"
+
+      - name: Client jar
+        if: steps.release.outputs.changed == 'true'
+        env:
+          VERSION: ${{ steps.release.outputs.latest }}
+        run: |
+          url=$(jq -r --arg v "$VERSION" '.versions[] | select(.id == $v) | .url' "$RUNNER_TEMP/manifest.json")
+          curl -fsSL "$url" -o "$RUNNER_TEMP/version.json"
+          jar_url=$(jq -r '.downloads.client.url' "$RUNNER_TEMP/version.json")
+          jar_sha1=$(jq -r '.downloads.client.sha1' "$RUNNER_TEMP/version.json")
+          curl -fsSL "$jar_url" -o "$RUNNER_TEMP/client.jar"
+          echo "$jar_sha1  $RUNNER_TEMP/client.jar" | sha1sum -c -
+
+      - uses: dtolnay/rust-toolchain@stable
+        if: steps.release.outputs.changed == 'true'
+
+      - name: Render and index
+        if: steps.release.outputs.changed == 'true'
+        env:
+          VERSION: ${{ steps.release.outputs.latest }}
+        run: |
+          cargo build --release
+          ./target/release/item-assets render "$RUNNER_TEMP/client.jar" "$RUNNER_TEMP/icons" 64
+          ./target/release/item-assets index "$RUNNER_TEMP/client.jar" "$VERSION" index.json
+          rm -rf "$RUNNER_TEMP/icons" "$RUNNER_TEMP/client.jar"
+
+      - name: Commit
+        if: steps.release.outputs.changed == 'true'
+        env:
+          VERSION: ${{ steps.release.outputs.latest }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json
+          git commit -m "Minecraft $VERSION"
+          git push

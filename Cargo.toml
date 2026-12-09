@@ -1,0 +1,13 @@
+[package]
+name = "item-assets"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT"
+description = "Inventory icons of Minecraft items and player heads, rendered from the official client jar"
+repository = "https://github.com/VelaneNetwork/item-assets"
+
+[dependencies]
+flate2 = "1"
+image = { version = "0.25", default-features = false, features = ["png"] }
+serde_json = "1"
