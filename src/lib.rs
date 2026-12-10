@@ -1,6 +1,7 @@
 //! Inventory icons for Minecraft items, rendered from the official client jar and resource packs, plus player
 //! heads and front views from skins. Nothing of Mojang's is bundled: callers bring the jar.
 
+pub mod banner;
 pub mod model;
 mod render;
 pub mod skin;
@@ -46,6 +47,11 @@ impl Assets {
         let mut layers = self.layers.clone();
         layers.push(Arc::new(zip::read(zip, wanted)?));
         Ok(Assets { layers, decoded: Mutex::default() })
+    }
+
+    /// Every file name, from all layers; may repeat.
+    pub fn files(&self) -> impl Iterator<Item = &str> {
+        self.layers.iter().flat_map(|layer| layer.keys()).map(String::as_str)
     }
 
     pub fn get(&self, path: &str) -> Option<&[u8]> {
@@ -106,13 +112,15 @@ pub struct Style {
     /// The enchantment shimmer.
     pub glint: bool,
     /// Replaces the dye, potion or firework color of the layers that have one: leather armor, potions, tipped
-    /// arrows, firework stars, filled maps. Other items stay as they are.
+    /// arrows, firework stars, filled maps. For banners and shields it is the base color.
     pub color: Option<[u8; 3]>,
+    /// Pattern layers of banners and shields, bottom first; at most [`banner::MAX_PATTERNS`] are drawn.
+    pub patterns: Vec<banner::Pattern>,
 }
 
-/// [`render_item`] with glint and color.
+/// [`render_item`] with glint, color and patterns.
 pub fn render_item_styled(assets: &Assets, id: &str, size: u32, style: &Style) -> Option<RgbaImage> {
-    let render = model::render_of(assets, id)?;
+    let render = model::render_with(assets, id, style.color, &style.patterns)?;
     let mut icon = render::draw(assets, &render, style.color, size.clamp(1, 1024));
     if style.glint {
         render::glint(assets, &mut icon, 0.0);

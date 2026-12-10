@@ -8,7 +8,7 @@ use item_assets::{Assets, Style, png, render_item, render_item_styled, skin};
 const USAGE: &str = "usage:
   item-assets index <client.jar> <version> <index.json>   list every item and how its icon is drawn
   item-assets render <client.jar> <out-dir> [size]        write one PNG per item (default 64 px)
-  item-assets item <client.jar> <id> <out.png> [size] [glint] [#rrggbb]   one icon, optionally styled
+  item-assets item <client.jar> <id> <out.png> [size] [glint] [#rrggbb] [dye:pattern...]   one icon, styled
   item-assets head <skin.png> <out.png> [size]            face with hat layer
   item-assets body <skin.png> <out.png> [height] [slim]   front view
   item-assets head3d <skin.png> <out.png> [size]          3D head with hat layer
@@ -137,6 +137,9 @@ fn item(jar: &str, id: &str, out: &str, extra: &[String]) -> Result<(), String> 
     for arg in extra {
         if arg == "glint" {
             style.glint = true;
+        } else if let Some((dye, pattern)) = arg.split_once(':') {
+            let color = item_assets::banner::dye(dye).ok_or_else(|| format!("not a dye: {dye}"))?;
+            style.patterns.push(item_assets::banner::Pattern { color, pattern: pattern.to_owned() });
         } else if let Some(hex) = arg.strip_prefix('#') {
             let value = u32::from_str_radix(hex, 16).map_err(|_| format!("not a color: {arg}"))?;
             style.color = Some([(value >> 16) as u8, (value >> 8) as u8, value as u8]);

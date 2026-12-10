@@ -7,7 +7,7 @@
 Inventory icons of Minecraft items, and heads and bodies of player skins, rendered from the official client jar.
 
 ![Rust](https://img.shields.io/badge/Rust-2024-B7410E?logo=rust&logoColor=white)
-![Version](https://img.shields.io/badge/version-0.5.0-fd8032)
+![Version](https://img.shields.io/badge/version-0.6.0-fd8032)
 ![Minecraft](https://img.shields.io/badge/Minecraft-26.4-62B47A)
 ![Items](https://img.shields.io/badge/items-1685-fd8032)
 ![License](https://img.shields.io/badge/license-MIT-181717)
@@ -38,7 +38,7 @@ Inventory icons of Minecraft items, and heads and bodies of player skins, render
 The repo holds no Mojang textures. Minecraft's EULA does not allow passing the game's files on, so whoever needs an
 icon downloads the client jar from Mojang and renders it there. This repo keeps the renderer and `index.json`: the
 newest release and its item ids, each with how its icon is drawn (`flat`, `model`, or `none` for the items the game
-draws with an entity renderer, like banners, chests and the trident).
+draws with an entity renderer, like mob heads, decorated pots and the trident).
 
 A workflow checks Mojang's version manifest every day at 05:17 UTC. When a new release is out, it downloads the
 client jar, renders every icon as a check and commits the new `index.json`. The images are thrown away afterwards.
@@ -67,6 +67,7 @@ flowchart LR
 | Item definitions (1.21.4+) | `assets/<namespace>/items/*.json`: the default model of selects, conditions and range dispatches, the first model of composites |
 | Resource packs | layered over the jar, so custom items with their own namespace render the same way |
 | Glint and colors | the enchantment shimmer from the jar's glint texture; a color for the dyeable layers of leather armor, potions, tipped arrows, firework stars and maps |
+| Banners and shields | rebuilt from their entity models: base color and up to 16 pattern layers from the jar's pattern textures |
 | Skins | flat heads, front views, and 3D heads and bodies with the second layer and the cape from any angle; Steve or Alex arms, from 64x64, legacy 64x32 and HD skins |
 
 <div align="center">
@@ -79,16 +80,16 @@ flowchart LR
 
 <div align="center">
 
-| Glint | Dyed | Potion |
-|:---:|:---:|:---:|
-| <img src="https://api.velane.net/v1/items/netherite_sword/icon?size=128&glint=true" width="64" alt="enchanted netherite sword" /> | <img src="https://api.velane.net/v1/items/leather_chestplate/icon?size=128&color=3366ff" width="64" alt="blue leather tunic" /> | <img src="https://api.velane.net/v1/items/potion/icon?size=128&color=e02020&glint=true" width="64" alt="red potion" /> |
+| Glint | Dyed | Potion | Banner | Shield |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="https://api.velane.net/v1/items/netherite_sword/icon?size=128&glint=true" width="64" alt="enchanted netherite sword" /> | <img src="https://api.velane.net/v1/items/leather_chestplate/icon?size=128&color=3366ff" width="64" alt="blue leather tunic" /> | <img src="https://api.velane.net/v1/items/potion/icon?size=128&color=e02020&glint=true" width="64" alt="red potion" /> | <img src="https://api.velane.net/v1/items/red_banner/icon?size=128&patterns=yellow:stripe_top,black:creeper" width="64" alt="red banner with a creeper" /> | <img src="https://api.velane.net/v1/items/shield/icon?size=128&color=blue&patterns=white:cross,red:circle" width="64" alt="blue shield with a cross" /> |
 
 </div>
 
 ## Library
 
 ```toml
-item-assets = { git = "https://github.com/VelaneNetwork/item-assets", tag = "v0.5.0" }
+item-assets = { git = "https://github.com/VelaneNetwork/item-assets", tag = "v0.6.0" }
 ```
 
 ```rust
@@ -100,6 +101,10 @@ let custom = item_assets::render_item(&with_pack, "velane:ruby", 64);
 
 let style = item_assets::Style { glint: true, color: Some([0x33, 0x66, 0xff]), ..Default::default() };
 let enchanted = item_assets::render_item_styled(&vanilla, "leather_chestplate", 64, &style);
+
+let creeper = item_assets::banner::Pattern { color: item_assets::banner::dye("black").unwrap(), pattern: "creeper".into() };
+let banner = item_assets::Style { patterns: vec![creeper], ..Default::default() };
+let flag = item_assets::render_item_styled(&vanilla, "red_banner", 64, &banner);
 
 let head = item_assets::skin::head(&skin, 64);
 let head_3d = item_assets::skin::head_iso(&skin, 128, View::default());
@@ -114,6 +119,7 @@ let body = item_assets::skin::body(&skin, slim, 128);
 cargo run --release -- index  <client.jar> <version> index.json
 cargo run --release -- render <client.jar> icons/ 64
 cargo run --release -- item   <client.jar> leather_chestplate tunic.png 128 glint '#3366ff'
+cargo run --release -- item   <client.jar> red_banner banner.png 128 yellow:stripe_top black:creeper
 cargo run --release -- head   skin.png head.png 64
 cargo run --release -- head3d skin.png head3d.png 128 --yaw 330 --pitch 15
 cargo run --release -- body   skin.png body.png 128 slim
@@ -127,7 +133,7 @@ Without Rust, the same renders come from the Velane API. `size` is one of 16, 32
 
 | Route | Returns |
 |---|---|
-| `GET /v1/items/{id}/icon?size=64` | item icon, `minecraft:` may be left out; `glint=true` and `color=rrggbb` style it |
+| `GET /v1/items/{id}/icon?size=64` | item icon, `minecraft:` may be left out; `glint=true`, `color=rrggbb` and `patterns=black:creeper,...` style it |
 | `GET /v1/players/{player}/head` | flat head |
 | `GET /v1/players/{player}/head/3d?yaw=45&pitch=30` | 3D head |
 | `GET /v1/players/{player}/body` | front view |
