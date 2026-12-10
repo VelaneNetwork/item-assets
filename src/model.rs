@@ -1,6 +1,7 @@
 use serde_json::Value;
 
 use crate::Assets;
+use crate::banner::{self, Kind, Pattern};
 
 pub type Vec3 = [f32; 3];
 
@@ -109,6 +110,8 @@ struct Definition {
     model: String,
     tints: Vec<Value>,
     special: Option<String>,
+    /// The dye of a banner's special model.
+    color: Option<String>,
 }
 
 /// The model an item definition shows by default: fallbacks of selects and conditions, the first of composites.
@@ -123,11 +126,13 @@ fn definition_model(node: &Value, depth: u32) -> Option<Definition> {
             model: full(node.get("model")?.as_str()?),
             tints: node.get("tints").and_then(Value::as_array).cloned().unwrap_or_default(),
             special: None,
+            color: None,
         }),
         "special" => Some(Definition {
             model: full(node.get("base")?.as_str()?),
             tints: Vec::new(),
             special: node.pointer("/model/type").and_then(Value::as_str).map(|t| split(t).1.to_owned()),
+            color: node.pointer("/model/color").and_then(Value::as_str).map(str::to_owned),
         }),
         "composite" => node.get("models")?.get(0).and_then(|n| definition_model(n, depth + 1)),
         "condition" => child("on_false").or_else(|| child("on_true")),
@@ -231,10 +236,15 @@ fn default_uv(face: FaceName, [x1, y1, z1]: Vec3, [x2, y2, z2]: Vec3) -> [f32; 4
 
 /// How an item is drawn in an inventory slot, `None` when it has no definition or only an entity renderer.
 pub fn render_of(assets: &Assets, id: &str) -> Option<Render> {
+    render_with(assets, id, None, &[])
+}
+
+/// [`render_of`] for a stack: `color` is the base color of banners and shields, `patterns` their layers.
+pub(crate) fn render_with(assets: &Assets, id: &str, color: Option<[u8; 3]>, patterns: &[Pattern]) -> Option<Render> {
     let (ns, path) = split(id);
     let definition = match assets.json(&format!("assets/{ns}/items/{path}.json")) {
         Some(file) => definition_model(file.get("model")?, 0)?,
-        None => Definition { model: format!("{ns}:item/{path}"), tints: Vec::new(), special: None },
+        None => Definition { model: format!("{ns}:item/{path}"), tints: Vec::new(), special: None, color: None },
     };
     let model = resolve(assets, &definition.model);
     let exists = |texture: &str| {
@@ -253,6 +263,23 @@ pub fn render_of(assets: &Assets, id: &str) -> Option<Render> {
             }
         }
         return (!layers.is_empty()).then_some(Render::Flat(layers));
+    }
+
+    let gui = model.gui.as_ref();
+    let gui = Gui {
+        rotation: vec3(gui.and_then(|g| g.get("rotation")), DEFAULT_GUI.rotation),
+        translation: vec3(gui.and_then(|g| g.get("translation")), DEFAULT_GUI.translation),
+        scale: vec3(gui.and_then(|g| g.get("scale")), DEFAULT_GUI.scale),
+    };
+    let lit = model.gui_light.as_deref() != Some("front");
+    let entity = match definition.special.as_deref() {
+        Some("banner") => Some(Kind::Banner),
+        Some("shield") => Some(Kind::Shield),
+        _ => None,
+    };
+    if let Some(kind) = entity {
+        let base = color.or_else(|| definition.color.as_deref().and_then(banner::dye));
+        return Some(Render::Model { elements: banner::elements(assets, kind, base, patterns), gui, lit });
     }
 
     let mut elements = model.elements.clone().unwrap_or_default();
@@ -306,14 +333,5 @@ pub fn render_of(assets: &Assets, id: &str) -> Option<Render> {
     if built.is_empty() {
         return None;
     }
-    let gui = model.gui.as_ref();
-    Some(Render::Model {
-        elements: built,
-        gui: Gui {
-            rotation: vec3(gui.and_then(|g| g.get("rotation")), DEFAULT_GUI.rotation),
-            translation: vec3(gui.and_then(|g| g.get("translation")), DEFAULT_GUI.translation),
-            scale: vec3(gui.and_then(|g| g.get("scale")), DEFAULT_GUI.scale),
-        },
-        lit: model.gui_light.as_deref() != Some("front"),
-    })
+    Some(Render::Model { elements: built, gui, lit })
 }

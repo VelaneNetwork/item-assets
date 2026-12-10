@@ -389,7 +389,7 @@
       "id": "birch_wood"
     },
     {
-      "icon": "none",
+      "icon": "model",
       "id": "black_banner"
     },
     {
@@ -505,7 +505,7 @@
       "id": "blaze_spawn_egg"
     },
     {
-      "icon": "none",
+      "icon": "model",
       "id": "blue_banner"
     },
     {
@@ -693,7 +693,7 @@
       "id": "brittle_ice"
     },
     {
-      "icon": "none",
+      "icon": "model",
       "id": "brown_banner"
     },
     {
@@ -1553,7 +1553,7 @@
       "id": "cut_sandstone_slab"
     },
     {
-      "icon": "none",
+      "icon": "model",
       "id": "cyan_banner"
     },
     {
@@ -2489,7 +2489,7 @@
       "id": "gravel"
     },
     {
-      "icon": "none",
+      "icon": "model",
       "id": "gray_banner"
     },
     {
@@ -2569,7 +2569,7 @@
       "id": "gray_wool_stairs"
     },
     {
-      "icon": "none",
+      "icon": "model",
       "id": "green_banner"
     },
     {
@@ -3065,7 +3065,7 @@
       "id": "light"
     },
     {
-      "icon": "none",
+      "icon": "model",
       "id": "light_blue_banner"
     },
     {
@@ -3145,7 +3145,7 @@
       "id": "light_blue_wool_stairs"
     },
     {
-      "icon": "none",
+      "icon": "model",
       "id": "light_gray_banner"
     },
     {
@@ -3245,7 +3245,7 @@
       "id": "lily_pad"
     },
     {
-      "icon": "none",
+      "icon": "model",
       "id": "lime_banner"
     },
     {
@@ -3345,7 +3345,7 @@
       "id": "mace"
     },
     {
-      "icon": "none",
+      "icon": "model",
       "id": "magenta_banner"
     },
     {
@@ -3969,7 +3969,7 @@
       "id": "open_eyeblossom"
     },
     {
-      "icon": "none",
+      "icon": "model",
       "id": "orange_banner"
     },
     {
@@ -4293,7 +4293,7 @@
       "id": "pillager_spawn_egg"
     },
     {
-      "icon": "none",
+      "icon": "model",
       "id": "pink_banner"
     },
     {
@@ -4761,7 +4761,7 @@
       "id": "pumpkin_seeds"
     },
     {
-      "icon": "none",
+      "icon": "model",
       "id": "purple_banner"
     },
     {
@@ -4941,7 +4941,7 @@
       "id": "recovery_compass"
     },
     {
-      "icon": "none",
+      "icon": "model",
       "id": "red_banner"
     },
     {
@@ -5265,7 +5265,7 @@
       "id": "shelter_pottery_sherd"
     },
     {
-      "icon": "none",
+      "icon": "model",
       "id": "shield"
     },
     {
@@ -6469,7 +6469,7 @@
       "id": "wheat_seeds"
     },
     {
-      "icon": "none",
+      "icon": "model",
       "id": "white_banner"
     },
     {
@@ -6629,7 +6629,7 @@
       "id": "written_book"
     },
     {
-      "icon": "none",
+      "icon": "model",
       "id": "yellow_banner"
     },
     {
