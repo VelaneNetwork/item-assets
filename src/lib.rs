@@ -1,10 +1,12 @@
 //! Inventory icons for Minecraft items, rendered from the official client jar and resource packs, plus player
 //! heads and front views from skins. Nothing of Mojang's is bundled: callers bring the jar.
 
+pub mod anim;
 pub mod banner;
 pub mod model;
 mod render;
 pub mod skin;
+mod webp;
 mod zip;
 
 use std::collections::HashMap;
@@ -19,6 +21,7 @@ type Files = HashMap<String, Vec<u8>>;
 pub struct Assets {
     layers: Vec<Arc<Files>>,
     decoded: Mutex<HashMap<String, Option<Arc<RgbaImage>>>>,
+    animations: Mutex<HashMap<String, Option<Arc<anim::Animation>>>>,
 }
 
 fn wanted(name: &str) -> bool {
@@ -28,7 +31,7 @@ fn wanted(name: &str) -> bool {
     let Some((_, path)) = rest.split_once('/') else {
         return false;
     };
-    (path.starts_with("textures/") && name.ends_with(".png"))
+    (path.starts_with("textures/") && (name.ends_with(".png") || name.ends_with(".png.mcmeta")))
         || ((path.starts_with("models/") || path.starts_with("items/")) && name.ends_with(".json"))
 }
 
@@ -39,14 +42,14 @@ impl Assets {
     }
 
     pub fn from_files(files: HashMap<String, Vec<u8>>) -> Assets {
-        Assets { layers: vec![Arc::new(files)], decoded: Mutex::default() }
+        Assets { layers: vec![Arc::new(files)], decoded: Mutex::default(), animations: Mutex::default() }
     }
 
     /// These assets with a resource pack on top. The base layers are shared, not copied.
     pub fn with_pack(&self, zip: &[u8]) -> Result<Assets, String> {
         let mut layers = self.layers.clone();
         layers.push(Arc::new(zip::read(zip, wanted)?));
-        Ok(Assets { layers, decoded: Mutex::default() })
+        Ok(Assets { layers, decoded: Mutex::default(), animations: Mutex::default() })
     }
 
     /// Every file name, from all layers; may repeat.
@@ -121,11 +124,18 @@ pub struct Style {
 /// [`render_item`] with glint, color and patterns.
 pub fn render_item_styled(assets: &Assets, id: &str, size: u32, style: &Style) -> Option<RgbaImage> {
     let render = model::render_with(assets, id, style.color, &style.patterns)?;
-    let mut icon = render::draw(assets, &render, style.color, size.clamp(1, 1024));
+    let mut icon = render::draw(assets, &render, style.color, size.clamp(1, 1024), None);
     if style.glint {
         render::glint(assets, &mut icon, 0.0);
     }
     Some(icon)
+}
+
+pub use anim::{Frame, render_item_frames};
+
+/// A WebP of animation frames, looping; one frame gives a still WebP. Lossless, like the PNGs.
+pub fn webp(frames: &[Frame]) -> Vec<u8> {
+    webp::encode(frames)
 }
 
 pub fn png(image: &RgbaImage) -> Vec<u8> {
@@ -240,7 +250,11 @@ mod tests {
             br#"{"parent":"minecraft:item/generated","textures":{"layer0":"velane:gem"}}"#.to_vec(),
         );
         pack.insert("assets/velane/textures/gem.png".into(), png_of([0, 0, 200, 255], 16, 16));
-        let layered = Assets { layers: vec![base.layers[0].clone(), Arc::new(pack)], decoded: Mutex::default() };
+        let layered = Assets {
+            layers: vec![base.layers[0].clone(), Arc::new(pack)],
+            decoded: Mutex::default(),
+            animations: Mutex::default(),
+        };
         assert_eq!(layered.items("velane"), vec!["gem"]);
         assert_eq!(render_item(&layered, "velane:gem", 16).unwrap().get_pixel(3, 3), &image::Rgba([0, 0, 200, 255]));
     }

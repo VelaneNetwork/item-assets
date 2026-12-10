@@ -8,7 +8,7 @@ use item_assets::{Assets, Style, png, render_item, render_item_styled, skin};
 const USAGE: &str = "usage:
   item-assets index <client.jar> <version> <index.json>   list every item and how its icon is drawn
   item-assets render <client.jar> <out-dir> [size]        write one PNG per item (default 64 px)
-  item-assets item <client.jar> <id> <out.png> [size] [glint] [#rrggbb] [dye:pattern...]   one icon, styled
+  item-assets item <client.jar> <id> <out.png> [size] [glint] [#rrggbb] [dye:pattern...]   one icon, animated if out ends in .webp
   item-assets head <skin.png> <out.png> [size]            face with hat layer
   item-assets body <skin.png> <out.png> [height] [slim]   front view
   item-assets head3d <skin.png> <out.png> [size]          3D head with hat layer
@@ -150,8 +150,15 @@ fn item(jar: &str, id: &str, out: &str, extra: &[String]) -> Result<(), String> 
             size = arg.parse().map_err(|_| format!("unknown option: {arg}"))?;
         }
     }
-    let icon = render_item_styled(&assets, id, size, &style).ok_or_else(|| format!("{id} has no icon"))?;
-    std::fs::write(out, png(&icon)).map_err(|e| format!("{out}: {e}"))
+    let missing = || format!("{id} has no icon");
+    let bytes = if out.ends_with(".webp") {
+        let frames = item_assets::render_item_frames(&assets, id, size, &style).ok_or_else(missing)?;
+        println!("{} frames, {} ms", frames.len(), frames.iter().map(|f| f.millis).sum::<u32>());
+        item_assets::webp(&frames)
+    } else {
+        png(&render_item_styled(&assets, id, size, &style).ok_or_else(missing)?)
+    };
+    std::fs::write(out, bytes).map_err(|e| format!("{out}: {e}"))
 }
 
 /// Removes `flag` and its value from the arguments.

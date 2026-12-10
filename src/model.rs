@@ -246,6 +246,50 @@ pub(crate) fn render_with(assets: &Assets, id: &str, color: Option<[u8; 3]>, pat
         Some(file) => definition_model(file.get("model")?, 0)?,
         None => Definition { model: format!("{ns}:item/{path}"), tints: Vec::new(), special: None, color: None },
     };
+    build(assets, path, definition, color, patterns)
+}
+
+/// Models an item steps through over time, like the clock and the compass: the entries of the first range
+/// dispatch on `time` or `compass` in its definition, in order. `None` for every other item.
+pub(crate) fn dispatch_renders(
+    assets: &Assets,
+    id: &str,
+    color: Option<[u8; 3]>,
+    patterns: &[Pattern],
+) -> Option<Vec<Render>> {
+    let (ns, path) = split(id);
+    let file = assets.json(&format!("assets/{ns}/items/{path}.json"))?;
+    let entries = moving_dispatch(file.get("model")?, 0)?;
+    let renders: Vec<Render> = entries
+        .iter()
+        .filter_map(|entry| definition_model(entry.get("model")?, 0))
+        .filter_map(|definition| build(assets, path, definition, color, patterns))
+        .collect();
+    (renders.len() > 1).then_some(renders)
+}
+
+fn moving_dispatch(node: &Value, depth: u32) -> Option<&Vec<Value>> {
+    if depth > 8 {
+        return None;
+    }
+    let kind = node.get("type").and_then(Value::as_str).map(|t| split(t).1);
+    let property = node.get("property").and_then(Value::as_str).map(|p| split(p).1);
+    if kind == Some("range_dispatch") && matches!(property, Some("time" | "compass")) {
+        return node.get("entries")?.as_array();
+    }
+    let cases = node.get("cases").and_then(Value::as_array).into_iter().flatten().filter_map(|c| c.get("model"));
+    let children = ["on_false", "on_true", "fallback"].into_iter().filter_map(|key| node.get(key));
+    let models = node.get("models").and_then(Value::as_array).into_iter().flatten();
+    cases.chain(children).chain(models).find_map(|child| moving_dispatch(child, depth + 1))
+}
+
+fn build(
+    assets: &Assets,
+    path: &str,
+    definition: Definition,
+    color: Option<[u8; 3]>,
+    patterns: &[Pattern],
+) -> Option<Render> {
     let model = resolve(assets, &definition.model);
     let exists = |texture: &str| {
         let (ns, path) = split(texture);
