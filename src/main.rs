@@ -15,11 +15,12 @@ const USAGE: &str = "usage:
   item-assets body3d <skin.png> <out.png> [size] [slim]   3D player with the second layer
 
 head3d and body3d take --yaw <degrees> and --pitch <degrees>; the default is the isometric angle.
-body3d takes --cape <cape.png>.";
+body3d takes --cape <cape.png> and --pose stand|walk|wave|sit.";
 
 fn main() -> ExitCode {
     let mut args: Vec<String> = std::env::args().skip(1).collect();
     let cape = take(&mut args, "--cape");
+    let pose = take(&mut args, "--pose");
     let (args, view) = match split_view(args) {
         Ok(parsed) => parsed,
         Err(message) => {
@@ -44,7 +45,10 @@ fn main() -> ExitCode {
                 Ok(cape) => cape.map(|c| c.to_rgba8()),
                 Err(e) => return fail(&format!("cape: {e}")),
             };
-            let look = skin::Look { slim, cape: cape.as_ref() };
+            let Some(pose) = pose.as_deref().map_or(Some(skin::Pose::Stand), skin::Pose::parse) else {
+                return fail("--pose is one of stand, walk, wave, sit");
+            };
+            let look = skin::Look { slim, cape: cape.as_ref(), pose };
             player(&args[1], &args[2], |s| skin::player_3d(s, look, number(args.get(3), 256), view))
         }
         _ => Err(USAGE.to_owned()),
