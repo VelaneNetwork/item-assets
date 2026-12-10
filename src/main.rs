@@ -9,6 +9,7 @@ const USAGE: &str = "usage:
   item-assets index <client.jar> <version> <index.json>   list every item and how its icon is drawn
   item-assets render <client.jar> <out-dir> [size]        write one PNG per item (default 64 px)
   item-assets item <client.jar> <id> <out.png> [size] [glint] [#rrggbb] [dye:pattern...]   one icon, animated if out ends in .webp
+  item-assets inventory <client.jar> <kind> <out.png> [slot:id[:count[:glint]]...]   chest, double_chest, player, hotbar
   item-assets head <skin.png> <out.png> [size]            face with hat layer
   item-assets body <skin.png> <out.png> [height] [slim]   front view
   item-assets head3d <skin.png> <out.png> [size]          3D head with hat layer
@@ -39,6 +40,7 @@ fn main() -> ExitCode {
         Some("index") if args.len() == 4 => index(&args[1], &args[2], &args[3]),
         Some("render") if args.len() >= 3 => render(&args[1], &args[2], number(args.get(3), 64)),
         Some("item") if args.len() >= 4 => item(&args[1], &args[2], &args[3], &args[4..]),
+        Some("inventory") if args.len() >= 4 => inventory(&args[1], &args[2], &args[3], &args[4..]),
         Some("head") if args.len() >= 3 => player(&args[1], &args[2], |s| skin::head(s, number(args.get(3), 64))),
         Some("head3d") if args.len() >= 3 => {
             player(&args[1], &args[2], |s| skin::head_iso(s, number(args.get(3), 128), view))
@@ -207,4 +209,22 @@ fn body3d(input: &str, out: &str, size: u32, slim: bool, view: View, flags: Flag
         item: item.as_ref(),
     };
     player(input, out, |s| skin::player_3d(s, look, size, view))
+}
+
+fn inventory(jar: &str, kind: &str, out: &str, stacks: &[String]) -> Result<(), String> {
+    use item_assets::inventory::{Kind, Slot, render_inventory};
+    let assets = load(jar)?;
+    let kind = Kind::parse(kind).ok_or_else(|| format!("unknown kind: {kind}"))?;
+    let mut slots = Vec::new();
+    for spec in stacks {
+        let parts: Vec<&str> = spec.split(':').collect();
+        let (Some(slot), Some(id)) = (parts.first().and_then(|s| s.parse().ok()), parts.get(1)) else {
+            return Err(format!("not slot:id: {spec}"));
+        };
+        let count = parts.get(2).and_then(|c| c.parse().ok()).unwrap_or(1);
+        let style = Style { glint: parts.get(3) == Some(&"glint"), ..Default::default() };
+        slots.push(Slot { slot, id: (*id).to_owned(), count, style });
+    }
+    let image = render_inventory(&assets, kind, &slots, 2).ok_or("no texture for this inventory")?;
+    std::fs::write(out, png(&image)).map_err(|e| format!("{out}: {e}"))
 }
