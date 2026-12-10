@@ -14,10 +14,13 @@ const USAGE: &str = "usage:
   item-assets head3d <skin.png> <out.png> [size]          3D head with hat layer
   item-assets body3d <skin.png> <out.png> [size] [slim]   3D player with the second layer
 
-head3d and body3d take --yaw <degrees> and --pitch <degrees>; the default is the isometric angle.";
+head3d and body3d take --yaw <degrees> and --pitch <degrees>; the default is the isometric angle.
+body3d takes --cape <cape.png>.";
 
 fn main() -> ExitCode {
-    let (args, view) = match split_view(std::env::args().skip(1).collect()) {
+    let mut args: Vec<String> = std::env::args().skip(1).collect();
+    let cape = take(&mut args, "--cape");
+    let (args, view) = match split_view(args) {
         Ok(parsed) => parsed,
         Err(message) => {
             eprintln!("{message}");
@@ -37,7 +40,12 @@ fn main() -> ExitCode {
             player(&args[1], &args[2], |s| skin::body(s, slim, number(args.get(3), 128)))
         }
         Some("body3d") if args.len() >= 3 => {
-            player(&args[1], &args[2], |s| skin::body_3d(s, slim, number(args.get(3), 256), view))
+            let cape = match cape.as_deref().map(image::open).transpose() {
+                Ok(cape) => cape.map(|c| c.to_rgba8()),
+                Err(e) => return fail(&format!("cape: {e}")),
+            };
+            let look = skin::Look { slim, cape: cape.as_ref() };
+            player(&args[1], &args[2], |s| skin::player_3d(s, look, number(args.get(3), 256), view))
         }
         _ => Err(USAGE.to_owned()),
     };
@@ -138,4 +146,16 @@ fn item(jar: &str, id: &str, out: &str, extra: &[String]) -> Result<(), String> 
     }
     let icon = render_item_styled(&assets, id, size, &style).ok_or_else(|| format!("{id} has no icon"))?;
     std::fs::write(out, png(&icon)).map_err(|e| format!("{out}: {e}"))
+}
+
+/// Removes `flag` and its value from the arguments.
+fn take(args: &mut Vec<String>, flag: &str) -> Option<String> {
+    let at = args.iter().position(|a| a == flag)?;
+    args.remove(at);
+    (at < args.len()).then(|| args.remove(at))
+}
+
+fn fail(message: &str) -> ExitCode {
+    eprintln!("{message}");
+    ExitCode::FAILURE
 }
