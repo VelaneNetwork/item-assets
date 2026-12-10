@@ -2,6 +2,7 @@ use std::path::Path;
 use std::process::ExitCode;
 
 use item_assets::model::{Render, render_of};
+use item_assets::skin::View;
 use item_assets::{Assets, png, render_item, skin};
 
 const USAGE: &str = "usage:
@@ -9,20 +10,32 @@ const USAGE: &str = "usage:
   item-assets render <client.jar> <out-dir> [size]        write one PNG per item (default 64 px)
   item-assets head <skin.png> <out.png> [size]            face with hat layer
   item-assets body <skin.png> <out.png> [height] [slim]   front view
-  item-assets head3d <skin.png> <out.png> [size]          isometric head with hat layer";
+  item-assets head3d <skin.png> <out.png> [size]          3D head with hat layer
+  item-assets body3d <skin.png> <out.png> [size] [slim]   3D player with the second layer
+
+head3d and body3d take --yaw <degrees> and --pitch <degrees>; the default is the isometric angle.";
 
 fn main() -> ExitCode {
-    let args: Vec<String> = std::env::args().skip(1).collect();
+    let (args, view) = match split_view(std::env::args().skip(1).collect()) {
+        Ok(parsed) => parsed,
+        Err(message) => {
+            eprintln!("{message}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let slim = args.get(4).is_some_and(|a| a == "slim");
     let result = match args.first().map(String::as_str) {
         Some("index") if args.len() == 4 => index(&args[1], &args[2], &args[3]),
         Some("render") if args.len() >= 3 => render(&args[1], &args[2], number(args.get(3), 64)),
         Some("head") if args.len() >= 3 => player(&args[1], &args[2], |s| skin::head(s, number(args.get(3), 64))),
         Some("head3d") if args.len() >= 3 => {
-            player(&args[1], &args[2], |s| skin::head_iso(s, number(args.get(3), 128)))
+            player(&args[1], &args[2], |s| skin::head_iso(s, number(args.get(3), 128), view))
         }
         Some("body") if args.len() >= 3 => {
-            let slim = args.get(4).is_some_and(|a| a == "slim");
             player(&args[1], &args[2], |s| skin::body(s, slim, number(args.get(3), 128)))
+        }
+        Some("body3d") if args.len() >= 3 => {
+            player(&args[1], &args[2], |s| skin::body_3d(s, slim, number(args.get(3), 256), view))
         }
         _ => Err(USAGE.to_owned()),
     };
@@ -33,6 +46,25 @@ fn main() -> ExitCode {
             ExitCode::FAILURE
         }
     }
+}
+
+/// Takes `--yaw` and `--pitch` out of the arguments.
+fn split_view(args: Vec<String>) -> Result<(Vec<String>, View), String> {
+    let mut view = View::default();
+    let mut rest = Vec::new();
+    let mut args = args.into_iter();
+    while let Some(arg) = args.next() {
+        let angle = match arg.as_str() {
+            "--yaw" => &mut view.yaw,
+            "--pitch" => &mut view.pitch,
+            _ => {
+                rest.push(arg);
+                continue;
+            }
+        };
+        *angle = args.next().and_then(|a| a.parse().ok()).ok_or(format!("{arg} needs a number of degrees"))?;
+    }
+    Ok((rest, view))
 }
 
 fn number(arg: Option<&String>, default: u32) -> u32 {
