@@ -3,6 +3,7 @@
 
 pub mod anim;
 pub mod banner;
+pub mod inventory;
 pub mod model;
 mod render;
 pub mod skin;
