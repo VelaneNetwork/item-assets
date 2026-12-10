@@ -12,9 +12,28 @@ fn rotate([x, y, z]: Vec3, axis: char, degrees: f32) -> Vec3 {
     }
 }
 
-fn texture(assets: &Assets, name: &str) -> Option<std::sync::Arc<RgbaImage>> {
+fn texture_path(name: &str) -> String {
     let (ns, path) = split(name);
-    assets.image(&format!("assets/{ns}/textures/{path}.png"))
+    format!("assets/{ns}/textures/{path}.png")
+}
+
+/// A texture as it shows at `tick`, or its first frame without one.
+fn texture(assets: &Assets, name: &str, tick: Option<u32>) -> Option<std::sync::Arc<RgbaImage>> {
+    let path = texture_path(name);
+    match tick.and_then(|tick| Some(assets.animation(&path)?.at(tick))) {
+        Some(frame) => Some(frame),
+        None => assets.image(&path),
+    }
+}
+
+/// File paths of every texture a render draws.
+pub fn textures(render: &Render) -> Vec<String> {
+    match render {
+        Render::Flat(layers) => layers.iter().map(|(name, _)| texture_path(name)).collect(),
+        Render::Model { elements, .. } => {
+            elements.iter().flat_map(|e| &e.faces).map(|face| texture_path(&face.texture)).collect()
+        }
+    }
 }
 
 fn over(dst: &mut Rgba<u8>, src: [f32; 4]) {
@@ -46,10 +65,16 @@ fn texel(image: &RgbaImage, u: f32, v: f32, tint: Option<[u8; 3]>, shade: f32) -
     ]
 }
 
-fn flat(assets: &Assets, layers: &[(String, Option<Tint>)], color: Option<[u8; 3]>, size: u32) -> RgbaImage {
+fn flat(
+    assets: &Assets,
+    layers: &[(String, Option<Tint>)],
+    color: Option<[u8; 3]>,
+    size: u32,
+    tick: Option<u32>,
+) -> RgbaImage {
     let mut out = RgbaImage::new(size, size);
     for (name, tint) in layers {
-        let Some(image) = texture(assets, name) else {
+        let Some(image) = texture(assets, name, tick) else {
             continue;
         };
         for y in 0..size {
@@ -138,7 +163,15 @@ impl Canvas {
     }
 }
 
-fn model(assets: &Assets, elements: &[Element], gui: &Gui, lit: bool, color: Option<[u8; 3]>, size: u32) -> RgbaImage {
+fn model(
+    assets: &Assets,
+    elements: &[Element],
+    gui: &Gui,
+    lit: bool,
+    color: Option<[u8; 3]>,
+    size: u32,
+    tick: Option<u32>,
+) -> RgbaImage {
     let ss = if size <= 64 {
         4
     } else if size <= 256 {
@@ -174,7 +207,7 @@ fn model(assets: &Assets, elements: &[Element], gui: &Gui, lit: bool, color: Opt
             if view(facing)[2] < -1e-3 {
                 continue;
             }
-            let Some(image) = texture(assets, tex) else {
+            let Some(image) = texture(assets, tex, tick) else {
                 continue;
             };
             let points = corners(*name, element.from, element.to).map(|c| place(element, c));
@@ -240,10 +273,11 @@ fn pick(tint: Option<Tint>, color: Option<[u8; 3]>) -> Option<[u8; 3]> {
     })
 }
 
-pub fn draw(assets: &Assets, render: &Render, color: Option<[u8; 3]>, size: u32) -> RgbaImage {
+/// The render at `size` pixels. `tick` picks the frame of animated textures; `None` draws their first frame.
+pub fn draw(assets: &Assets, render: &Render, color: Option<[u8; 3]>, size: u32, tick: Option<u32>) -> RgbaImage {
     match render {
-        Render::Flat(layers) => flat(assets, layers, color, size),
-        Render::Model { elements, gui, lit } => model(assets, elements, gui, *lit, color, size),
+        Render::Flat(layers) => flat(assets, layers, color, size, tick),
+        Render::Model { elements, gui, lit } => model(assets, elements, gui, *lit, color, size, tick),
     }
 }
 
