@@ -111,74 +111,193 @@ pub fn body(skin: &RgbaImage, slim: bool, height: u32) -> Option<RgbaImage> {
     Some(scale(&out, (height / 2).max(1), height))
 }
 
-/// One visible side of the head cube on screen: where texel (0,0) lands, the screen step per texel along u and v,
-/// the texture rectangle in skin units and a light factor.
-struct Face {
-    origin: (f32, f32),
-    u: (f32, f32),
-    v: (f32, f32),
-    tex: (u32, u32),
-    light: f32,
-    overlay: bool,
+/// Camera angles in degrees. `yaw` walks around the player: 0 looks at the face, 90 at the player's left side, 180 at
+/// the back. `pitch` looks down from above, negative values from below. The default is the isometric angle.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct View {
+    pub yaw: f32,
+    pub pitch: f32,
+}
+
+impl View {
+    pub const ISO: View = View { yaw: 45.0, pitch: 35.264_39 };
+}
+
+impl Default for View {
+    fn default() -> View {
+        View::ISO
+    }
+}
+
+type Vec3 = [f32; 3];
+
+fn dot(a: Vec3, b: Vec3) -> f32 {
+    a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
 }
 
 const COS30: f32 = 0.866_025_4;
 
-/// Screen position of a cube point: `a` along the front, `b` down, `c` into the depth.
-fn project(a: f32, b: f32, c: f32) -> (f32, f32) {
-    ((a + c) * COS30, (a - c) * 0.5 + b)
+/// Model space: x towards the player's left, y down, z towards the back.
+struct Camera {
+    /// Screen right and screen down. `None` is the isometric angle, kept as its own formula so it renders exactly
+    /// like 0.2.
+    axes: Option<(Vec3, Vec3)>,
+    /// From the model towards the camera.
+    toward: Vec3,
 }
 
-/// Front, the player's left side and the top, for the head and then for the hat half a unit larger.
-fn faces(hat: bool) -> Vec<Face> {
-    let mut out = Vec::new();
-    let layers: &[(f32, f32, u32, bool)] =
-        if hat { &[(0.0, 8.0, 0, false), (-0.5, 8.5, 32, true)] } else { &[(0.0, 8.0, 0, false)] };
-    for &(lo, hi, dx, overlay) in layers {
-        let step = (hi - lo) / 8.0;
-        let along_front = (COS30 * step, 0.5 * step);
-        let down = (0.0, step);
-        let into_depth = (COS30 * step, -0.5 * step);
-        let towards_front = (-into_depth.0, -into_depth.1);
-        out.push(Face { origin: project(lo, lo, lo), u: along_front, v: down, tex: (8 + dx, 8), light: 0.82, overlay });
-        out.push(Face { origin: project(hi, lo, lo), u: into_depth, v: down, tex: (16 + dx, 8), light: 0.66, overlay });
+impl Camera {
+    fn new(view: View) -> Camera {
+        if view == View::ISO {
+            let k = 1.0 / 3f32.sqrt();
+            return Camera { axes: None, toward: [k, -k, -k] };
+        }
+        let (sy, cy) = view.yaw.to_radians().sin_cos();
+        let (sp, cp) = view.pitch.clamp(-90.0, 90.0).to_radians().sin_cos();
+        Camera { axes: Some(([cy, 0.0, sy], [sp * sy, cp, -sp * cy])), toward: [cp * sy, -sp, -cp * cy] }
+    }
+
+    fn project(&self, p: Vec3) -> (f32, f32) {
+        match self.axes {
+            None => ((p[0] + p[2]) * COS30, (p[0] - p[2]) * 0.5 + p[1]),
+            Some((right, down)) => (dot(p, right), dot(p, down)),
+        }
+    }
+}
+
+/// A box of the player model in skin units with its texture origin in the skin.
+#[derive(Clone, Copy)]
+struct Part {
+    from: Vec3,
+    to: Vec3,
+    uv: (u32, u32),
+    inflate: f32,
+    overlay: bool,
+    /// Legacy skins draw the left limbs with the right limbs' texture mirrored.
+    mirror: bool,
+}
+
+impl Part {
+    fn new(from: Vec3, to: Vec3, uv: (u32, u32)) -> Part {
+        Part { from, to, uv, inflate: 0.0, overlay: false, mirror: false }
+    }
+
+    fn layer(self, uv: (u32, u32), inflate: f32) -> Part {
+        Part { uv, inflate, overlay: true, ..self }
+    }
+
+    fn bounds(&self) -> (Vec3, Vec3) {
+        let d = self.inflate;
+        let lo = [self.from[0] - d, self.from[1] - d, self.from[2] - d];
+        let hi = [self.to[0] + d, self.to[1] + d, self.to[2] + d];
+        (lo, hi)
+    }
+
+    fn corners(&self) -> impl Iterator<Item = Vec3> {
+        let (lo, hi) = self.bounds();
+        (0..8).map(move |i| {
+            [
+                if i & 1 == 0 { lo[0] } else { hi[0] },
+                if i & 2 == 0 { lo[1] } else { hi[1] },
+                if i & 4 == 0 { lo[2] } else { hi[2] },
+            ]
+        })
+    }
+}
+
+/// One side of a box on screen: where texel (0,0) lands, the screen step per texel along u and v, the depth there and
+/// its change per texel, the texture rectangle in skin units and a light factor.
+struct Face {
+    origin: (f32, f32),
+    u: (f32, f32),
+    v: (f32, f32),
+    det: f32,
+    depth: (f32, f32, f32),
+    tex: (u32, u32),
+    size: (u32, u32),
+    mirror: bool,
+    light: f32,
+    overlay: bool,
+}
+
+/// The sides of `part` that face the camera, with the usual Minecraft box UV layout.
+fn faces(part: &Part, camera: &Camera, out: &mut Vec<Face>) {
+    let (lo, hi) = part.bounds();
+    let w = (part.to[0] - part.from[0]) as u32;
+    let h = (part.to[1] - part.from[1]) as u32;
+    let d = (part.to[2] - part.from[2]) as u32;
+    let x = [(hi[0] - lo[0]) / w as f32, 0.0, 0.0];
+    let y = [0.0, (hi[1] - lo[1]) / h as f32, 0.0];
+    let z = [0.0, 0.0, (hi[2] - lo[2]) / d as f32];
+    let neg = |a: Vec3| [-a[0], -a[1], -a[2]];
+    let (u0, v0) = part.uv;
+    let (mut west, mut east) = ((u0, v0 + d), (u0 + d + w, v0 + d));
+    if part.mirror {
+        (west, east) = (east, west);
+    }
+    // normal, corner at texel (0,0), u, v, texture, texture size, light
+    let sides = [
+        ([0.0, 0.0, -1.0], [lo[0], lo[1], lo[2]], x, y, (u0 + d, v0 + d), (w, h), 0.82),
+        ([1.0, 0.0, 0.0], [hi[0], lo[1], lo[2]], z, y, east, (d, h), 0.66),
+        ([0.0, -1.0, 0.0], [lo[0], lo[1], hi[2]], x, neg(z), (u0 + d, v0), (w, d), 1.0),
+        ([0.0, 0.0, 1.0], [hi[0], lo[1], hi[2]], neg(x), y, (u0 + 2 * d + w, v0 + d), (w, h), 0.82),
+        ([-1.0, 0.0, 0.0], [lo[0], lo[1], hi[2]], neg(z), y, west, (d, h), 0.66),
+        ([0.0, 1.0, 0.0], [lo[0], hi[1], lo[2]], x, z, (u0 + d + w, v0), (w, d), 0.5),
+    ];
+    for (normal, corner, u, v, tex, size, light) in sides {
+        if dot(normal, camera.toward) <= 1e-4 {
+            continue;
+        }
+        let (u_screen, v_screen) = (camera.project(u), camera.project(v));
         out.push(Face {
-            origin: project(lo, lo, hi),
-            u: along_front,
-            v: towards_front,
-            tex: (8 + dx, 0),
-            light: 1.0,
-            overlay,
+            origin: camera.project(corner),
+            u: u_screen,
+            v: v_screen,
+            det: u_screen.0 * v_screen.1 - u_screen.1 * v_screen.0,
+            depth: (dot(corner, camera.toward), dot(u, camera.toward), dot(v, camera.toward)),
+            tex,
+            size,
+            mirror: part.mirror,
+            light,
+            overlay: part.overlay,
         });
     }
-    out
 }
 
-/// An isometric 3D head with the hat layer, `size` x `size` pixels, four samples per pixel. `None` when the image is
-/// no skin.
-pub fn head_iso(skin: &RgbaImage, size: u32) -> Option<RgbaImage> {
-    let s = Skin::new(skin)?;
-    let faces = faces(s.has_hat());
+/// Draws `parts` into a `size` x `size` image with four samples per pixel, framed to the boxes in `fit`.
+fn draw_parts(s: &Skin, parts: &[Part], fit: &[Part], view: View, size: u32) -> RgbaImage {
+    let camera = Camera::new(view);
+    let mut sides = Vec::new();
+    for part in parts {
+        faces(part, &camera, &mut sides);
+    }
+    let (mut min_x, mut max_x, mut min_y, mut max_y) =
+        (f32::INFINITY, f32::NEG_INFINITY, f32::INFINITY, f32::NEG_INFINITY);
+    for (x, y) in fit.iter().flat_map(Part::corners).map(|c| camera.project(c)) {
+        (min_x, max_x, min_y, max_y) = (min_x.min(x), max_x.max(x), min_y.min(y), max_y.max(y));
+    }
     let r = s.r as f32;
-    // Screen extent of the hat cube.
-    let (min_x, max_x, min_y, max_y) = (-COS30, 17.0 * COS30, -5.0f32, 13.0f32);
     let scale = size as f32 / (max_x - min_x).max(max_y - min_y);
     let off_x = (size as f32 - (max_x - min_x) * scale) / 2.0;
     let off_y = (size as f32 - (max_y - min_y) * scale) / 2.0;
     let sample = |sx: f32, sy: f32| {
         let (px, py) = ((sx - off_x) / scale + min_x, (sy - off_y) / scale + min_y);
-        let mut color = Rgba([0, 0, 0, 0]);
-        for face in &faces {
-            let det = face.u.0 * face.v.1 - face.u.1 * face.v.0;
+        let mut hits = [(0.0f32, Rgba([0u8; 4])); 32];
+        let mut n = 0;
+        for face in &sides {
             let (dx, dy) = (px - face.origin.0, py - face.origin.1);
-            let a = (dx * face.v.1 - dy * face.v.0) / det;
-            let b = (face.u.0 * dy - face.u.1 * dx) / det;
-            if !(0.0..8.0).contains(&a) || !(0.0..8.0).contains(&b) {
+            let a = (dx * face.v.1 - dy * face.v.0) / face.det;
+            let b = (face.u.0 * dy - face.u.1 * dx) / face.det;
+            if !(0.0..face.size.0 as f32).contains(&a) || !(0.0..face.size.1 as f32).contains(&b) {
                 continue;
             }
-            let x = face.tex.0 * s.r + (a * r) as u32;
-            let y = face.tex.1 * s.r + (b * r) as u32;
-            let mut p = *s.image.get_pixel(x, y);
+            let (w, h) = (face.size.0 * s.r, face.size.1 * s.r);
+            let mut tx = ((a * r) as u32).min(w - 1);
+            if face.mirror {
+                tx = w - 1 - tx;
+            }
+            let ty = ((b * r) as u32).min(h - 1);
+            let mut p = *s.image.get_pixel(face.tex.0 * s.r + tx, face.tex.1 * s.r + ty);
             if !face.overlay {
                 p[3] = 255;
             } else if p[3] == 0 {
@@ -187,11 +306,20 @@ pub fn head_iso(skin: &RgbaImage, size: u32) -> Option<RgbaImage> {
             for c in p.0.iter_mut().take(3) {
                 *c = (*c as f32 * face.light).round() as u8;
             }
+            if n < hits.len() {
+                hits[n] = (face.depth.0 + a * face.depth.1 + b * face.depth.2, p);
+                n += 1;
+            }
+        }
+        // Far to near. The sort is stable, so faces at the same depth keep their order.
+        hits[..n].sort_by(|x, y| x.0.total_cmp(&y.0));
+        let mut color = Rgba([0, 0, 0, 0]);
+        for &(_, p) in &hits[..n] {
             blend(&mut color, p);
         }
         color
     };
-    Some(RgbaImage::from_fn(size, size, |x, y| {
+    RgbaImage::from_fn(size, size, |x, y| {
         let (x, y) = (x as f32, y as f32);
         let samples = [
             sample(x + 0.25, y + 0.25),
@@ -205,15 +333,217 @@ pub fn head_iso(skin: &RgbaImage, size: u32) -> Option<RgbaImage> {
         }
         let channel = |i: usize| (samples.iter().map(|p| p[i] as u32 * p[3] as u32).sum::<u32>() / alpha) as u8;
         Rgba([channel(0), channel(1), channel(2), (alpha / 4) as u8])
-    }))
+    })
+}
+
+/// A 3D head with the hat layer, `size` x `size` pixels. `None` when the image is no skin.
+pub fn head_iso(skin: &RgbaImage, size: u32, view: View) -> Option<RgbaImage> {
+    let s = Skin::new(skin)?;
+    let head = Part::new([0.0; 3], [8.0; 3], (0, 0));
+    let fit = [head, head.layer((32, 0), 0.5)];
+    let parts = if s.has_hat() { &fit[..] } else { &fit[..1] };
+    Some(draw_parts(&s, parts, &fit, view, size))
+}
+
+/// The whole player in 3D with the second skin layer, `size` x `size` pixels. `slim` is the Alex model with three
+/// pixel arms. `None` when the image is no skin.
+pub fn body_3d(skin: &RgbaImage, slim: bool, size: u32, view: View) -> Option<RgbaImage> {
+    let s = Skin::new(skin)?;
+    let arm = if slim { 3.0 } else { 4.0 };
+    let head = Part::new([4.0, 0.0, 0.0], [12.0, 8.0, 8.0], (0, 0));
+    let torso = Part::new([4.0, 8.0, 2.0], [12.0, 20.0, 6.0], (16, 16));
+    let right_arm = Part::new([4.0 - arm, 8.0, 2.0], [4.0, 20.0, 6.0], (40, 16));
+    let mut left_arm = Part::new([12.0, 8.0, 2.0], [12.0 + arm, 20.0, 6.0], (32, 48));
+    let right_leg = Part::new([4.0, 20.0, 2.0], [8.0, 32.0, 6.0], (0, 16));
+    let mut left_leg = Part::new([8.0, 20.0, 2.0], [12.0, 32.0, 6.0], (16, 48));
+    let hat = head.layer((32, 0), 0.5);
+    let layers = [
+        hat,
+        torso.layer((16, 32), 0.25),
+        right_arm.layer((40, 32), 0.25),
+        left_arm.layer((48, 48), 0.25),
+        right_leg.layer((0, 32), 0.25),
+        left_leg.layer((0, 48), 0.25),
+    ];
+    if s.legacy {
+        left_arm = Part { uv: right_arm.uv, mirror: true, ..left_arm };
+        left_leg = Part { uv: right_leg.uv, mirror: true, ..left_leg };
+    }
+    let mut parts = vec![head, torso, right_arm, left_arm, right_leg, left_leg];
+    if !s.legacy {
+        parts.extend(&layers[1..]);
+    }
+    if s.has_hat() {
+        parts.push(hat);
+    }
+    Some(draw_parts(&s, &parts, &layers, view, size))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
+    /// The 0.2 isometric head, kept to check that the default view still renders the same.
+    mod v0_2 {
+        use super::super::{Skin, blend};
+        use image::{Rgba, RgbaImage};
+
+        /// One visible side of the head cube on screen: where texel (0,0) lands, the screen step per texel along u and v,
+        /// the texture rectangle in skin units and a light factor.
+        struct Face {
+            origin: (f32, f32),
+            u: (f32, f32),
+            v: (f32, f32),
+            tex: (u32, u32),
+            light: f32,
+            overlay: bool,
+        }
+
+        const COS30: f32 = 0.866_025_4;
+
+        /// Screen position of a cube point: `a` along the front, `b` down, `c` into the depth.
+        fn project(a: f32, b: f32, c: f32) -> (f32, f32) {
+            ((a + c) * COS30, (a - c) * 0.5 + b)
+        }
+
+        /// Front, the player's left side and the top, for the head and then for the hat half a unit larger.
+        fn faces(hat: bool) -> Vec<Face> {
+            let mut out = Vec::new();
+            let layers: &[(f32, f32, u32, bool)] =
+                if hat { &[(0.0, 8.0, 0, false), (-0.5, 8.5, 32, true)] } else { &[(0.0, 8.0, 0, false)] };
+            for &(lo, hi, dx, overlay) in layers {
+                let step = (hi - lo) / 8.0;
+                let along_front = (COS30 * step, 0.5 * step);
+                let down = (0.0, step);
+                let into_depth = (COS30 * step, -0.5 * step);
+                let towards_front = (-into_depth.0, -into_depth.1);
+                out.push(Face {
+                    origin: project(lo, lo, lo),
+                    u: along_front,
+                    v: down,
+                    tex: (8 + dx, 8),
+                    light: 0.82,
+                    overlay,
+                });
+                out.push(Face {
+                    origin: project(hi, lo, lo),
+                    u: into_depth,
+                    v: down,
+                    tex: (16 + dx, 8),
+                    light: 0.66,
+                    overlay,
+                });
+                out.push(Face {
+                    origin: project(lo, lo, hi),
+                    u: along_front,
+                    v: towards_front,
+                    tex: (8 + dx, 0),
+                    light: 1.0,
+                    overlay,
+                });
+            }
+            out
+        }
+
+        /// An isometric 3D head with the hat layer, `size` x `size` pixels, four samples per pixel. `None` when the image is
+        /// no skin.
+        pub(super) fn head_iso(skin: &RgbaImage, size: u32) -> Option<RgbaImage> {
+            let s = Skin::new(skin)?;
+            let faces = faces(s.has_hat());
+            let r = s.r as f32;
+            // Screen extent of the hat cube.
+            let (min_x, max_x, min_y, max_y) = (-COS30, 17.0 * COS30, -5.0f32, 13.0f32);
+            let scale = size as f32 / (max_x - min_x).max(max_y - min_y);
+            let off_x = (size as f32 - (max_x - min_x) * scale) / 2.0;
+            let off_y = (size as f32 - (max_y - min_y) * scale) / 2.0;
+            let sample = |sx: f32, sy: f32| {
+                let (px, py) = ((sx - off_x) / scale + min_x, (sy - off_y) / scale + min_y);
+                let mut color = Rgba([0, 0, 0, 0]);
+                for face in &faces {
+                    let det = face.u.0 * face.v.1 - face.u.1 * face.v.0;
+                    let (dx, dy) = (px - face.origin.0, py - face.origin.1);
+                    let a = (dx * face.v.1 - dy * face.v.0) / det;
+                    let b = (face.u.0 * dy - face.u.1 * dx) / det;
+                    if !(0.0..8.0).contains(&a) || !(0.0..8.0).contains(&b) {
+                        continue;
+                    }
+                    let x = face.tex.0 * s.r + (a * r) as u32;
+                    let y = face.tex.1 * s.r + (b * r) as u32;
+                    let mut p = *s.image.get_pixel(x, y);
+                    if !face.overlay {
+                        p[3] = 255;
+                    } else if p[3] == 0 {
+                        continue;
+                    }
+                    for c in p.0.iter_mut().take(3) {
+                        *c = (*c as f32 * face.light).round() as u8;
+                    }
+                    blend(&mut color, p);
+                }
+                color
+            };
+            Some(RgbaImage::from_fn(size, size, |x, y| {
+                let (x, y) = (x as f32, y as f32);
+                let samples = [
+                    sample(x + 0.25, y + 0.25),
+                    sample(x + 0.75, y + 0.25),
+                    sample(x + 0.25, y + 0.75),
+                    sample(x + 0.75, y + 0.75),
+                ];
+                let alpha: u32 = samples.iter().map(|p| p[3] as u32).sum();
+                if alpha == 0 {
+                    return Rgba([0, 0, 0, 0]);
+                }
+                let channel = |i: usize| (samples.iter().map(|p| p[i] as u32 * p[3] as u32).sum::<u32>() / alpha) as u8;
+                Rgba([channel(0), channel(1), channel(2), (alpha / 4) as u8])
+            }))
+        }
+    }
+
     fn skin(width: u32, height: u32) -> RgbaImage {
         RgbaImage::from_fn(width, height, |x, y| Rgba([x as u8, y as u8, 7, 255]))
+    }
+
+    /// Every pixel different, with a see-through hat and second layer in places.
+    fn noisy(width: u32, height: u32) -> RgbaImage {
+        RgbaImage::from_fn(width, height, |x, y| {
+            let h = (x.wrapping_mul(73_856_093) ^ y.wrapping_mul(19_349_663)).wrapping_mul(2_654_435_761);
+            let alpha = if (y < 32 && x < 32) || h % 3 != 0 { 255 } else { (h >> 8) as u8 % 2 * 128 };
+            Rgba([(h >> 24) as u8, (h >> 16) as u8, (h >> 8) as u8, alpha])
+        })
+    }
+
+    /// A skin where every face of every box has one flat colour, so a render shows which faces are visible.
+    fn faces_marked(slim: bool) -> RgbaImage {
+        let mut texture = RgbaImage::new(64, 64);
+        let arm = if slim { 3 } else { 4 };
+        let boxes = [(0, 0, 8, 8, 8), (16, 16, 8, 12, 4), (40, 16, arm, 12, 4), (32, 48, arm, 12, 4)];
+        for (u, v, w, h, d) in boxes {
+            let rects = [
+                ((u + d, v + d, w, h), FRONT),
+                ((u + 2 * d + w, v + d, w, h), BACK),
+                ((u + d, v, w, d), TOP),
+                ((u, v + d, d, h), SIDE),
+                ((u + d + w, v + d, d, h), SIDE),
+            ];
+            for ((x0, y0, w, h), color) in rects {
+                for y in y0..y0 + h {
+                    for x in x0..x0 + w {
+                        texture.put_pixel(x, y, color);
+                    }
+                }
+            }
+        }
+        texture
+    }
+
+    const FRONT: Rgba<u8> = Rgba([255, 0, 0, 255]);
+    const BACK: Rgba<u8> = Rgba([0, 0, 255, 255]);
+    const TOP: Rgba<u8> = Rgba([0, 255, 0, 255]);
+    const SIDE: Rgba<u8> = Rgba([255, 255, 0, 255]);
+
+    fn shows(image: &RgbaImage, color: Rgba<u8>) -> bool {
+        image.pixels().any(|p| p[3] == 255 && (0..3).all(|i| p[i].abs_diff(color[i]) <= 3))
     }
 
     #[test]
@@ -240,24 +570,61 @@ mod tests {
     }
 
     #[test]
-    fn iso_head_shows_front_side_and_top() {
-        // Red face, green top, yellow left side, transparent hat.
-        let mut texture = RgbaImage::new(64, 64);
-        for v in 0..8 {
-            for u in 0..8 {
-                texture.put_pixel(8 + u, 8 + v, Rgba([255, 0, 0, 255]));
-                texture.put_pixel(8 + u, v, Rgba([0, 255, 0, 255]));
-                texture.put_pixel(16 + u, 8 + v, Rgba([255, 255, 0, 255]));
+    fn default_view_renders_like_0_2() {
+        for texture in [noisy(64, 64), noisy(64, 32), noisy(128, 128), skin(64, 64)] {
+            for size in [16, 48, 64, 100, 128, 256] {
+                let now = head_iso(&texture, size, View::default()).unwrap();
+                assert!(
+                    now == v0_2::head_iso(&texture, size).unwrap(),
+                    "{}x{} at {size}",
+                    texture.width(),
+                    texture.height()
+                );
             }
         }
-        let head = head_iso(&texture, 128).unwrap();
+    }
+
+    #[test]
+    fn iso_head_shows_front_side_and_top() {
+        let head = head_iso(&faces_marked(false), 128, View::ISO).unwrap();
         assert_eq!(head.dimensions(), (128, 128));
         assert_eq!(head.get_pixel(0, 0)[3], 0);
         let opaque: Vec<_> = head.pixels().filter(|p| p[3] == 255).collect();
         assert!(opaque.iter().any(|p| p[0] > 150 && p[1] < 50), "front");
         assert!(opaque.iter().any(|p| p[1] > 200 && p[0] < 50), "top");
         assert!(opaque.iter().any(|p| p[0] > 120 && p[1] > 120 && p[2] < 50), "side");
-        assert_eq!(head_iso(&skin(128, 128), 32).unwrap().dimensions(), (32, 32));
-        assert!(head_iso(&skin(50, 50), 8).is_none());
+        assert_eq!(head_iso(&skin(128, 128), 32, View::ISO).unwrap().dimensions(), (32, 32));
+        assert!(head_iso(&skin(50, 50), 8, View::ISO).is_none());
+    }
+
+    #[test]
+    fn turning_around_shows_the_back() {
+        let texture = faces_marked(false);
+        let front = View { yaw: 0.0, pitch: 0.0 };
+        let back = View { yaw: 180.0, pitch: 0.0 };
+        let head = head_iso(&texture, 64, front).unwrap();
+        assert!(shows(&head, Rgba([209, 0, 0, 255])) && !shows(&head, Rgba([0, 0, 209, 255])));
+        let head = head_iso(&texture, 64, back).unwrap();
+        assert!(shows(&head, Rgba([0, 0, 209, 255])) && !shows(&head, Rgba([209, 0, 0, 255])));
+        let body = body_3d(&texture, false, 128, back).unwrap();
+        assert!(shows(&body, Rgba([0, 0, 209, 255])) && !shows(&body, Rgba([209, 0, 0, 255])));
+    }
+
+    #[test]
+    fn body_3d_draws_every_box() {
+        for slim in [false, true] {
+            let body = body_3d(&faces_marked(slim), slim, 128, View { yaw: 0.0, pitch: 0.0 }).unwrap();
+            assert_eq!(body.dimensions(), (128, 128));
+            // Straight from the front the player is about half as wide as high.
+            let columns = (0..128).filter(|&x| (0..128).any(|y| body.get_pixel(x, y)[3] > 0)).count();
+            let rows = (0..128).filter(|&y| (0..128).any(|x| body.get_pixel(x, y)[3] > 0)).count();
+            assert!(rows > 120 && columns > 50 && columns < 70, "{slim}: {columns}x{rows}");
+            assert!(shows(&body, Rgba([209, 0, 0, 255])));
+        }
+        let iso = body_3d(&noisy(64, 64), false, 64, View::default()).unwrap();
+        assert!(iso.pixels().any(|p| p[3] == 255));
+        assert!(body_3d(&noisy(64, 32), false, 64, View { yaw: 300.0, pitch: -20.0 }).is_some());
+        assert!(body_3d(&noisy(128, 128), true, 64, View { yaw: 90.0, pitch: 90.0 }).is_some());
+        assert!(body_3d(&skin(50, 50), false, 64, View::default()).is_none());
     }
 }
