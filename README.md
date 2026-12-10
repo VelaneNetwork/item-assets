@@ -7,7 +7,7 @@
 Inventory icons of Minecraft items, and heads and bodies of player skins, rendered from the official client jar.
 
 ![Rust](https://img.shields.io/badge/Rust-2024-B7410E?logo=rust&logoColor=white)
-![Version](https://img.shields.io/badge/version-0.3.0-fd8032)
+![Version](https://img.shields.io/badge/version-0.4.0-fd8032)
 ![Minecraft](https://img.shields.io/badge/Minecraft-26.4-62B47A)
 ![Items](https://img.shields.io/badge/items-1685-fd8032)
 ![License](https://img.shields.io/badge/license-MIT-181717)
@@ -65,6 +65,7 @@ flowchart LR
 | Blocks and 3D models | the inventory angle from the model's `display.gui` rotation, translation and scale; sides shaded like the game, `gui_light: front` models unshaded |
 | Item definitions (1.21.4+) | `assets/<namespace>/items/*.json`: the default model of selects, conditions and range dispatches, the first model of composites |
 | Resource packs | layered over the jar, so custom items with their own namespace render the same way |
+| Glint and colors | the enchantment shimmer from the jar's glint texture; a color for the dyeable layers of leather armor, potions, tipped arrows, firework stars and maps |
 | Skins | flat heads, front views, and 3D heads and bodies with the second layer from any angle; Steve or Alex arms, from 64x64, legacy 64x32 and HD skins |
 
 <div align="center">
@@ -75,10 +76,18 @@ flowchart LR
 
 </div>
 
+<div align="center">
+
+| Glint | Dyed | Potion |
+|:---:|:---:|:---:|
+| <img src="https://api.velane.net/v1/items/netherite_sword/icon?size=128&glint=true" width="64" alt="enchanted netherite sword" /> | <img src="https://api.velane.net/v1/items/leather_chestplate/icon?size=128&color=3366ff" width="64" alt="blue leather tunic" /> | <img src="https://api.velane.net/v1/items/potion/icon?size=128&color=e02020&glint=true" width="64" alt="red potion" /> |
+
+</div>
+
 ## Library
 
 ```toml
-item-assets = { git = "https://github.com/VelaneNetwork/item-assets", tag = "v0.3.0" }
+item-assets = { git = "https://github.com/VelaneNetwork/item-assets", tag = "v0.4.0" }
 ```
 
 ```rust
@@ -87,6 +96,9 @@ let icon = item_assets::render_item(&vanilla, "minecraft:oak_log", 64);
 
 let with_pack = vanilla.with_pack(&resource_pack_zip)?;
 let custom = item_assets::render_item(&with_pack, "velane:ruby", 64);
+
+let style = item_assets::Style { glint: true, color: Some([0x33, 0x66, 0xff]), ..Default::default() };
+let enchanted = item_assets::render_item_styled(&vanilla, "leather_chestplate", 64, &style);
 
 let head = item_assets::skin::head(&skin, 64);
 let head_3d = item_assets::skin::head_iso(&skin, 128, View::default());
@@ -99,6 +111,7 @@ let body = item_assets::skin::body(&skin, slim, 128);
 ```bash
 cargo run --release -- index  <client.jar> <version> index.json
 cargo run --release -- render <client.jar> icons/ 64
+cargo run --release -- item   <client.jar> leather_chestplate tunic.png 128 glint '#3366ff'
 cargo run --release -- head   skin.png head.png 64
 cargo run --release -- head3d skin.png head3d.png 128 --yaw 330 --pitch 15
 cargo run --release -- body   skin.png body.png 128 slim
@@ -111,7 +124,7 @@ Without Rust, the same renders come from the Velane API. `size` is one of 16, 32
 
 | Route | Returns |
 |---|---|
-| `GET /v1/items/{id}/icon?size=64` | item icon, `minecraft:` may be left out |
+| `GET /v1/items/{id}/icon?size=64` | item icon, `minecraft:` may be left out; `glint=true` and `color=rrggbb` style it |
 | `GET /v1/players/{player}/head` | flat head |
 | `GET /v1/players/{player}/head/3d?yaw=45&pitch=30` | 3D head |
 | `GET /v1/players/{player}/body` | front view |

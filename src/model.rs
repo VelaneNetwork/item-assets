@@ -37,7 +37,14 @@ pub struct Face {
     pub texture: String,
     pub uv: [f32; 4],
     pub rotation: u32,
-    pub tint: Option<[u8; 3]>,
+    pub tint: Option<Tint>,
+}
+
+/// A layer or face color. Dyeable ones (dyes, potions, firework stars, maps) give way to a style color.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Tint {
+    pub rgb: [u8; 3],
+    pub dyeable: bool,
 }
 
 #[derive(Debug, Clone)]
@@ -57,7 +64,7 @@ pub struct Gui {
 
 #[derive(Debug, Clone)]
 pub enum Render {
-    Flat(Vec<(String, Option<[u8; 3]>)>),
+    Flat(Vec<(String, Option<Tint>)>),
     /// `lit` is false for models with `gui_light: front`, which the game draws without side shading.
     Model {
         elements: Vec<Element>,
@@ -66,7 +73,8 @@ pub enum Render {
     },
 }
 
-const GRASS: [u8; 3] = [0x7c, 0xbd, 0x6b];
+const GRASS: Tint = Tint { rgb: [0x7c, 0xbd, 0x6b], dyeable: false };
+const DYEABLE: [&str; 4] = ["dye", "potion", "firework", "map_color"];
 const FOLIAGE: [&str; 6] = ["grass", "fern", "vine", "lily_pad", "leaves", "sugar_cane"];
 const DEFAULT_GUI: Gui = Gui { rotation: [30.0, 225.0, 0.0], translation: [0.0; 3], scale: [0.625; 3] };
 
@@ -87,14 +95,14 @@ fn rgb(color: i64) -> [u8; 3] {
     [(color >> 16) as u8, (color >> 8) as u8, color as u8]
 }
 
-fn tint_color(tint: Option<&Value>) -> Option<[u8; 3]> {
+fn tint_color(tint: Option<&Value>) -> Option<Tint> {
     let tint = tint?;
-    let kind = tint.get("type")?.as_str().unwrap_or_default();
-    if split(kind).1 == "grass" {
+    let kind = split(tint.get("type")?.as_str().unwrap_or_default()).1;
+    if kind == "grass" {
         return Some(GRASS);
     }
     let value = tint.get("value").and_then(Value::as_i64).or_else(|| tint.get("default").and_then(Value::as_i64))?;
-    Some(rgb(value))
+    Some(Tint { rgb: rgb(value), dyeable: DYEABLE.contains(&kind) })
 }
 
 struct Definition {

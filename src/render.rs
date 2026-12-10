@@ -1,7 +1,7 @@
 use image::{Rgba, RgbaImage};
 
 use crate::Assets;
-use crate::model::{Element, Face, FaceName, Gui, Render, Vec3, split};
+use crate::model::{Element, Face, FaceName, Gui, Render, Tint, Vec3, split};
 
 fn rotate([x, y, z]: Vec3, axis: char, degrees: f32) -> Vec3 {
     let (s, c) = degrees.to_radians().sin_cos();
@@ -46,7 +46,7 @@ fn texel(image: &RgbaImage, u: f32, v: f32, tint: Option<[u8; 3]>, shade: f32) -
     ]
 }
 
-fn flat(assets: &Assets, layers: &[(String, Option<[u8; 3]>)], size: u32) -> RgbaImage {
+fn flat(assets: &Assets, layers: &[(String, Option<Tint>)], color: Option<[u8; 3]>, size: u32) -> RgbaImage {
     let mut out = RgbaImage::new(size, size);
     for (name, tint) in layers {
         let Some(image) = texture(assets, name) else {
@@ -56,7 +56,7 @@ fn flat(assets: &Assets, layers: &[(String, Option<[u8; 3]>)], size: u32) -> Rgb
             for x in 0..size {
                 let u = (x as f32 + 0.5) / size as f32 * 16.0;
                 let v = (y as f32 + 0.5) / size as f32 * 16.0;
-                over(out.get_pixel_mut(x, y), texel(&image, u, v, *tint, 1.0));
+                over(out.get_pixel_mut(x, y), texel(&image, u, v, pick(*tint, color), 1.0));
             }
         }
     }
@@ -138,7 +138,7 @@ impl Canvas {
     }
 }
 
-fn model(assets: &Assets, elements: &[Element], gui: &Gui, lit: bool, size: u32) -> RgbaImage {
+fn model(assets: &Assets, elements: &[Element], gui: &Gui, lit: bool, color: Option<[u8; 3]>, size: u32) -> RgbaImage {
     let ss = if size <= 64 {
         4
     } else if size <= 256 {
@@ -183,8 +183,20 @@ fn model(assets: &Assets, elements: &[Element], gui: &Gui, lit: bool, size: u32)
             let turn = (*rotation / 90) as usize;
             let uvs: [[f32; 2]; 4] = std::array::from_fn(|i| base[(i + 4 - turn) % 4]);
             let light = if lit { shade(*name) } else { 1.0 };
-            canvas.triangle([points[0], points[1], points[2]], [uvs[0], uvs[1], uvs[2]], &image, *tint, light);
-            canvas.triangle([points[0], points[2], points[3]], [uvs[0], uvs[2], uvs[3]], &image, *tint, light);
+            canvas.triangle(
+                [points[0], points[1], points[2]],
+                [uvs[0], uvs[1], uvs[2]],
+                &image,
+                pick(*tint, color),
+                light,
+            );
+            canvas.triangle(
+                [points[0], points[2], points[3]],
+                [uvs[0], uvs[2], uvs[3]],
+                &image,
+                pick(*tint, color),
+                light,
+            );
         }
     }
     downsample(&canvas.color, ss)
@@ -221,9 +233,60 @@ fn downsample(image: &RgbaImage, factor: u32) -> RgbaImage {
     })
 }
 
-pub fn draw(assets: &Assets, render: &Render, size: u32) -> RgbaImage {
+fn pick(tint: Option<Tint>, color: Option<[u8; 3]>) -> Option<[u8; 3]> {
+    tint.map(|t| match color {
+        Some(color) if t.dyeable => color,
+        _ => t.rgb,
+    })
+}
+
+pub fn draw(assets: &Assets, render: &Render, color: Option<[u8; 3]>, size: u32) -> RgbaImage {
     match render {
-        Render::Flat(layers) => flat(assets, layers, size),
-        Render::Model { elements, gui, lit } => model(assets, elements, gui, *lit, size),
+        Render::Flat(layers) => flat(assets, layers, color, size),
+        Render::Model { elements, gui, lit } => model(assets, elements, gui, *lit, color, size),
+    }
+}
+
+const GLINT: &str = "assets/minecraft/textures/misc/enchanted_glint_item.png";
+/// The game adds the glint squared (blend `SRC_COLOR, ONE`) at the default glint strength.
+const GLINT_STRENGTH: f32 = 0.75;
+/// How much of the glint texture one icon covers.
+const GLINT_SPAN: f32 = 0.5;
+
+fn bilinear(image: &RgbaImage, u: f32, v: f32) -> [f32; 3] {
+    let (w, h) = (image.width() as i64, image.height() as i64);
+    let (x, y) = (u.rem_euclid(1.0) * w as f32 - 0.5, v.rem_euclid(1.0) * h as f32 - 0.5);
+    let (x0, y0) = (x.floor(), y.floor());
+    let (fx, fy) = (x - x0, y - y0);
+    let at = |dx: i64, dy: i64| {
+        let p = image.get_pixel((x0 as i64 + dx).rem_euclid(w) as u32, (y0 as i64 + dy).rem_euclid(h) as u32);
+        [p[0] as f32, p[1] as f32, p[2] as f32]
+    };
+    let (a, b, c, d) = (at(0, 0), at(1, 0), at(0, 1), at(1, 1));
+    std::array::from_fn(|i| {
+        let top = a[i] + (b[i] - a[i]) * fx;
+        let bottom = c[i] + (d[i] - c[i]) * fx;
+        (top + (bottom - top) * fy) / 255.0
+    })
+}
+
+/// The enchantment shimmer over every drawn pixel. `phase` from 0 to 1 moves it through one loop.
+pub fn glint(assets: &Assets, image: &mut RgbaImage, phase: f32) {
+    let Some(texture) = assets.image(GLINT) else {
+        return;
+    };
+    let size = image.width().max(1) as f32;
+    let (s, c) = 10f32.to_radians().sin_cos();
+    for (x, y, pixel) in image.enumerate_pixels_mut() {
+        if pixel[3] == 0 {
+            continue;
+        }
+        let u = (x as f32 + 0.5) / size * GLINT_SPAN;
+        let v = (y as f32 + 0.5) / size * GLINT_SPAN;
+        let g = bilinear(&texture, u * c - v * s, u * s + v * c + phase);
+        for i in 0..3 {
+            let add = (g[i] * GLINT_STRENGTH).powi(2) * 255.0;
+            pixel[i] = (pixel[i] as f32 + add).round().min(255.0) as u8;
+        }
     }
 }
