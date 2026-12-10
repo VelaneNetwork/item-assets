@@ -49,8 +49,8 @@ jobs:
           VERSION: ${{ steps.release.outputs.latest }}
         run: |
           cargo build --release
-          ./target/release/item-assets render "$RUNNER_TEMP/client.jar" "$RUNNER_TEMP/icons" 64
-          ./target/release/item-assets index "$RUNNER_TEMP/client.jar" "$VERSION" index.json
+          ./target/release/velane-render render "$RUNNER_TEMP/client.jar" "$RUNNER_TEMP/icons" 64
+          ./target/release/velane-render index "$RUNNER_TEMP/client.jar" "$VERSION" index.json
           rm -rf "$RUNNER_TEMP/icons" "$RUNNER_TEMP/client.jar"
 
       - name: Commit
