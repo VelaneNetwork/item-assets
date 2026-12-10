@@ -398,13 +398,44 @@ pub fn head_iso(skin: &RgbaImage, size: u32, view: View) -> Option<RgbaImage> {
     Some(draw_parts(&[(s.image, s.r)], parts, &fit, view, size))
 }
 
-/// What the player wears besides the skin.
+/// A fixed stance for [`player_3d`].
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Pose {
+    #[default]
+    Stand,
+    /// Mid stride, right leg forward.
+    Walk,
+    /// Right arm raised.
+    Wave,
+    /// Legs forward, as on a horse or in a boat.
+    Sit,
+}
+
+impl Pose {
+    pub const ALL: [Pose; 4] = [Pose::Stand, Pose::Walk, Pose::Wave, Pose::Sit];
+
+    pub fn name(self) -> &'static str {
+        match self {
+            Pose::Stand => "stand",
+            Pose::Walk => "walk",
+            Pose::Wave => "wave",
+            Pose::Sit => "sit",
+        }
+    }
+
+    pub fn parse(name: &str) -> Option<Pose> {
+        Pose::ALL.into_iter().find(|p| p.name().eq_ignore_ascii_case(name))
+    }
+}
+
+/// What the player wears and how they stand.
 #[derive(Clone, Copy, Default)]
 pub struct Look<'a> {
     /// The Alex model with three pixel arms.
     pub slim: bool,
     /// A cape texture: 64x32 or a multiple of it, or an old 22x17 cape.
     pub cape: Option<&'a RgbaImage>,
+    pub pose: Pose,
 }
 
 /// The whole player in 3D with the second skin layer, `size` x `size` pixels. `slim` is the Alex model with three
@@ -428,16 +459,32 @@ fn cape_sheet(cape: &RgbaImage) -> Option<(RgbaImage, u32)> {
     None
 }
 
-/// Like [`body_3d`], with a cape when `look` has one. A cape texture of an unknown size is left out.
+/// Like [`body_3d`], with a cape and a pose. A cape texture of an unknown size is left out.
 pub fn player_3d(skin: &RgbaImage, look: Look, size: u32, view: View) -> Option<RgbaImage> {
     let s = Skin::new(skin)?;
     let arm = if look.slim { 3.0 } else { 4.0 };
+    let (shoulder, hip) = (10.0, 20.0);
+    let pose = |part: Part, pivot: Vec3, [x, y, z]: [f32; 3]| {
+        if x == 0.0 && y == 0.0 && z == 0.0 {
+            part
+        } else {
+            part.turned(pivot, 0, x).turned(pivot, 1, y).turned(pivot, 2, z)
+        }
+    };
+    // Degrees around x (positive swings the lower end back), y and z (positive swings it to the player's right),
+    // for the right arm, left arm, right leg and left leg.
+    let [ra, la, rl, ll] = match look.pose {
+        Pose::Stand => [[0.0; 3]; 4],
+        Pose::Walk => [[35.0, 0.0, 0.0], [-35.0, 0.0, 0.0], [-30.0, 0.0, 0.0], [30.0, 0.0, 0.0]],
+        Pose::Wave => [[-10.0, 0.0, 145.0], [0.0, 0.0, -5.0], [0.0; 3], [0.0; 3]],
+        Pose::Sit => [[-36.0, 0.0, 0.0], [-36.0, 0.0, 0.0], [-81.0, 18.0, 0.0], [-81.0, -18.0, 0.0]],
+    };
     let head = Part::new([4.0, 0.0, 0.0], [12.0, 8.0, 8.0], (0, 0));
     let torso = Part::new([4.0, 8.0, 2.0], [12.0, 20.0, 6.0], (16, 16));
-    let right_arm = Part::new([4.0 - arm, 8.0, 2.0], [4.0, 20.0, 6.0], (40, 16));
-    let mut left_arm = Part::new([12.0, 8.0, 2.0], [12.0 + arm, 20.0, 6.0], (32, 48));
-    let right_leg = Part::new([4.0, 20.0, 2.0], [8.0, 32.0, 6.0], (0, 16));
-    let mut left_leg = Part::new([8.0, 20.0, 2.0], [12.0, 32.0, 6.0], (16, 48));
+    let right_arm = pose(Part::new([4.0 - arm, 8.0, 2.0], [4.0, 20.0, 6.0], (40, 16)), [3.0, shoulder, 4.0], ra);
+    let mut left_arm = pose(Part::new([12.0, 8.0, 2.0], [12.0 + arm, 20.0, 6.0], (32, 48)), [13.0, shoulder, 4.0], la);
+    let right_leg = pose(Part::new([4.0, 20.0, 2.0], [8.0, 32.0, 6.0], (0, 16)), [6.0, hip, 4.0], rl);
+    let mut left_leg = pose(Part::new([8.0, 20.0, 2.0], [12.0, 32.0, 6.0], (16, 48)), [10.0, hip, 4.0], ll);
     let hat = head.layer((32, 0), 0.5);
     let layers = [
         hat,
@@ -702,6 +749,20 @@ mod tests {
         assert!(shows(&head, Rgba([0, 0, 209, 255])) && !shows(&head, Rgba([209, 0, 0, 255])));
         let body = body_3d(&texture, false, 128, back).unwrap();
         assert!(shows(&body, Rgba([0, 0, 209, 255])) && !shows(&body, Rgba([209, 0, 0, 255])));
+    }
+
+    #[test]
+    fn poses_move_the_limbs() {
+        let texture = noisy(64, 64);
+        let standing = body_3d(&texture, false, 96, View::ISO).unwrap();
+        let look = |pose| Look { pose, ..Look::default() };
+        assert!(player_3d(&texture, look(Pose::Stand), 96, View::ISO).unwrap() == standing);
+        for pose in [Pose::Walk, Pose::Wave, Pose::Sit] {
+            let posed = player_3d(&texture, look(pose), 96, View::ISO).unwrap();
+            assert!(posed != standing && posed.pixels().any(|p| p[3] == 255), "{}", pose.name());
+            assert_eq!(Pose::parse(&pose.name().to_uppercase()), Some(pose));
+        }
+        assert_eq!(Pose::parse("dab"), None);
     }
 
     #[test]
