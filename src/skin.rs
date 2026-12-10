@@ -2,6 +2,8 @@
 
 use image::{Rgba, RgbaImage, imageops};
 
+use crate::Assets;
+
 struct Skin<'a> {
     image: &'a RgbaImage,
     /// Pixels per skin unit: 1 for 64 px wide skins, 2 for 128 and so on.
@@ -196,6 +198,10 @@ impl Affine {
         let moved = turn.dir([self.t[0] - pivot[0], self.t[1] - pivot[1], self.t[2] - pivot[2]]);
         Affine { m, t: [moved[0] + pivot[0], moved[1] + pivot[1], moved[2] + pivot[2]] }
     }
+
+    fn then_move(self, by: Vec3) -> Affine {
+        Affine { t: [self.t[0] + by[0], self.t[1] + by[1], self.t[2] + by[2]], ..self }
+    }
 }
 
 const IDENTITY: Affine = Affine { m: [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], t: [0.0; 3] };
@@ -214,11 +220,14 @@ struct Part {
     sheet: usize,
     /// `None` for boxes that stay put, which keeps their arithmetic exactly as without turns.
     turn: Option<Affine>,
+    /// Texels along x, y and z when they differ from the size in model units. A depth of 0 is a flat plane that shows
+    /// its front texture on both sides.
+    grid: Option<[u32; 3]>,
 }
 
 impl Part {
     fn new(from: Vec3, to: Vec3, uv: (u32, u32)) -> Part {
-        Part { from, to, uv, inflate: 0.0, overlay: false, mirror: false, sheet: 0, turn: None }
+        Part { from, to, uv, inflate: 0.0, overlay: false, mirror: false, sheet: 0, turn: None, grid: None }
     }
 
     fn layer(self, uv: (u32, u32), inflate: f32) -> Part {
@@ -227,6 +236,10 @@ impl Part {
 
     fn turned(self, pivot: Vec3, axis: usize, degrees: f32) -> Part {
         Part { turn: Some(self.turn.unwrap_or(IDENTITY).then_turn(pivot, axis, degrees)), ..self }
+    }
+
+    fn moved(self, by: Vec3) -> Part {
+        Part { turn: Some(self.turn.unwrap_or(IDENTITY).then_move(by)), ..self }
     }
 
     fn bounds(&self) -> (Vec3, Vec3) {
@@ -269,9 +282,7 @@ struct Face {
 /// The sides of `part` that face the camera, with the usual Minecraft box UV layout.
 fn faces(part: &Part, camera: &Camera, out: &mut Vec<Face>) {
     let (lo, hi) = part.bounds();
-    let w = (part.to[0] - part.from[0]) as u32;
-    let h = (part.to[1] - part.from[1]) as u32;
-    let d = (part.to[2] - part.from[2]) as u32;
+    let [w, h, d] = part.grid.unwrap_or([0, 1, 2].map(|i| (part.to[i] - part.from[i]) as u32));
     let x = [(hi[0] - lo[0]) / w as f32, 0.0, 0.0];
     let y = [0.0, (hi[1] - lo[1]) / h as f32, 0.0];
     let z = [0.0, 0.0, (hi[2] - lo[2]) / d as f32];
@@ -281,16 +292,20 @@ fn faces(part: &Part, camera: &Camera, out: &mut Vec<Face>) {
     if part.mirror {
         (west, east) = (east, west);
     }
+    let back = if d == 0 { (u0, v0) } else { (u0 + 2 * d + w, v0 + d) };
     // normal, corner at texel (0,0), u, v, texture, texture size, light
     let sides = [
         ([0.0, 0.0, -1.0], [lo[0], lo[1], lo[2]], x, y, (u0 + d, v0 + d), (w, h), 0.82),
         ([1.0, 0.0, 0.0], [hi[0], lo[1], lo[2]], z, y, east, (d, h), 0.66),
         ([0.0, -1.0, 0.0], [lo[0], lo[1], hi[2]], x, neg(z), (u0 + d, v0), (w, d), 1.0),
-        ([0.0, 0.0, 1.0], [hi[0], lo[1], hi[2]], neg(x), y, (u0 + 2 * d + w, v0 + d), (w, h), 0.82),
+        ([0.0, 0.0, 1.0], [hi[0], lo[1], hi[2]], neg(x), y, back, (w, h), 0.82),
         ([-1.0, 0.0, 0.0], [lo[0], lo[1], hi[2]], neg(z), y, west, (d, h), 0.66),
         ([0.0, 1.0, 0.0], [lo[0], hi[1], lo[2]], x, z, (u0 + d + w, v0), (w, d), 0.5),
     ];
     for (mut normal, mut corner, mut u, mut v, tex, size, light) in sides {
+        if size.0 == 0 || size.1 == 0 {
+            continue;
+        }
         if let Some(turn) = part.turn {
             (normal, corner, u, v) = (turn.dir(normal), turn.apply(corner), turn.dir(u), turn.dir(v));
         }
@@ -428,6 +443,95 @@ impl Pose {
     }
 }
 
+/// One armor piece: a material from the client jar and, for leather, a dye.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ArmorPiece {
+    /// `leather`, `chainmail`, `iron`, `gold`, `diamond`, `netherite`, `copper` or `turtle_scute`; resource packs may
+    /// add more.
+    pub material: String,
+    pub dye: Option<[u8; 3]>,
+}
+
+impl ArmorPiece {
+    /// `diamond`, `golden`, `leather#3366ff`; `None` for an empty piece or a name with odd characters.
+    fn parse(text: &str) -> Option<ArmorPiece> {
+        let text = text.trim().to_ascii_lowercase();
+        let (name, dye) = match text.split_once('#') {
+            Some((name, hex)) => (name, Some(hex_color(hex)?)),
+            None => (text.as_str(), None),
+        };
+        let name = name.strip_prefix("minecraft:").unwrap_or(name);
+        let material = match name {
+            "golden" => "gold",
+            "chain" => "chainmail",
+            "turtle" => "turtle_scute",
+            other => other,
+        };
+        let valid =
+            !material.is_empty() && material.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_');
+        (valid && material != "none").then(|| ArmorPiece { material: material.to_owned(), dye })
+    }
+
+    /// Short text naming the piece, the same as what [`parse_armor`] reads.
+    pub fn key(&self) -> String {
+        match self.dye {
+            Some([r, g, b]) => format!("{}#{r:02x}{g:02x}{b:02x}", self.material),
+            None => self.material.clone(),
+        }
+    }
+}
+
+fn hex_color(hex: &str) -> Option<[u8; 3]> {
+    let value = u32::from_str_radix(hex, 16).ok().filter(|_| hex.len() == 6)?;
+    Some([(value >> 16) as u8, (value >> 8) as u8, value as u8])
+}
+
+/// Armor from a short text, helmet to boots: one material for all four pieces (`diamond`, `leather#3366ff`), or four
+/// comma separated pieces (`iron,,leather#ff0000,gold`) where an empty entry or `none` leaves the slot free. `None`
+/// for text that is neither.
+pub fn parse_armor(spec: &str) -> Option<[Option<ArmorPiece>; 4]> {
+    let entries: Vec<&str> = spec.split(',').collect();
+    match entries[..] {
+        [one] => {
+            let piece = ArmorPiece::parse(one)?;
+            Some([0, 1, 2, 3].map(|_| Some(piece.clone())))
+        }
+        [a, b, c, d] => {
+            let pieces = [a, b, c, d].map(|e| (e.trim(), ArmorPiece::parse(e)));
+            let bad = pieces.iter().any(|(text, piece)| piece.is_none() && !text.is_empty() && *text != "none");
+            (!bad).then(|| pieces.map(|(_, piece)| piece))
+        }
+        _ => None,
+    }
+}
+
+/// The texture of an armor piece for `slot` (0 helmet, 1 chestplate, 2 leggings, 3 boots) from the client jar or a
+/// resource pack, ready for [`Look::armor`]. Leather is dyed, undyed leather is the game's brown. `None` when the jar
+/// has no such texture, for example turtle leggings.
+pub fn armor(assets: &Assets, piece: &ArmorPiece, slot: usize) -> Option<RgbaImage> {
+    let folder = if slot == 2 { "humanoid_leggings" } else { "humanoid" };
+    let path = |name: &str| format!("assets/minecraft/textures/entity/equipment/{folder}/{name}.png");
+    let base = assets.image(&path(&piece.material))?;
+    if piece.material != "leather" {
+        return Some((*base).clone());
+    }
+    let [r, g, b] = piece.dye.unwrap_or([0xa0, 0x65, 0x40]);
+    let mut sheet = (*base).clone();
+    for p in sheet.pixels_mut() {
+        for (c, dye) in p.0.iter_mut().zip([r, g, b]) {
+            *c = (*c as u32 * dye as u32 / 255) as u8;
+        }
+    }
+    if let Some(overlay) = assets.image(&path("leather_overlay")).filter(|o| o.dimensions() == sheet.dimensions()) {
+        for (dst, src) in sheet.pixels_mut().zip(overlay.pixels()) {
+            if src[3] > 0 {
+                blend(dst, *src);
+            }
+        }
+    }
+    Some(sheet)
+}
+
 /// What the player wears and how they stand.
 #[derive(Clone, Copy, Default)]
 pub struct Look<'a> {
@@ -436,6 +540,10 @@ pub struct Look<'a> {
     /// A cape texture: 64x32 or a multiple of it, or an old 22x17 cape.
     pub cape: Option<&'a RgbaImage>,
     pub pose: Pose,
+    /// Armor textures from helmet to boots, as [`armor`] makes them.
+    pub armor: [Option<&'a RgbaImage>; 4],
+    /// An item in the right hand, usually an icon from [`crate::render_item`].
+    pub item: Option<&'a RgbaImage>,
 }
 
 /// The whole player in 3D with the second skin layer, `size` x `size` pixels. `slim` is the Alex model with three
@@ -459,7 +567,7 @@ fn cape_sheet(cape: &RgbaImage) -> Option<(RgbaImage, u32)> {
     None
 }
 
-/// Like [`body_3d`], with a cape and a pose. A cape texture of an unknown size is left out.
+/// Like [`body_3d`], with what `look` adds. A cape or armor texture of an unknown size is left out.
 pub fn player_3d(skin: &RgbaImage, look: Look, size: u32, view: View) -> Option<RgbaImage> {
     let s = Skin::new(skin)?;
     let arm = if look.slim { 3.0 } else { 4.0 };
@@ -473,12 +581,16 @@ pub fn player_3d(skin: &RgbaImage, look: Look, size: u32, view: View) -> Option<
     };
     // Degrees around x (positive swings the lower end back), y and z (positive swings it to the player's right),
     // for the right arm, left arm, right leg and left leg.
-    let [ra, la, rl, ll] = match look.pose {
+    let [mut ra, la, rl, ll] = match look.pose {
         Pose::Stand => [[0.0; 3]; 4],
         Pose::Walk => [[35.0, 0.0, 0.0], [-35.0, 0.0, 0.0], [-30.0, 0.0, 0.0], [30.0, 0.0, 0.0]],
         Pose::Wave => [[-10.0, 0.0, 145.0], [0.0, 0.0, -5.0], [0.0; 3], [0.0; 3]],
         Pose::Sit => [[-36.0, 0.0, 0.0], [-36.0, 0.0, 0.0], [-81.0, 18.0, 0.0], [-81.0, -18.0, 0.0]],
     };
+    if look.item.is_some() && look.pose != Pose::Wave {
+        // Held items lift the arm a little, like in game.
+        ra[0] -= 18.0;
+    }
     let head = Part::new([4.0, 0.0, 0.0], [12.0, 8.0, 8.0], (0, 0));
     let torso = Part::new([4.0, 8.0, 2.0], [12.0, 20.0, 6.0], (16, 16));
     let right_arm = pose(Part::new([4.0 - arm, 8.0, 2.0], [4.0, 20.0, 6.0], (40, 16)), [3.0, shoulder, 4.0], ra);
@@ -506,18 +618,81 @@ pub fn player_3d(skin: &RgbaImage, look: Look, size: u32, view: View) -> Option<
         parts.push(hat);
     }
     let mut fit = layers.to_vec();
-    let mut sheets = vec![(s.image, s.r)];
     let cape = look.cape.and_then(cape_sheet);
+    let item = look.item.and_then(item_sheet);
+    let mut sheets = vec![(s.image, s.r)];
+    let mut extra = Vec::new();
     if let Some((image, r)) = &cape {
-        sheets.push((image, *r));
         // Hangs from the shoulders behind the back, turned so its outside faces back, tilted a little like in game.
-        let cape = Part { sheet: 1, ..Part::new([3.0, 8.0, 6.0], [13.0, 24.0, 7.0], (0, 0)) }
-            .turned([8.0, 16.0, 6.5], 1, 180.0)
-            .turned([8.0, 8.0, 6.0], 0, 6.0);
-        parts.push(cape);
-        fit.push(cape);
+        // A chestplate pushes it one unit further back.
+        let behind = if look.armor[1].is_some() { 1.0 } else { 0.0 };
+        let cape = Part::new([3.0, 8.0, 6.0 + behind], [13.0, 24.0, 7.0 + behind], (0, 0));
+        let cape = Part { sheet: push(&mut sheets, image, *r), ..cape }
+            .turned([8.0, 16.0, 6.5 + behind], 1, 180.0)
+            .turned([8.0, 8.0, 6.0 + behind], 0, 6.0);
+        extra.push(cape);
     }
+    // Armor uses four pixel arms on every model, a bit larger than the second layer, with the left limbs mirrored.
+    let armor_arm = |left: bool, inflate: f32, sheet: usize| {
+        let (x, pivot, turn) = if left { (12.0, 13.0, la) } else { (0.0, 3.0, ra) };
+        let box_ = Part::new([x, 8.0, 2.0], [x + 4.0, 20.0, 6.0], (40, 16)).layer((40, 16), inflate);
+        pose(Part { sheet, mirror: left, ..box_ }, [pivot, shoulder, 4.0], turn)
+    };
+    let armor_leg = |left: bool, inflate: f32, sheet: usize| {
+        let (x, turn) = if left { (8.0, ll) } else { (4.0, rl) };
+        let box_ = Part::new([x, 20.0, 2.0], [x + 4.0, 32.0, 6.0], (0, 16)).layer((0, 16), inflate);
+        pose(Part { sheet, mirror: left, ..box_ }, [x + 2.0, hip, 4.0], turn)
+    };
+    for (slot, texture) in look.armor.iter().enumerate() {
+        let Some(texture) =
+            texture.filter(|t| t.width() >= 64 && t.width().is_multiple_of(64) && t.height() * 2 == t.width())
+        else {
+            continue;
+        };
+        let i = push(&mut sheets, texture, texture.width() / 64);
+        match slot {
+            0 => extra.push(Part { sheet: i, ..head.layer((0, 0), 1.0) }),
+            1 => extra.extend([
+                Part { sheet: i, ..torso.layer((16, 16), 1.0) },
+                armor_arm(false, 1.0, i),
+                armor_arm(true, 1.0, i),
+            ]),
+            2 => extra.extend([
+                Part { sheet: i, ..torso.layer((16, 16), 0.5) },
+                armor_leg(false, 0.5, i),
+                armor_leg(true, 0.5, i),
+            ]),
+            _ => extra.extend([armor_leg(false, 1.0, i), armor_leg(true, 1.0, i)]),
+        }
+    }
+    if let Some((image, r)) = &item {
+        // A flat 10 unit square in the right hand, pointing forward with the grip at the bottom left.
+        let plane = Part {
+            sheet: push(&mut sheets, image, *r),
+            grid: Some([16, 16, 0]),
+            ..Part::new([0.0; 3], [10.0, 10.0, 0.0], (0, 0)).layer((0, 0), 0.0)
+        };
+        let held = plane.turned([0.0; 3], 1, 90.0).moved([4.0 - arm / 2.0, 11.4, 5.9]);
+        extra.push(pose(held, [3.0, shoulder, 4.0], ra));
+    }
+    parts.extend(&extra);
+    fit.extend(&extra);
     Some(draw_parts(&sheets, &parts, &fit, view, size))
+}
+
+fn push<'a>(sheets: &mut Vec<Sheet<'a>>, image: &'a RgbaImage, r: u32) -> usize {
+    sheets.push((image, r));
+    sheets.len() - 1
+}
+
+/// An item icon as a 16 texel sheet; other sizes are scaled to the next multiple of 16.
+fn item_sheet(icon: &RgbaImage) -> Option<(RgbaImage, u32)> {
+    let edge = icon.width().max(icon.height());
+    if edge == 0 {
+        return None;
+    }
+    let r = edge.div_ceil(16);
+    Some((scale(icon, 16 * r, 16 * r), r))
 }
 
 #[cfg(test)]
@@ -763,6 +938,42 @@ mod tests {
             assert_eq!(Pose::parse(&pose.name().to_uppercase()), Some(pose));
         }
         assert_eq!(Pose::parse("dab"), None);
+    }
+
+    #[test]
+    fn armor_text_is_read() {
+        let piece = |m: &str, dye| Some(ArmorPiece { material: m.into(), dye });
+        assert_eq!(parse_armor("Diamond"), Some([0, 1, 2, 3].map(|_| piece("diamond", None))));
+        assert_eq!(
+            parse_armor("golden,,leather#3366FF,none"),
+            Some([piece("gold", None), None, piece("leather", Some([0x33, 0x66, 0xff])), None])
+        );
+        assert_eq!(parse_armor("leather#3366ff").unwrap()[0].as_ref().unwrap().key(), "leather#3366ff");
+        for bad in ["", "../x", "a,b", "leather#12", "iron,iron,iron,i/on"] {
+            assert_eq!(parse_armor(bad), None, "{bad}");
+        }
+    }
+
+    #[test]
+    fn armor_and_items_are_worn() {
+        let texture = faces_marked(false);
+        let cyan = Rgba([0, 255, 255, 255]);
+        let mut sheet = RgbaImage::new(64, 32);
+        for (x, y) in [(20, 20), (21, 25), (44, 22)] {
+            sheet.put_pixel(x, y, cyan);
+        }
+        let front = View { yaw: 0.0, pitch: 0.0 };
+        let plain = player_3d(&texture, Look::default(), 128, front).unwrap();
+        let look = Look { armor: [None, Some(&sheet), None, None], ..Look::default() };
+        let armored = player_3d(&texture, look, 128, front).unwrap();
+        assert!(!shows(&plain, Rgba([0, 209, 209, 255])) && shows(&armored, Rgba([0, 209, 209, 255])));
+        let icon = RgbaImage::from_pixel(16, 16, Rgba([255, 0, 255, 255]));
+        let side = View { yaw: 270.0, pitch: 0.0 };
+        let holding = player_3d(&texture, Look { item: Some(&icon), ..Look::default() }, 128, side).unwrap();
+        assert!(shows(&holding, Rgba([209, 0, 209, 255])));
+        let wrong = RgbaImage::new(10, 10);
+        let ignored = player_3d(&texture, Look { armor: [Some(&wrong); 4], ..Look::default() }, 128, front).unwrap();
+        assert!(ignored == plain);
     }
 
     #[test]
