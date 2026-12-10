@@ -1,11 +1,11 @@
 [package]
-name = "item-assets"
-version = "0.10.0"
+name = "velane-render"
+version = "0.11.0"
 edition = "2024"
 rust-version = "1.90"
 license = "MIT"
-description = "Inventory icons of Minecraft items and player heads, rendered from the official client jar"
-repository = "https://github.com/VelaneNetwork/item-assets"
+description = "Minecraft item icons, inventories and player skins in 2D and 3D, rendered from the official client jar"
+repository = "https://github.com/VelaneNetwork/velane-render"
 
 [dependencies]
 flate2 = "1"

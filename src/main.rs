@@ -1,19 +1,19 @@
 use std::path::Path;
 use std::process::ExitCode;
 
-use item_assets::model::{Render, render_of};
-use item_assets::skin::View;
-use item_assets::{Assets, Style, png, render_item, render_item_styled, skin};
+use velane_render::model::{Render, render_of};
+use velane_render::skin::View;
+use velane_render::{Assets, Style, png, render_item, render_item_styled, skin};
 
 const USAGE: &str = "usage:
-  item-assets index <client.jar> <version> <index.json>   list every item and how its icon is drawn
-  item-assets render <client.jar> <out-dir> [size]        write one PNG per item (default 64 px)
-  item-assets item <client.jar> <id> <out.png> [size] [glint] [#rrggbb] [dye:pattern...]   one icon, animated if out ends in .webp
-  item-assets inventory <client.jar> <kind> <out.png> [slot:id[:count[:glint]]...]   chest, double_chest, player, hotbar
-  item-assets head <skin.png> <out.png> [size]            face with hat layer
-  item-assets body <skin.png> <out.png> [height] [slim]   front view
-  item-assets head3d <skin.png> <out.png> [size]          3D head with hat layer
-  item-assets body3d <skin.png> <out.png> [size] [slim]   3D player with the second layer
+  velane-render index <client.jar> <version> <index.json>   list every item and how its icon is drawn
+  velane-render render <client.jar> <out-dir> [size]        write one PNG per item (default 64 px)
+  velane-render item <client.jar> <id> <out.png> [size] [glint] [#rrggbb] [dye:pattern...]   one icon, animated if out ends in .webp
+  velane-render inventory <client.jar> <kind> <out.png> [slot:id[:count[:glint]]...]   chest, double_chest, player, hotbar
+  velane-render head <skin.png> <out.png> [size]            face with hat layer
+  velane-render body <skin.png> <out.png> [height] [slim]   front view
+  velane-render head3d <skin.png> <out.png> [size]          3D head with hat layer
+  velane-render body3d <skin.png> <out.png> [size] [slim]   3D player with the second layer
 
 head3d and body3d take --yaw <degrees> and --pitch <degrees>; the default is the isometric angle.
 body3d takes --cape <cape.png>, --pose stand|walk|wave|sit, and with --jar <client.jar> also --armor <material>
@@ -143,8 +143,8 @@ fn item(jar: &str, id: &str, out: &str, extra: &[String]) -> Result<(), String> 
         if arg == "glint" {
             style.glint = true;
         } else if let Some((dye, pattern)) = arg.split_once(':') {
-            let color = item_assets::banner::dye(dye).ok_or_else(|| format!("not a dye: {dye}"))?;
-            style.patterns.push(item_assets::banner::Pattern { color, pattern: pattern.to_owned() });
+            let color = velane_render::banner::dye(dye).ok_or_else(|| format!("not a dye: {dye}"))?;
+            style.patterns.push(velane_render::banner::Pattern { color, pattern: pattern.to_owned() });
         } else if let Some(hex) = arg.strip_prefix('#') {
             let value = u32::from_str_radix(hex, 16).map_err(|_| format!("not a color: {arg}"))?;
             style.color = Some([(value >> 16) as u8, (value >> 8) as u8, value as u8]);
@@ -154,9 +154,9 @@ fn item(jar: &str, id: &str, out: &str, extra: &[String]) -> Result<(), String> 
     }
     let missing = || format!("{id} has no icon");
     let bytes = if out.ends_with(".webp") {
-        let frames = item_assets::render_item_frames(&assets, id, size, &style).ok_or_else(missing)?;
+        let frames = velane_render::render_item_frames(&assets, id, size, &style).ok_or_else(missing)?;
         println!("{} frames, {} ms", frames.len(), frames.iter().map(|f| f.millis).sum::<u32>());
-        item_assets::webp(&frames)
+        velane_render::webp(&frames)
     } else {
         png(&render_item_styled(&assets, id, size, &style).ok_or_else(missing)?)
     };
@@ -212,7 +212,7 @@ fn body3d(input: &str, out: &str, size: u32, slim: bool, view: View, flags: Flag
 }
 
 fn inventory(jar: &str, kind: &str, out: &str, stacks: &[String]) -> Result<(), String> {
-    use item_assets::inventory::{Kind, Slot, render_inventory};
+    use velane_render::inventory::{Kind, Slot, render_inventory};
     let assets = load(jar)?;
     let kind = Kind::parse(kind).ok_or_else(|| format!("unknown kind: {kind}"))?;
     let mut slots = Vec::new();
