@@ -7,7 +7,7 @@
 Inventory icons of Minecraft items, and heads and bodies of player skins, rendered from the official client jar.
 
 ![Rust](https://img.shields.io/badge/Rust-2024-B7410E?logo=rust&logoColor=white)
-![Version](https://img.shields.io/badge/version-0.7.0-fd8032)
+![Version](https://img.shields.io/badge/version-0.8.0-fd8032)
 ![Minecraft](https://img.shields.io/badge/Minecraft-26.4-62B47A)
 ![Items](https://img.shields.io/badge/items-1685-fd8032)
 ![License](https://img.shields.io/badge/license-MIT-181717)
@@ -68,7 +68,7 @@ flowchart LR
 | Resource packs | layered over the jar, so custom items with their own namespace render the same way |
 | Glint and colors | the enchantment shimmer from the jar's glint texture; a color for the dyeable layers of leather armor, potions, tipped arrows, firework stars and maps |
 | Banners and shields | rebuilt from their entity models: base color and up to 16 pattern layers from the jar's pattern textures |
-| Skins | flat heads, front views, and 3D heads and bodies with the second layer and the cape from any angle, standing, walking, waving or sitting; Steve or Alex arms, from 64x64, legacy 64x32 and HD skins |
+| Skins | flat heads, front views, and 3D heads and bodies with the second layer, the cape, armor and an item in hand from any angle, standing, walking, waving or sitting; Steve or Alex arms, from 64x64, legacy 64x32 and HD skins |
 
 <div align="center">
 
@@ -89,7 +89,7 @@ flowchart LR
 ## Library
 
 ```toml
-item-assets = { git = "https://github.com/VelaneNetwork/item-assets", tag = "v0.7.0" }
+item-assets = { git = "https://github.com/VelaneNetwork/item-assets", tag = "v0.8.0" }
 ```
 
 ```rust
@@ -109,7 +109,16 @@ let flag = item_assets::render_item_styled(&vanilla, "red_banner", 64, &banner);
 let head = item_assets::skin::head(&skin, 64);
 let head_3d = item_assets::skin::head_iso(&skin, 128, View::default());
 let body_3d = item_assets::skin::body_3d(&skin, slim, 256, View { yaw: 30.0, pitch: 20.0 });
-let look = Look { slim, cape: Some(&cape), pose: Pose::Wave };
+let armor = parse_armor("iron,,leather#3366ff,gold").unwrap();
+let sheets = [0, 1, 2, 3].map(|slot| armor[slot].as_ref().and_then(|piece| skin::armor(&vanilla, piece, slot)));
+let sword = item_assets::render_item(&vanilla, "diamond_sword", 64);
+let look = Look {
+    slim,
+    cape: Some(&cape),
+    pose: Pose::Wave,
+    armor: sheets.each_ref().map(Option::as_ref),
+    item: sword.as_ref(),
+};
 let waving = item_assets::skin::player_3d(&skin, look, 256, View::default());
 let body = item_assets::skin::body(&skin, slim, 128);
 ```
@@ -126,6 +135,7 @@ cargo run --release -- head3d skin.png head3d.png 128 --yaw 330 --pitch 15
 cargo run --release -- body   skin.png body.png 128 slim
 cargo run --release -- body3d skin.png body3d.png 256 slim --yaw 30 --pitch 20
 cargo run --release -- body3d skin.png caped.png 256 --cape cape.png --pose walk --yaw 150 --pitch 15
+cargo run --release -- body3d skin.png knight.png 256 --jar <client.jar> --armor diamond --item diamond_sword
 ```
 
 ## Over HTTP
@@ -138,7 +148,7 @@ Without Rust, the same renders come from the Velane API. `size` is one of 16, 32
 | `GET /v1/players/{player}/head` | flat head |
 | `GET /v1/players/{player}/head/3d?yaw=45&pitch=30` | 3D head |
 | `GET /v1/players/{player}/body` | front view |
-| `GET /v1/players/{player}/body/3d?yaw=45&pitch=30` | 3D body with the cape, `cape=false` leaves it off, `pose=walk`, `wave` or `sit` |
+| `GET /v1/players/{player}/body/3d?yaw=45&pitch=30` | 3D body with the cape, `cape=false` leaves it off, `pose=walk`, `wave` or `sit`, `armor=diamond` or `armor=iron,,leather%23ff0000,gold`, `item=diamond_sword` |
 
 `{player}` is a UUID, a Java name or a Bedrock gamertag with Floodgate's `.` prefix. Every response carries an
 `ETag`, so a browser asks again only when the image changed.

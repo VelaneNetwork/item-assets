@@ -15,12 +15,18 @@ const USAGE: &str = "usage:
   item-assets body3d <skin.png> <out.png> [size] [slim]   3D player with the second layer
 
 head3d and body3d take --yaw <degrees> and --pitch <degrees>; the default is the isometric angle.
-body3d takes --cape <cape.png> and --pose stand|walk|wave|sit.";
+body3d takes --cape <cape.png>, --pose stand|walk|wave|sit, and with --jar <client.jar> also --armor <material>
+or <helmet,chestplate,leggings,boots> (leather takes #rrggbb) and --item <id> for the right hand.";
 
 fn main() -> ExitCode {
     let mut args: Vec<String> = std::env::args().skip(1).collect();
-    let cape = take(&mut args, "--cape");
-    let pose = take(&mut args, "--pose");
+    let flags = Flags {
+        cape: take(&mut args, "--cape"),
+        pose: take(&mut args, "--pose"),
+        jar: take(&mut args, "--jar"),
+        armor: take(&mut args, "--armor"),
+        item: take(&mut args, "--item"),
+    };
     let (args, view) = match split_view(args) {
         Ok(parsed) => parsed,
         Err(message) => {
@@ -41,15 +47,8 @@ fn main() -> ExitCode {
             player(&args[1], &args[2], |s| skin::body(s, slim, number(args.get(3), 128)))
         }
         Some("body3d") if args.len() >= 3 => {
-            let cape = match cape.as_deref().map(image::open).transpose() {
-                Ok(cape) => cape.map(|c| c.to_rgba8()),
-                Err(e) => return fail(&format!("cape: {e}")),
-            };
-            let Some(pose) = pose.as_deref().map_or(Some(skin::Pose::Stand), skin::Pose::parse) else {
-                return fail("--pose is one of stand, walk, wave, sit");
-            };
-            let look = skin::Look { slim, cape: cape.as_ref(), pose };
-            player(&args[1], &args[2], |s| skin::player_3d(s, look, number(args.get(3), 256), view))
+            let size = number(args.get(3), 256);
+            body3d(&args[1], &args[2], size, slim, view, flags)
         }
         _ => Err(USAGE.to_owned()),
     };
@@ -162,7 +161,43 @@ fn take(args: &mut Vec<String>, flag: &str) -> Option<String> {
     (at < args.len()).then(|| args.remove(at))
 }
 
-fn fail(message: &str) -> ExitCode {
-    eprintln!("{message}");
-    ExitCode::FAILURE
+struct Flags {
+    cape: Option<String>,
+    pose: Option<String>,
+    jar: Option<String>,
+    armor: Option<String>,
+    item: Option<String>,
+}
+
+fn body3d(input: &str, out: &str, size: u32, slim: bool, view: View, flags: Flags) -> Result<(), String> {
+    let cape = flags.cape.map(|path| image::open(&path).map(|c| c.to_rgba8()).map_err(|e| format!("{path}: {e}")));
+    let cape = cape.transpose()?;
+    let pose = match flags.pose.as_deref() {
+        Some(name) => skin::Pose::parse(name).ok_or("--pose is one of stand, walk, wave, sit")?,
+        None => skin::Pose::Stand,
+    };
+    let assets = match (&flags.jar, flags.armor.is_some() || flags.item.is_some()) {
+        (Some(jar), true) => Some(load(jar)?),
+        (None, true) => return Err("--armor and --item need --jar <client.jar>".into()),
+        _ => None,
+    };
+    let mut armor: [Option<image::RgbaImage>; 4] = Default::default();
+    if let (Some(spec), Some(assets)) = (&flags.armor, &assets) {
+        let pieces = skin::parse_armor(spec).ok_or("--armor is one material or four separated by commas")?;
+        for (slot, piece) in pieces.iter().enumerate() {
+            armor[slot] = piece.as_ref().and_then(|piece| skin::armor(assets, piece, slot));
+        }
+    }
+    let item = match (&flags.item, &assets) {
+        (Some(id), Some(assets)) => Some(render_item(assets, id, 64).ok_or(format!("{id}: no such item"))?),
+        _ => None,
+    };
+    let look = skin::Look {
+        slim,
+        cape: cape.as_ref(),
+        pose,
+        armor: [0, 1, 2, 3].map(|i| armor[i].as_ref()),
+        item: item.as_ref(),
+    };
+    player(input, out, |s| skin::player_3d(s, look, size, view))
 }
