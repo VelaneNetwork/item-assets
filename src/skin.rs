@@ -165,7 +165,42 @@ impl Camera {
     }
 }
 
-/// A box of the player model in skin units with its texture origin in the skin.
+/// A rotation followed by a move: `m * p + t`.
+#[derive(Clone, Copy)]
+struct Affine {
+    m: [Vec3; 3],
+    t: Vec3,
+}
+
+impl Affine {
+    fn dir(&self, v: Vec3) -> Vec3 {
+        [dot(self.m[0], v), dot(self.m[1], v), dot(self.m[2], v)]
+    }
+
+    fn apply(&self, p: Vec3) -> Vec3 {
+        let q = self.dir(p);
+        [q[0] + self.t[0], q[1] + self.t[1], q[2] + self.t[2]]
+    }
+
+    /// This transform followed by a turn of `degrees` around the line through `pivot` along axis 0 (x), 1 (y) or
+    /// 2 (z), counter-clockwise when the axis points at the viewer.
+    fn then_turn(self, pivot: Vec3, axis: usize, degrees: f32) -> Affine {
+        let (s, c) = degrees.to_radians().sin_cos();
+        let (i, j) = ((axis + 1) % 3, (axis + 2) % 3);
+        let mut r = [[0.0; 3]; 3];
+        r[axis][axis] = 1.0;
+        (r[i][i], r[i][j], r[j][i], r[j][j]) = (c, -s, s, c);
+        let turn = Affine { m: r, t: [0.0; 3] };
+        let column = |col: usize| [self.m[0][col], self.m[1][col], self.m[2][col]];
+        let m = [0, 1, 2].map(|row| [0, 1, 2].map(|col| dot(r[row], column(col))));
+        let moved = turn.dir([self.t[0] - pivot[0], self.t[1] - pivot[1], self.t[2] - pivot[2]]);
+        Affine { m, t: [moved[0] + pivot[0], moved[1] + pivot[1], moved[2] + pivot[2]] }
+    }
+}
+
+const IDENTITY: Affine = Affine { m: [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], t: [0.0; 3] };
+
+/// A box of the player model in model units with its texture origin on its sheet.
 #[derive(Clone, Copy)]
 struct Part {
     from: Vec3,
@@ -175,15 +210,23 @@ struct Part {
     overlay: bool,
     /// Legacy skins draw the left limbs with the right limbs' texture mirrored.
     mirror: bool,
+    /// Index into the texture sheets; 0 is the skin.
+    sheet: usize,
+    /// `None` for boxes that stay put, which keeps their arithmetic exactly as without turns.
+    turn: Option<Affine>,
 }
 
 impl Part {
     fn new(from: Vec3, to: Vec3, uv: (u32, u32)) -> Part {
-        Part { from, to, uv, inflate: 0.0, overlay: false, mirror: false }
+        Part { from, to, uv, inflate: 0.0, overlay: false, mirror: false, sheet: 0, turn: None }
     }
 
     fn layer(self, uv: (u32, u32), inflate: f32) -> Part {
         Part { uv, inflate, overlay: true, ..self }
+    }
+
+    fn turned(self, pivot: Vec3, axis: usize, degrees: f32) -> Part {
+        Part { turn: Some(self.turn.unwrap_or(IDENTITY).then_turn(pivot, axis, degrees)), ..self }
     }
 
     fn bounds(&self) -> (Vec3, Vec3) {
@@ -195,12 +238,14 @@ impl Part {
 
     fn corners(&self) -> impl Iterator<Item = Vec3> {
         let (lo, hi) = self.bounds();
+        let turn = self.turn;
         (0..8).map(move |i| {
-            [
+            let p = [
                 if i & 1 == 0 { lo[0] } else { hi[0] },
                 if i & 2 == 0 { lo[1] } else { hi[1] },
                 if i & 4 == 0 { lo[2] } else { hi[2] },
-            ]
+            ];
+            turn.map_or(p, |t| t.apply(p))
         })
     }
 }
@@ -218,6 +263,7 @@ struct Face {
     mirror: bool,
     light: f32,
     overlay: bool,
+    sheet: usize,
 }
 
 /// The sides of `part` that face the camera, with the usual Minecraft box UV layout.
@@ -244,7 +290,10 @@ fn faces(part: &Part, camera: &Camera, out: &mut Vec<Face>) {
         ([-1.0, 0.0, 0.0], [lo[0], lo[1], hi[2]], neg(z), y, west, (d, h), 0.66),
         ([0.0, 1.0, 0.0], [lo[0], hi[1], lo[2]], x, z, (u0 + d + w, v0), (w, d), 0.5),
     ];
-    for (normal, corner, u, v, tex, size, light) in sides {
+    for (mut normal, mut corner, mut u, mut v, tex, size, light) in sides {
+        if let Some(turn) = part.turn {
+            (normal, corner, u, v) = (turn.dir(normal), turn.apply(corner), turn.dir(u), turn.dir(v));
+        }
         if dot(normal, camera.toward) <= 1e-4 {
             continue;
         }
@@ -260,12 +309,16 @@ fn faces(part: &Part, camera: &Camera, out: &mut Vec<Face>) {
             mirror: part.mirror,
             light,
             overlay: part.overlay,
+            sheet: part.sheet,
         });
     }
 }
 
+/// A texture with its pixels per model unit.
+type Sheet<'a> = (&'a RgbaImage, u32);
+
 /// Draws `parts` into a `size` x `size` image with four samples per pixel, framed to the boxes in `fit`.
-fn draw_parts(s: &Skin, parts: &[Part], fit: &[Part], view: View, size: u32) -> RgbaImage {
+fn draw_parts(sheets: &[Sheet], parts: &[Part], fit: &[Part], view: View, size: u32) -> RgbaImage {
     let camera = Camera::new(view);
     let mut sides = Vec::new();
     for part in parts {
@@ -276,7 +329,6 @@ fn draw_parts(s: &Skin, parts: &[Part], fit: &[Part], view: View, size: u32) -> 
     for (x, y) in fit.iter().flat_map(Part::corners).map(|c| camera.project(c)) {
         (min_x, max_x, min_y, max_y) = (min_x.min(x), max_x.max(x), min_y.min(y), max_y.max(y));
     }
-    let r = s.r as f32;
     let scale = size as f32 / (max_x - min_x).max(max_y - min_y);
     let off_x = (size as f32 - (max_x - min_x) * scale) / 2.0;
     let off_y = (size as f32 - (max_y - min_y) * scale) / 2.0;
@@ -291,13 +343,14 @@ fn draw_parts(s: &Skin, parts: &[Part], fit: &[Part], view: View, size: u32) -> 
             if !(0.0..face.size.0 as f32).contains(&a) || !(0.0..face.size.1 as f32).contains(&b) {
                 continue;
             }
-            let (w, h) = (face.size.0 * s.r, face.size.1 * s.r);
-            let mut tx = ((a * r) as u32).min(w - 1);
+            let (image, r) = sheets[face.sheet];
+            let (w, h) = (face.size.0 * r, face.size.1 * r);
+            let mut tx = ((a * r as f32) as u32).min(w - 1);
             if face.mirror {
                 tx = w - 1 - tx;
             }
-            let ty = ((b * r) as u32).min(h - 1);
-            let mut p = *s.image.get_pixel(face.tex.0 * s.r + tx, face.tex.1 * s.r + ty);
+            let ty = ((b * r as f32) as u32).min(h - 1);
+            let mut p = *image.get_pixel(face.tex.0 * r + tx, face.tex.1 * r + ty);
             if !face.overlay {
                 p[3] = 255;
             } else if p[3] == 0 {
@@ -342,14 +395,43 @@ pub fn head_iso(skin: &RgbaImage, size: u32, view: View) -> Option<RgbaImage> {
     let head = Part::new([0.0; 3], [8.0; 3], (0, 0));
     let fit = [head, head.layer((32, 0), 0.5)];
     let parts = if s.has_hat() { &fit[..] } else { &fit[..1] };
-    Some(draw_parts(&s, parts, &fit, view, size))
+    Some(draw_parts(&[(s.image, s.r)], parts, &fit, view, size))
+}
+
+/// What the player wears besides the skin.
+#[derive(Clone, Copy, Default)]
+pub struct Look<'a> {
+    /// The Alex model with three pixel arms.
+    pub slim: bool,
+    /// A cape texture: 64x32 or a multiple of it, or an old 22x17 cape.
+    pub cape: Option<&'a RgbaImage>,
 }
 
 /// The whole player in 3D with the second skin layer, `size` x `size` pixels. `slim` is the Alex model with three
 /// pixel arms. `None` when the image is no skin.
 pub fn body_3d(skin: &RgbaImage, slim: bool, size: u32, view: View) -> Option<RgbaImage> {
+    player_3d(skin, Look { slim, ..Look::default() }, size, view)
+}
+
+/// Old capes are 22x17; the game reads them as the top left of a 64x32 sheet.
+fn cape_sheet(cape: &RgbaImage) -> Option<(RgbaImage, u32)> {
+    let (w, h) = cape.dimensions();
+    if w >= 64 && w.is_multiple_of(64) && h * 2 == w {
+        return Some((cape.clone(), w / 64));
+    }
+    if w.is_multiple_of(22) && h.is_multiple_of(17) && w / 22 == h / 17 && w > 0 {
+        let r = w / 22;
+        let mut sheet = RgbaImage::new(64 * r, 32 * r);
+        imageops::overlay(&mut sheet, cape, 0, 0);
+        return Some((sheet, r));
+    }
+    None
+}
+
+/// Like [`body_3d`], with a cape when `look` has one. A cape texture of an unknown size is left out.
+pub fn player_3d(skin: &RgbaImage, look: Look, size: u32, view: View) -> Option<RgbaImage> {
     let s = Skin::new(skin)?;
-    let arm = if slim { 3.0 } else { 4.0 };
+    let arm = if look.slim { 3.0 } else { 4.0 };
     let head = Part::new([4.0, 0.0, 0.0], [12.0, 8.0, 8.0], (0, 0));
     let torso = Part::new([4.0, 8.0, 2.0], [12.0, 20.0, 6.0], (16, 16));
     let right_arm = Part::new([4.0 - arm, 8.0, 2.0], [4.0, 20.0, 6.0], (40, 16));
@@ -376,7 +458,19 @@ pub fn body_3d(skin: &RgbaImage, slim: bool, size: u32, view: View) -> Option<Rg
     if s.has_hat() {
         parts.push(hat);
     }
-    Some(draw_parts(&s, &parts, &layers, view, size))
+    let mut fit = layers.to_vec();
+    let mut sheets = vec![(s.image, s.r)];
+    let cape = look.cape.and_then(cape_sheet);
+    if let Some((image, r)) = &cape {
+        sheets.push((image, *r));
+        // Hangs from the shoulders behind the back, turned so its outside faces back, tilted a little like in game.
+        let cape = Part { sheet: 1, ..Part::new([3.0, 8.0, 6.0], [13.0, 24.0, 7.0], (0, 0)) }
+            .turned([8.0, 16.0, 6.5], 1, 180.0)
+            .turned([8.0, 8.0, 6.0], 0, 6.0);
+        parts.push(cape);
+        fit.push(cape);
+    }
+    Some(draw_parts(&sheets, &parts, &fit, view, size))
 }
 
 #[cfg(test)]
@@ -608,6 +702,30 @@ mod tests {
         assert!(shows(&head, Rgba([0, 0, 209, 255])) && !shows(&head, Rgba([209, 0, 0, 255])));
         let body = body_3d(&texture, false, 128, back).unwrap();
         assert!(shows(&body, Rgba([0, 0, 209, 255])) && !shows(&body, Rgba([209, 0, 0, 255])));
+    }
+
+    #[test]
+    fn capes_hang_behind_the_back() {
+        let texture = faces_marked(false);
+        let mut cape = RgbaImage::new(64, 32);
+        for y in 1..17 {
+            for x in 1..11 {
+                cape.put_pixel(x, y, Rgba([255, 0, 255, 255]));
+            }
+        }
+        let magenta = Rgba([209, 0, 209, 255]);
+        let look = Look { cape: Some(&cape), ..Look::default() };
+        let back = player_3d(&texture, look, 128, View { yaw: 180.0, pitch: 0.0 }).unwrap();
+        assert!(shows(&back, magenta));
+        let front = player_3d(&texture, look, 128, View { yaw: 0.0, pitch: 0.0 }).unwrap();
+        assert!(!shows(&front, magenta));
+        let old = image::imageops::crop_imm(&cape, 0, 0, 22, 17).to_image();
+        let back =
+            player_3d(&texture, Look { cape: Some(&old), ..look }, 128, View { yaw: 180.0, pitch: 0.0 }).unwrap();
+        assert!(shows(&back, magenta));
+        let odd = RgbaImage::new(30, 30);
+        let without = player_3d(&texture, Look { cape: Some(&odd), ..look }, 64, View::ISO).unwrap();
+        assert!(without == body_3d(&texture, false, 64, View::ISO).unwrap());
     }
 
     #[test]
