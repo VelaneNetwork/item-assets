@@ -97,8 +97,27 @@ impl Assets {
 /// The icon of an item as the inventory shows it, `size` x `size` pixels. `id` is `oak_log`, `minecraft:oak_log`
 /// or `namespace:id` for items from a resource pack.
 pub fn render_item(assets: &Assets, id: &str, size: u32) -> Option<RgbaImage> {
+    render_item_styled(assets, id, size, &Style::default())
+}
+
+/// What an item stack adds to the plain icon. Build it with `..Default::default()` so new fields keep compiling.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Style {
+    /// The enchantment shimmer.
+    pub glint: bool,
+    /// Replaces the dye, potion or firework color of the layers that have one: leather armor, potions, tipped
+    /// arrows, firework stars, filled maps. Other items stay as they are.
+    pub color: Option<[u8; 3]>,
+}
+
+/// [`render_item`] with glint and color.
+pub fn render_item_styled(assets: &Assets, id: &str, size: u32, style: &Style) -> Option<RgbaImage> {
     let render = model::render_of(assets, id)?;
-    Some(render::draw(assets, &render, size.clamp(1, 1024)))
+    let mut icon = render::draw(assets, &render, style.color, size.clamp(1, 1024));
+    if style.glint {
+        render::glint(assets, &mut icon, 0.0);
+    }
+    Some(icon)
 }
 
 pub fn png(image: &RgbaImage) -> Vec<u8> {
@@ -159,6 +178,43 @@ mod tests {
         let left = icon.get_pixel(18, 40);
         let right = icon.get_pixel(46, 40);
         assert!(left[0] > right[0] && right[0] > 0, "left {left:?} lighter than right {right:?}");
+    }
+
+    #[test]
+    fn style_color_replaces_dyeable_tints_only() {
+        let mut files = Files::new();
+        let mut put = |name: &str, body: &str| files.insert(name.to_owned(), body.as_bytes().to_vec());
+        put("assets/minecraft/models/item/generated.json", r#"{"parent":"builtin/generated"}"#);
+        put(
+            "assets/minecraft/items/cap.json",
+            r#"{"model":{"type":"model","model":"item/cap","tints":[{"type":"minecraft:dye","default":-6265536},{"type":"minecraft:constant","value":255}]}}"#,
+        );
+        put("assets/minecraft/models/item/cap.json", r#"{"parent":"item/generated","textures":{"layer0":"item/cap"}}"#);
+        files.insert("assets/minecraft/textures/item/cap.png".into(), png_of([255, 255, 255, 255], 16, 16));
+        let assets = Assets::from_files(files);
+        let plain = render_item(&assets, "cap", 16).unwrap();
+        assert_eq!(plain.get_pixel(0, 0), &image::Rgba([0xa0, 0x65, 0x40, 255]));
+        let style = Style { color: Some([10, 20, 30]), ..Default::default() };
+        let dyed = render_item_styled(&assets, "cap", 16, &style).unwrap();
+        assert_eq!(dyed.get_pixel(0, 0), &image::Rgba([10, 20, 30, 255]));
+        let ruby = render_item_styled(&self::assets(), "ruby", 16, &style).unwrap();
+        assert_eq!(ruby.get_pixel(0, 0), &image::Rgba([200, 0, 0, 255]), "no tint, no change");
+    }
+
+    #[test]
+    fn glint_brightens_drawn_pixels_only() {
+        let mut assets = assets();
+        let mut files = (*assets.layers[0]).clone();
+        files.insert(
+            "assets/minecraft/textures/misc/enchanted_glint_item.png".into(),
+            png_of([128, 64, 255, 255], 8, 8),
+        );
+        assets.layers = vec![Arc::new(files)];
+        let style = Style { glint: true, ..Default::default() };
+        let ruby = render_item_styled(&assets, "ruby", 16, &style).unwrap();
+        assert_eq!(ruby.get_pixel(0, 0), &image::Rgba([236, 9, 143, 255]));
+        let stone = render_item_styled(&assets, "stone", 64, &style).unwrap();
+        assert_eq!(stone.get_pixel(0, 0)[3], 0, "transparent corners stay transparent");
     }
 
     #[test]

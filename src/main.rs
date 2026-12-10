@@ -3,11 +3,12 @@ use std::process::ExitCode;
 
 use item_assets::model::{Render, render_of};
 use item_assets::skin::View;
-use item_assets::{Assets, png, render_item, skin};
+use item_assets::{Assets, Style, png, render_item, render_item_styled, skin};
 
 const USAGE: &str = "usage:
   item-assets index <client.jar> <version> <index.json>   list every item and how its icon is drawn
   item-assets render <client.jar> <out-dir> [size]        write one PNG per item (default 64 px)
+  item-assets item <client.jar> <id> <out.png> [size] [glint] [#rrggbb]   one icon, optionally styled
   item-assets head <skin.png> <out.png> [size]            face with hat layer
   item-assets body <skin.png> <out.png> [height] [slim]   front view
   item-assets head3d <skin.png> <out.png> [size]          3D head with hat layer
@@ -27,6 +28,7 @@ fn main() -> ExitCode {
     let result = match args.first().map(String::as_str) {
         Some("index") if args.len() == 4 => index(&args[1], &args[2], &args[3]),
         Some("render") if args.len() >= 3 => render(&args[1], &args[2], number(args.get(3), 64)),
+        Some("item") if args.len() >= 4 => item(&args[1], &args[2], &args[3], &args[4..]),
         Some("head") if args.len() >= 3 => player(&args[1], &args[2], |s| skin::head(s, number(args.get(3), 64))),
         Some("head3d") if args.len() >= 3 => {
             player(&args[1], &args[2], |s| skin::head_iso(s, number(args.get(3), 128), view))
@@ -118,4 +120,22 @@ fn player(input: &str, out: &str, draw: impl Fn(&image::RgbaImage) -> Option<ima
     let image = image::open(input).map_err(|e| format!("{input}: {e}"))?.to_rgba8();
     let drawn = draw(&image).ok_or("not a skin")?;
     std::fs::write(out, png(&drawn)).map_err(|e| format!("{out}: {e}"))
+}
+
+fn item(jar: &str, id: &str, out: &str, extra: &[String]) -> Result<(), String> {
+    let assets = load(jar)?;
+    let mut size = 64;
+    let mut style = Style::default();
+    for arg in extra {
+        if arg == "glint" {
+            style.glint = true;
+        } else if let Some(hex) = arg.strip_prefix('#') {
+            let value = u32::from_str_radix(hex, 16).map_err(|_| format!("not a color: {arg}"))?;
+            style.color = Some([(value >> 16) as u8, (value >> 8) as u8, value as u8]);
+        } else {
+            size = arg.parse().map_err(|_| format!("unknown option: {arg}"))?;
+        }
+    }
+    let icon = render_item_styled(&assets, id, size, &style).ok_or_else(|| format!("{id} has no icon"))?;
+    std::fs::write(out, png(&icon)).map_err(|e| format!("{out}: {e}"))
 }
